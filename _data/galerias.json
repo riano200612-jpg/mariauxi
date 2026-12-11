@@ -29,5 +29,17 @@
     "/img/carrusel/marduk-tower/03_marduk_gimnasio.webp",
     "/img/carrusel/marduk-tower/04_marduk_interior_apartamento.webp",
     "/img/carrusel/marduk-tower/marduck.jpeg"
+  ],
+  "vita-tower": [
+    "/img/carrusel/vita-tower/01-fachada.webp",
+    "/img/carrusel/vita-tower/02-vista-aerea.webp",
+    "/img/carrusel/vita-tower/03-torre.webp",
+    "/img/carrusel/vita-tower/04-salon-social.webp",
+    "/img/carrusel/vita-tower/05-gimnasio.webp",
+    "/img/carrusel/vita-tower/06-lobby.webp",
+    "/img/carrusel/vita-tower/07-sala-comedor.webp",
+    "/img/carrusel/vita-tower/08-sala-balcon.webp",
+    "/img/carrusel/vita-tower/09-cocina.webp",
+    "/img/carrusel/vita-tower/10-master-plan.webp"
   ]
 }

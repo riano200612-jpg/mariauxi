@@ -29,6 +29,12 @@
       titulo: 'Marduk Tower',
       tag: 'INMOBILIARIA',
       desc: 'Arquitectura imponente con amenidades de primer nivel en el corazón de Cartagena.'
+    },
+    'Vita Tower': {
+      key: 'vita-tower',
+      titulo: 'Vita Tower',
+      tag: 'INMOBILIARIA',
+      desc: "En Torices, Cartagena, Vita Tower ofrece apartamentos tipo Split de 62,15 m² de área construida, con dos alcobas, estar, dos baños, sala comedor, cocina, zona de labores y balcón. Torre de 20 pisos y 120 apartamentos. Cuenta con salón social, parque infantil, gimnasio y zona BBQ. Imágenes ilustrativas; características sujetas a confirmación comercial."
     }
   }
 

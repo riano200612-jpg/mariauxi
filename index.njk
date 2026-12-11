@@ -405,6 +405,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #hero-video-bg { position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
   #hero-video-bg video { width:100%; height:100%; object-fit:cover; object-position:center center; opacity:0.85; filter:saturate(1.0) contrast(1.0); }
 
+  /* Portada vertical Mariauxi */
+  #hero-video-bg::before { content: ''; position:absolute; inset:-24px; background:linear-gradient(rgba(10,47,82,.45),rgba(10,47,82,.55)),url('/img/uploads/auxi-portada-nueva.jpg') center/cover no-repeat; filter:blur(24px); }
+  #hero-video-bg video { position:relative; object-fit:contain; opacity:1; }
+  #hero .hero-content { position:absolute; bottom:clamp(20px,4vh,40px); right:clamp(20px,4vw,60px); margin:0; padding:0; }
+  @media(max-width:640px) { #hero .hero-content { right:12px; left:auto; bottom:16px; } }
   .hero-content { position: relative; z-index: 2; text-align: center; padding: 0 clamp(1.5rem, 4vw, 3rem); max-width: 700px; margin: 0 auto; }
   
   /* ESTILO DORADO PREMIUM PARA EL HERO */
@@ -1156,7 +1161,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <section id="hero">
   <div id="hero-video-bg" aria-hidden="true">
-    <video autoplay muted loop playsinline preload="metadata" fetchpriority="high" poster="img/uploads/auxi_hero-poster.jpg" style="pointer-events:none;">
+    <video autoplay muted loop playsinline preload="metadata" fetchpriority="high" poster="img/uploads/auxi-portada-nueva.jpg" style="pointer-events:none;">
       <source src="{{ hero.video }}" type="video/mp4">
     </video>
   </div>
@@ -1845,5 +1850,5 @@ if (leadForm) {
 </script>
   <script src="js/cms/cms-project-modal.js"></script>
   <script src="js/cms-projects.js"></script>
-</body>
+<style>#hero-sound-toggle{position:absolute;bottom:25px;left:20px;z-index:10;padding:12px 18px;border-radius:30px;border:1px solid #ffffff80;background:#102d46cc;color:white;cursor:pointer}</style><script>(()=>{const h=document.querySelector("#hero"),v=h.querySelector("video"),b=document.createElement("button");b.id="hero-sound-toggle";b.type="button";h.appendChild(b);let manual=false,last="";const refresh=()=>{b.textContent=v.muted?"🔊 Activar sonido":"🔇 Silenciar";b.setAttribute("aria-pressed",String(!v.muted))};const start=()=>{if(manual||!v.currentSrc||last===v.currentSrc)return;last=v.currentSrc;v.muted=false;v.play().catch(()=>{if(!manual){v.muted=true;v.play().catch(()=>{})}})};v.addEventListener("volumechange",refresh);v.addEventListener("loadeddata",start);b.onclick=()=>{manual=true;v.muted=!v.muted;v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})});refresh()};refresh();if(v.readyState>=2)start()})();</script><style>#hero-sound-toggle{bottom:28px;left:24px;padding:9px 16px;font-size:11px;font-weight:400;letter-spacing:1px;background:rgba(10,25,40,.38);backdrop-filter:blur(14px);border:1px solid rgba(212,175,110,.45);color:#e6d8c2;transition:all .3s ease;box-shadow:0 4px 18px rgba(0,0,0,.12)}#hero-sound-toggle:hover{background:rgba(10,25,40,.75);border-color:#d4af6e}#hero-sound-toggle:focus-visible{outline:2px solid #d4af6e;outline-offset:3px}</style><style>#hero-sound-toggle{bottom:28px;left:24px;padding:9px 16px;font-size:11px;font-weight:400;letter-spacing:1px;background:rgba(10,25,40,.38);backdrop-filter:blur(14px);border:1px solid rgba(212,175,110,.45);color:#e6d8c2;transition:all .3s ease;box-shadow:0 4px 18px rgba(0,0,0,.12)}#hero-sound-toggle:hover{background:rgba(10,25,40,.75);border-color:#d4af6e}#hero-sound-toggle:focus-visible{outline:2px solid #d4af6e;outline-offset:3px}</style></body>
 </html>
