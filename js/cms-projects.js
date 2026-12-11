@@ -42,6 +42,17 @@
 
       if (!match) return
 
+      if (match[1] === 'gallery') {
+        try {
+          const list = JSON.parse(match[2])
+          if (Array.isArray(list) && list.every(item => typeof item === 'string')) {
+            data.gallery = list
+            return
+          }
+        } catch (error) {
+          // Preserve the existing parser fallback for other front matter formats.
+        }
+      }
       data[match[1]] = parseValue(match[2])
     })
 
