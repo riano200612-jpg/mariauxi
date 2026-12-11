@@ -18,6 +18,7 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("robots.txt");
   eleventyConfig.addPassthroughCopy("sitemap.xml");
   eleventyConfig.ignores.add("tests/**");
+  eleventyConfig.ignores.add("scripts/**");
   eleventyConfig.ignores.add("docs/audit/**");
   return {
     dir: {

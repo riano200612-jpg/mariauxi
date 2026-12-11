@@ -6,7 +6,7 @@ const gallery = require('../_data/projectGalleries.json');
 const ProjectIndex = require('../project-index.11ty.js');
 const cms = fs.readFileSync('js/cms-projects.js', 'utf8');
 const modal = fs.readFileSync('js/cms/cms-project-modal.js', 'utf8');
-const expose = (source, start, end, names) => vm.runInNewContext(source.slice(source.indexOf(start), source.indexOf(end)) + '\n({' + names + '})');
+const expose = (source, start, end, names) => vm.runInNewContext(source.slice(source.indexOf(start), source.indexOf(end)) + '\n({' + names + '})', { URL });
 const functions = expose(cms, '  function parseValue', '  async function loadCmsProjects', 'localAsset, parseFrontMatter, renderProjectCard');
 const safeModal = expose(modal, '  function escapeHTML', '  function createModal', 'localAsset, safeMap');
 test('all 32 photos and five PDFs exist', () => {

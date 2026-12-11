@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "test": "node --test tests/audit.test.cjs",
-    "build": "eleventy"
+    "build": "eleventy",
+    "qa:dev": "node scripts/audit-dev.cjs",
+    "prebuild": "npm run qa:dev"
   },
   "repository": {
     "type": "git",
