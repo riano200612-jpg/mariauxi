@@ -190,3 +190,6 @@ h1 em { font-weight: 400; }
 .back-link span, .brochure span, .footer a span, .gallery-controls button span {
   font-family: system-ui, sans-serif;
 }
+
+/* Match the editorial typography while preserving the approved gallery geometry. */
+:root{--serif:'Newsreader',Georgia,serif;--sans:'Manrope',Arial,sans-serif} .wordmark{font-weight:500} h1{font-size:clamp(3rem,7vw,6rem);line-height:1;letter-spacing:-.04em}.intro-details p{font-size:.94rem}.brochure,.back-link,.footer a,.gallery-controls button{font-weight:600;letter-spacing:0}.caption{font-style:normal;font-weight:400}.location{letter-spacing:.12em}

@@ -5,19 +5,37 @@
   const cards = Array.from(document.querySelectorAll('#coleccion .lux-project-card'));
   const count = document.getElementById('signature-filter-count');
   const buttons = Array.from(filters.querySelectorAll('button[data-sector]'));
-  function apply(sector) {
+  const savedButton = document.getElementById('signature-saved-filter');
+  const savedCount = document.getElementById('signature-saved-count');
+  const empty = document.getElementById('signature-empty');
+  const allowed = new Set(cards.map(card => card.id));
+  let saved = new Set();
+  try { const stored = JSON.parse(localStorage.getItem('mariauxi-saved-projects-v1') || '[]'); if(Array.isArray(stored)) saved = new Set(stored.filter(id => allowed.has(id))); } catch {}
+  let sector = 'all';
+  let onlySaved = false;
+  const en = () => document.documentElement.lang.startsWith('en');
+  function apply() {
     let visible = 0;
     for (const card of cards) {
-      const show = sector === 'all' || card.dataset.sector === sector;
+      const show = (sector === 'all' || card.dataset.sector === sector) && (!onlySaved || saved.has(card.id));
       card.hidden = !show;
       if (show) visible++;
+      const button = card.querySelector('[data-save]');
+      if(button){const active=saved.has(card.id);button.setAttribute('aria-pressed',String(active));button.setAttribute('aria-label',(active?(en()?'Remove saved ':'Quitar de guardados '):(en()?'Save ':'Guardar '))+card.dataset.title);button.hidden=false;}
     }
     for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.sector === sector));
-    if (count) count.textContent = document.documentElement.lang.startsWith('en') ? visible + ' projects shown' : visible + ' proyectos visibles';
+    if (count) count.textContent = visible + (en() ? (visible===1?' property':' properties') : (visible===1?' proyecto':' proyectos'));
+    if (savedCount) savedCount.textContent=String(saved.size);
+    if (savedButton) savedButton.setAttribute('aria-pressed',String(onlySaved));
+    if (empty) empty.hidden=visible!==0;
   }
-  for (const button of buttons) button.addEventListener('click', () => apply(button.dataset.sector));
+  for (const button of buttons) button.addEventListener('click', () => {sector=button.dataset.sector;apply();});
+  for(const card of cards) card.querySelector('[data-save]')?.addEventListener('click',()=>{if(saved.has(card.id))saved.delete(card.id);else saved.add(card.id);try{localStorage.setItem('mariauxi-saved-projects-v1',JSON.stringify([...saved]));}catch{}apply();});
+  if(savedButton){savedButton.hidden=false;savedButton.addEventListener('click',()=>{onlySaved=!onlySaved;sector='all';apply();});}
+  document.querySelectorAll('[data-inquire]').forEach(link=>link.addEventListener('click',()=>{const select=document.getElementById('proyecto');if(select&&Array.from(select.options).some(option=>option.value===link.dataset.inquire))select.value=link.dataset.inquire;}));
+  new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   filters.hidden = false;
-  apply('all');
+  apply();
   const hero = document.getElementById('hero');
   const video = hero?.querySelector('video');
   const pause = document.getElementById('signature-pause');

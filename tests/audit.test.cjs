@@ -69,3 +69,15 @@ test('Signature separates media controls and blocks external preview form action
   assert.ok(css.includes('signature-hero-visible .whatsapp-float'));
   assert.ok(js.includes("video.addEventListener('pause', paint)"));
 });
+
+test('Signature II preserves five original property routes, brochures and inquiry controls', () => {
+  const html=fs.readFileSync('_includes/carrusel-inmobiliario.njk','utf8');
+  for(const [slug,p] of Object.entries(gallery)) {
+    assert.ok(html.includes('data-save="'+slug+'"'));
+    assert.ok(html.includes('href="/'+slug+'/"'));
+    assert.ok(html.includes('href="'+p.pdf+'"'));
+  }
+  assert.equal((html.match(/data-inquire=/g)||[]).length,5);
+  assert.ok(fs.readFileSync('index.njk','utf8').includes('signature-saved-filter'));
+  new vm.Script(fs.readFileSync('js/signature.js','utf8'));
+});
