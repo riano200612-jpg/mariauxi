@@ -32,3 +32,11 @@ html.signature{--cream:#f9f8f5;--cream2:#f0eee8;--white:#fff;--rose:#142d43;--ro
 @media(max-width:350px){.signature .hero-sound-label{display:none}.signature .hero-sound-pill{width:44px;justify-content:center;padding:0}}
 @media(hover:none){.signature #proyectos .swatch>a,.signature #proyectos .swatch>button{opacity:1!important;background:linear-gradient(transparent 62%,#142d43bb)!important;align-items:flex-end!important;padding-bottom:15px}.signature .lux-project-card:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){html.signature{scroll-behavior:auto}.signature .reveal{opacity:1!important;transform:none!important}.signature .lux-project-card,.signature .lux-card-media img,.signature .signature-primary,.signature .signature-secondary{transition:none!important;transform:none!important}}
+
+/* Keep the independent audiovisual and contact controls clear of each other. */
+.signature .signature-media-controls{position:absolute;left:clamp(16px,4vw,48px);bottom:clamp(20px,4vh,40px);display:flex;gap:7px;align-items:center;z-index:4}
+.signature .signature-media-controls .hero-sound{position:static;min-height:44px;flex-shrink:0}
+.signature-pause:not([hidden]){display:grid;place-items:center;width:44px;height:44px;flex-shrink:0;border:1px solid #d7be8280;border-radius:50%;color:#fff;background:#142d43bf;cursor:pointer;backdrop-filter:blur(12px)}
+.signature-pause svg{width:19px;height:19px}.signature-pause:hover{background:#142d43}
+.signature body.signature-hero-visible .whatsapp-float{visibility:hidden;opacity:0;pointer-events:none}
+@media(max-width:600px){.signature .signature-media-controls .hero-sound-label{display:none}.signature .signature-media-controls .hero-sound-pill{width:44px;justify-content:center;padding:0}}

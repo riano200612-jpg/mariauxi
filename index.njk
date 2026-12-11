@@ -1199,6 +1199,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <source src="{{ hero.video }}" type="video/mp4">
     </video>
   </div>
+  <div class="signature-media-controls">
   <button id="hero-sound-toggle" class="hero-sound" type="button" aria-pressed="false" hidden>
     <span class="hero-sound-pill">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1209,6 +1210,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <span class="hero-sound-label">Activar sonido</span>
     </span>
   </button>
+  <button type="button" id="signature-pause" class="signature-pause" aria-label="Pausar video" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg></button>
+  </div>
   <div class="hero-content">
     <a href="#coleccion" class="btn-outline signature-video-cta" data-i18n="signature_explore">Descubrir proyectos</a>
   </div>
@@ -1348,7 +1351,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <span data-i18n="contact_urgency_desc">Conversemos sobre el proyecto que mejor se adapte a ti.</span>
   </div>
 
-  <form id="lead-form" action="https://formspree.io/f/xgoqdogn" method="POST" class="reveal">
+  <form id="lead-form" action="{% if signaturePreview %}/#contacto{% else %}https://formspree.io/f/xgoqdogn{% endif %}" method="POST" class="reveal">
     <div style="display:flex; flex-direction:column; gap:1.2rem;">
       <label for="nombre" class="sr-only" data-i18n="form_name_label">Nombre completo</label>
       <input type="text" id="nombre" name="nombre" placeholder="Nombre completo" data-i18n-placeholder="form_name_ph" required autocomplete="name">
@@ -1808,6 +1811,7 @@ if (hoverCapable) {
 
 function safePlay(vid) {
   if (!vid) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { vid.autoplay = false; vid.pause(); return; }
   vid.muted = true;
   vid.loop = true;
   const playAttempt = () => {
@@ -1852,6 +1856,7 @@ if (heroVideo && heroSound) {
 const vidObs = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     const v = entry.target;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.pause(); return; }
     if (entry.isIntersecting && entry.intersectionRatio > 0) {
       v.loop = true;
       v.muted = true;

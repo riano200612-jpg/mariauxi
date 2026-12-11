@@ -59,3 +59,13 @@ test('Signature preserves all project links, filters and preview form guard', ()
   }
   new vm.Script(fs.readFileSync('js/signature.js','utf8'));
 });
+
+test('Signature separates media controls and blocks external preview form action', () => {
+  const html=fs.readFileSync('index.njk','utf8');
+  const js=fs.readFileSync('js/signature.js','utf8');
+  const css=fs.readFileSync('css/signature.css','utf8');
+  assert.ok(html.includes('id="signature-pause"'));
+  assert.ok(html.includes('{% if signaturePreview %}/#contacto'));
+  assert.ok(css.includes('signature-hero-visible .whatsapp-float'));
+  assert.ok(js.includes("video.addEventListener('pause', paint)"));
+});
