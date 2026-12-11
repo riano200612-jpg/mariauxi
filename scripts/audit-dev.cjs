@@ -22,27 +22,3 @@ try {
   console.log('QA_DEV_AUDIT ' + JSON.stringify({ totals:data.metadata.vulnerabilities, items }));
 } catch { console.log('QA_DEV_AUDIT_BLOCKED exit=' + String(audit.status)); }
 if (tests.status !== 0) process.exitCode = 1;
-
-
-// Produce a candidate lock in an ephemeral directory, not the checked-out tree.
-const fs = require('node:fs');
-const os = require('node:os');
-const path = require('node:path');
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mariauxi-lock-'));
-try {
-  for (const file of ['package.json', 'package-lock.json']) fs.copyFileSync(file, path.join(tmp, file));
-  const before = JSON.parse(fs.readFileSync(path.join(tmp, 'package-lock.json'), 'utf8'));
-  const update = spawnSync('npm', ['update', 'brace-expansion', 'markdown-it', 'ws', '--package-lock-only', '--ignore-scripts', '--no-audit', '--no-fund'], { cwd: tmp, encoding: 'utf8', timeout: 90000 });
-  console.log('QA_DEV_LOCK_UPDATE_EXIT ' + String(update.status));
-  if (update.status === 0) {
-    const after = JSON.parse(fs.readFileSync(path.join(tmp, 'package-lock.json'), 'utf8'));
-    const delta = Object.fromEntries([...new Set([...Object.keys(before.packages), ...Object.keys(after.packages)])].filter(key => JSON.stringify(before.packages[key]) !== JSON.stringify(after.packages[key])).map(key => [key, after.packages[key] || null]));
-    console.log('QA_DEV_LOCK_DELTA ' + JSON.stringify(delta));
-    const recheck = spawnSync('npm', ['audit', '--package-lock-only', '--json'], { cwd: tmp, encoding: 'utf8', timeout: 90000, maxBuffer: 10 * 1024 * 1024 });
-    try {
-      const data = JSON.parse(recheck.stdout || '');
-      if (!data.metadata || data.error) throw Error('No report');
-      console.log('QA_DEV_LOCK_RECHECK ' + JSON.stringify({ totals: data.metadata.vulnerabilities, affected: Object.keys(data.vulnerabilities || {}) }));
-    } catch { console.log('QA_DEV_LOCK_RECHECK_BLOCKED ' + String(recheck.status)); }
-  }
-} finally { fs.rmSync(tmp, { recursive: true, force: true }); }
