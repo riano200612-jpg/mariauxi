@@ -1,11 +1,7 @@
 (function () {
   'use strict'
 
-  const GITHUB_API =
-    'https://api.github.com/repos/riano200612-jpg/mariauxi/contents/contenido/proyectos?ref=main'
-
-  const RAW_BASE =
-    'https://raw.githubusercontent.com/riano200612-jpg/mariauxi/main/'
+  const PROJECT_INDEX = '/project-index.json'
 
   function parseValue (value) {
     value = value.trim()
@@ -35,7 +31,7 @@
     if (!match) return null
 
     const frontMatter = match[1]
-    const data = {}
+    const data = Object.create(null)
 
     frontMatter.split('\n').forEach(function (line) {
       const match = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/)
@@ -71,6 +67,17 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#039;')
+  }
+
+  function localAsset (value, folder, extensions) {
+    const raw = String(value || '').trim()
+    const path = raw.startsWith('/') ? raw.slice(1) : raw
+    if (!path.startsWith(folder + '/') || !/^[A-Za-z0-9_./% -]+$/.test(path)) return ''
+    let decoded
+    try { decoded = decodeURIComponent(path) } catch { return '' }
+    if (!/^[A-Za-z0-9_./ -]+$/.test(decoded) || decoded.split('/').some(part => !part || part === '.' || part === '..')) return ''
+    if (!extensions.includes(decoded.split('.').pop().toLowerCase())) return ''
+    return '/' + decoded.split('/').map(encodeURIComponent).join('/')
   }
 
   function slugify (value) {
@@ -157,15 +164,13 @@
       project.body || 'Proyecto residencial exclusivo en Cartagena.'
     )
 
-    const pdf = project.pdf
-      ? escapeHTML(project.pdf)
-      : ''
+    const pdf = localAsset(project.pdf, 'docum', ['pdf'])
 
     const brochure = galleryUrl && pdf
-      ? `<a class="c-arr" href="${escapeHTML(String(project.pdf).startsWith('/') ? project.pdf : '/' + project.pdf)}" target="_blank" rel="noopener noreferrer" aria-label="Ver book digital ${escapeHTML(title)}">↗</a>`
+      ? `<a class="c-arr" href="${escapeHTML(pdf)}" target="_blank" rel="noopener noreferrer" aria-label="Ver book digital ${escapeHTML(title)}">↗</a>`
       : pdf
       ? (function () {
-          const projectData = JSON.stringify({
+          const projectData = escapeHTML(JSON.stringify({
             title: project.title,
             cover: project.cover,
             body: project.body,
@@ -180,7 +185,7 @@
             parqueaderos: project.parqueaderos,
             pdf: project.pdf,
             mapa: project.mapa, gallery: project.gallery
-          }).replace(/'/g, '&#39;').replace(/"/g, '&quot;')
+          }))
           return `
           <button
             type="button"
@@ -207,7 +212,7 @@
         })()
       : ''
 
-    const cover = project.cover ? escapeHTML(project.cover) : ''
+    const cover = escapeHTML(localAsset(project.cover, 'img', ['webp', 'jpg', 'jpeg', 'png', 'avif']))
 
     const price = project.precio
       ? escapeHTML(project.precio)
@@ -229,7 +234,7 @@
         <!-- Botón translúcido de lujo -->
         <${galleryUrl ? 'a' : 'button'} ${galleryUrl ? 'href="' + galleryUrl + '"' : 'type="button"'} 
           aria-label="Descubrir ${mainTitle}" 
-          data-modal-project='${JSON.stringify({
+          data-modal-project='${escapeHTML(JSON.stringify({
             title: project.title,
             cover: project.cover,
             gallery: project.gallery,
@@ -245,7 +250,7 @@
             parqueaderos: project.parqueaderos,
             pdf: project.pdf,
             mapa: project.mapa
-          }).replace(/'/g, "&#39;").replace(/"/g, "&quot;")}' 
+          }))}' 
           ${galleryUrl ? '' : 'onclick="CMSProjectModal.open(JSON.parse(this.dataset.modalProject))"'} 
           style="position:absolute; inset:0; width:100%; height:100%; background:rgba(0,0,0,0); color:#fff; border:none; opacity:0; transition:all 0.6s cubic-bezier(0.16, 1, 0.3, 1); cursor:pointer; display:flex; align-items:center; justify-content:center; backdrop-filter:blur(0px); -webkit-backdrop-filter:blur(0px); z-index:2; text-decoration:none;" 
           onmouseover="this.style.opacity='1'; this.style.background='rgba(15,23,30,0.3)'; this.style.backdropFilter='blur(8px)'; this.style.webkitBackdropFilter='blur(8px)';" 
@@ -308,16 +313,11 @@
   async function loadCmsProjects () {
     try {
 
-      const response = await fetch(GITHUB_API, {
-        headers: {
-          Accept: 'application/vnd.github+json'
-        },
-        cache: 'no-store'
-      })
+      const response = await fetch(PROJECT_INDEX, { cache: 'no-cache' })
 
       if (!response.ok) {
         throw new Error(
-          'GitHub respondió con HTTP ' + response.status
+          'El índice local respondió con HTTP ' + response.status
         )
       }
 
@@ -326,7 +326,7 @@
       const markdownFiles = files.filter(function (file) {
         return (
           file.type === 'file' &&
-          file.name.toLowerCase().endsWith('.md')
+          /^[a-z0-9_-]+\.md$/i.test(file.name) && file.path === 'contenido/proyectos/' + file.name
         )
       })
 
@@ -334,7 +334,7 @@
       const projects = await Promise.all(
         markdownFiles.map(async function (file) {
           const rawResponse = await fetch(
-            RAW_BASE + file.path,
+            '/' + file.path,
             {
               cache: 'no-store'
             }
@@ -398,7 +398,7 @@
 
     /*
      * Seguridad:
-     * si GitHub/CMS falla, mostramos mensaje.
+     * si el índice local falla, mostramos mensaje.
      * El grid está vacío porque todo viene del CMS.
      */
     if (!projects.length) {
@@ -408,8 +408,6 @@
       grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--text-lt);font-family:var(--f-serif);font-size:1.2rem;">No se pudieron cargar los proyectos. <a href="#" onclick="location.reload()" style="color:var(--rose);text-decoration:underline;">Recargar</a></div>'
       return
     }
-
-      '[CMS] Renderizando',
 
     grid.innerHTML = projects
       .map(renderProjectCard)

@@ -1,0 +1,46 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const gallery = require('../_data/projectGalleries.json');
+const ProjectIndex = require('../project-index.11ty.js');
+const cms = fs.readFileSync('js/cms-projects.js', 'utf8');
+const modal = fs.readFileSync('js/cms/cms-project-modal.js', 'utf8');
+const expose = (source, start, end, names) => vm.runInNewContext(source.slice(source.indexOf(start), source.indexOf(end)) + '\n({' + names + '})');
+const functions = expose(cms, '  function parseValue', '  async function loadCmsProjects', 'localAsset, parseFrontMatter, renderProjectCard');
+const safeModal = expose(modal, '  function escapeHTML', '  function createModal', 'localAsset, safeMap');
+test('all 32 photos and five PDFs exist', () => {
+  assert.equal(Object.keys(gallery).length, 5);
+  let count=0;
+  for(const project of Object.values(gallery)) {
+    assert.equal(project.photos.length, project.captions.length);
+    for(const url of [...project.photos, project.pdf]) assert.ok(fs.statSync(decodeURIComponent(url.slice(1))).size > 0);
+    count += project.photos.length;
+  }
+  assert.equal(count,32);
+});
+test('local asset validation blocks traversal, active URLs and CSS injection', () => {
+  for(const value of ['javascript:alert(1)', '//evil.test/img/x.jpg', '/img/../x.jpg', '/img/%2e%2e/x.jpg', '/img/x%22.jpg', '/img/x%252e.jpg', '/img/x.svg']) assert.equal(functions.localAsset(value,'img',['jpg','webp']), '');
+  assert.equal(functions.localAsset('/img/reserva neo/x.jpg','img',['jpg']), '/img/reserva%20neo/x.jpg');
+  assert.equal(safeModal.safeMap('javascript:alert(1)'), '');
+  assert.equal(safeModal.safeMap('https://example.com/map'), 'https://example.com/map');
+});
+test('local project index resolves all markdown sources and routes', () => {
+  const index = JSON.parse(new ProjectIndex().render());
+  assert.equal(index.length,5);
+  for(const file of index) {
+    const parsed = functions.parseFrontMatter(fs.readFileSync(file.path,'utf8'));
+    const card = functions.renderProjectCard({...parsed.data, body: parsed.body},0);
+    assert.ok(card.includes('href="/'+(file.name==='oporto.md'?'oporto-tower':file.name.replace('.md',''))+'/"'));
+    assert.ok(card.includes('href="/docum/'));
+  }
+});
+test('CMS attributes escape entity injection', () => {
+  const card=functions.renderProjectCard({title:'Otro &quot; proyecto',cover:'/img/x.jpg',pdf:'docum/x.pdf',body:'<img onerror="alert(1)">',gallery:['/img/x.jpg']},0);
+  assert.ok(card.includes('&amp;quot;'));
+  assert.ok(card.includes('&lt;img'));
+  assert.ok(!card.includes('<img onerror='));
+});
+test('source scripts parse', () => {
+  for(const file of ['js/cms-projects.js','js/cms/cms-project-modal.js','js/cms-pages.js','js/vita-tower.js']) new vm.Script(fs.readFileSync(file,'utf8'));
+});

@@ -12,6 +12,23 @@
       .replace(/'/g, '&#039;')
   }
 
+  function localAsset (value, folder, extensions) {
+    const raw = String(value || '').trim()
+    const path = raw.startsWith('/') ? raw.slice(1) : raw
+    if (!path.startsWith(folder + '/') || !/^[A-Za-z0-9_./% -]+$/.test(path)) return ''
+    let decoded
+    try { decoded = decodeURIComponent(path) } catch { return '' }
+    if (!/^[A-Za-z0-9_./ -]+$/.test(decoded) || decoded.split('/').some(part => !part || part === '.' || part === '..')) return ''
+    if (!extensions.includes(decoded.split('.').pop().toLowerCase())) return ''
+    return '/' + decoded.split('/').map(encodeURIComponent).join('/')
+  }
+  function safeMap (value) {
+    try {
+      const url = new URL(String(value || ''))
+      return url.protocol === 'https:' && !url.username && !url.password ? url.href : ''
+    } catch { return '' }
+  }
+
   function createModal () {
     if (document.getElementById('cms-project-modal')) {
       modal = document.getElementById('cms-project-modal')
@@ -115,18 +132,19 @@
     createModal()
 
     const title = String(project.title || 'Proyecto')
-    const image = String(project.cover || '')
+    const image = localAsset(project.cover, 'img', ['webp', 'jpg', 'jpeg', 'png', 'avif'])
     const description = String(
       project.body ||
       'Proyecto residencial exclusivo en Cartagena.'
     )
 
     const mediaContainer = modal.querySelector('.cms-project-modal__media')
-    const images = Array.isArray(project.gallery) && project.gallery.length > 0 ? project.gallery : (image ? [image] : [])
+    const gallery = Array.isArray(project.gallery) ? project.gallery.map(value => localAsset(value, 'img', ['webp', 'jpg', 'jpeg', 'png', 'avif'])).filter(Boolean) : []
+    const images = gallery.length ? gallery : (image ? [image] : [])
     
     mediaContainer.innerHTML = '<style>.lux-scroll::-webkit-scrollbar { display: none; }</style>' +
       '<div class="lux-scroll" style="display:flex; overflow-x:auto; scroll-snap-type: x mandatory; width:100%; height:100%; scroll-behavior: smooth; scrollbar-width: none; -ms-overflow-style: none;">' + 
-      images.map(img => `<img src="${img}" alt="${title}" loading="lazy" style="flex:0 0 100%; width:100%; height:100%; object-fit:cover; scroll-snap-align: start;">`).join('') + 
+      images.map(img => `<img src="${escapeHTML(img)}" alt="${escapeHTML(title)}" loading="lazy" style="flex:0 0 100%; width:100%; height:100%; object-fit:cover; scroll-snap-align: start;">`).join('') + 
       '</div>'
     // (Etiqueta estática reemplazada por el carrusel de lujo)
 
@@ -157,10 +175,12 @@
 
     const actions = []
 
-    if (project.pdf) {
+    const pdf = localAsset(project.pdf, 'docum', ['pdf'])
+    const map = safeMap(project.mapa)
+    if (pdf) {
       actions.push(`
         <a
-          href="${escapeHTML(project.pdf)}"
+          href="${escapeHTML(pdf)}"
           target="_blank"
           rel="noopener noreferrer"
           class="cms-project-modal__button cms-project-modal__button--primary"
@@ -170,10 +190,10 @@
       `)
     }
 
-    if (project.mapa) {
+    if (map) {
       actions.push(`
         <a
-          href="${escapeHTML(project.mapa)}"
+          href="${escapeHTML(map)}"
           target="_blank"
           rel="noopener noreferrer"
           class="cms-project-modal__button"

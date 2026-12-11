@@ -23,7 +23,7 @@ function updateVideoElement (videoEl, videoPath) {
 }
 
 function parseFrontmatter (text) {
-  const meta = {}
+  const meta = Object.create(null)
   const matches = text.match(/^---([\s\S]*?)---/)
   if (!matches) return meta
   const lines = matches[1].split('\n')
@@ -33,11 +33,12 @@ function parseFrontmatter (text) {
     const parts = line.trim().split(':')
     if (parts.length >= 2) {
       const key = parts[0].trim()
+      if (['__proto__', 'constructor', 'prototype'].includes(key)) return
       const val = parts.slice(1).join(':').trim().replace(/^["']|["']$/g, '')
       if (line.startsWith('  ') && currentParent) {
         meta[currentParent][key] = val
       } else {
-        if (val === '') { currentParent = key; meta[key] = {} } else { currentParent = null; meta[key] = val }
+        if (val === '') { currentParent = key; meta[key] = Object.create(null) } else { currentParent = null; meta[key] = val }
       }
     }
   })
@@ -99,7 +100,7 @@ async function loadCMSHero () {
   const heroData = await fetchCMSFile('contenido/pagina/hero.md')
   if (heroData) {
     const elSub = document.querySelector('[data-i18n="hero_subtitle"]')
-    if (elSub && heroData.subtitulo) elSub.innerHTML = heroData.subtitulo
+    if (elSub && heroData.subtitulo) elSub.textContent = heroData.subtitulo
     if (heroData.video) {
       const heroVideoEl = document.querySelector('#hero-video-bg video')
       updateVideoElement(heroVideoEl, heroData.video)
