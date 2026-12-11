@@ -44,3 +44,18 @@ test('CMS attributes escape entity injection', () => {
 test('source scripts parse', () => {
   for(const file of ['js/cms-projects.js','js/cms/cms-project-modal.js','js/cms-pages.js','js/vita-tower.js']) new vm.Script(fs.readFileSync(file,'utf8'));
 });
+
+test('Signature preserves all project links, filters and preview form guard', () => {
+  const home=fs.readFileSync('index.njk','utf8');
+  const cards=fs.readFileSync('_includes/carrusel-inmobiliario.njk','utf8');
+  const css=fs.readFileSync('css/signature.css','utf8');
+  assert.ok(home.includes('id="signature-title"'));
+  assert.ok(home.includes('id="coleccion"'));
+  assert.ok(home.includes("event.preventDefault()"));
+  assert.ok(css.includes('.lux-project-card[hidden]'));
+  for(const slug of Object.keys(gallery)) {
+    assert.ok(cards.includes('id="'+slug+'" data-sector='));
+    assert.ok(cards.includes('href="/'+slug+'/"'));
+  }
+  new vm.Script(fs.readFileSync('js/signature.js','utf8'));
+});
