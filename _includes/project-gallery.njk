@@ -7,11 +7,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ project.title | escape }} | María Auxi</title>
   <meta name="description" content="{{ project.description | escape }}">
+  <meta name="robots" content="{% if signaturePreview %}noindex, nofollow{% else %}index, follow{% endif %}">
+  <link rel="canonical" href="https://mariauxi.com/{{ projectSlug | escape }}/">
   <link rel="icon" href="/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/vita-tower.css?v=signature3-20261211">
+  <link rel="stylesheet" href="/css/private-gallery.css?v=20261211">
   <script src="/js/vita-tower.js" defer></script>
 </head>
 <body>
@@ -36,6 +39,7 @@
       </div>
     </div>
 
+    <div class="private-gallery-facts">{% if projectSlug == "vita-tower" %}<span>62,15 m² construidos</span><span>2 alcobas</span><span>2 baños</span>{% endif %}<span>{{ photos | length }} imágenes del proyecto</span><a href="/?proyecto={{ projectSlug | escape }}#contacto">Solicitar asesoría ↗</a></div>
     <section class="gallery" aria-label="Galería de {{ project.title | escape }}">
       <div class="gallery-track">
         {% for photo in photos %}
@@ -63,7 +67,7 @@
   </main>
   <footer class="shell footer">
     <span>María Auxi</span>
-    <a href="/#contacto">Solicitar asesoría <span aria-hidden="true">→</span></a>
+    <a href="/?proyecto={{ projectSlug | escape }}#contacto">Solicitar asesoría <span aria-hidden="true">→</span></a>
   </footer>
 </body>
 </html>

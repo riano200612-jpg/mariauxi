@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es-CO" class="signature">
+<html lang="es-CO" class="signature private-collection">
 <head>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -1152,6 +1152,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="stylesheet" href="css/cms-project-modal.css">
   <link rel="stylesheet" href="/css/carrusel.css?v=313e0e2">
   <link rel="stylesheet" href="/css/signature.css?v=signature3-20261211">
+  <link rel="stylesheet" href="/css/private-collection.css?v=20261211">
 </head>
 <body>
 {% if not signaturePreview %}<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T9XLKSQB" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>{% endif %}
@@ -1218,21 +1219,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </section>
 
 <section class="signature-intro" aria-labelledby="signature-title">
-  <p class="signature-kicker">MARÍA AUXI <span aria-hidden="true">·</span> CARTAGENA DE INDIAS</p>
-  <h1 id="signature-title" data-i18n="signature_title">Proyectos residenciales.<br><em>Valor para toda la vida.</em></h1>
+  <p class="signature-kicker">PRIVATE COLLECTION <span aria-hidden="true">·</span> CARTAGENA DE INDIAS</p>
+  <h1 id="signature-title" data-i18n="signature_title">Arquitectura para vivir.<br><em>Patrimonio para el futuro.</em></h1>
   <p class="signature-lead" data-i18n="signature_lead">Descubre nuestra selección de proyectos inmobiliarios en Cartagena y recibe asesoría personalizada para vivir o invertir con confianza.</p>
   <div class="signature-actions"><a class="signature-primary" href="#coleccion" data-i18n="signature_explore">Descubrir proyectos</a><a class="signature-secondary" href="#contacto" data-i18n="signature_advice">Solicitar asesoría</a></div>
 </section>
 
-<div class="stats reveal">
-  <div class="stat"><div class="stat-n">{{ projectGalleries | length }}</div><div class="stat-l" data-i18n="signature_projects_count">Proyectos en portafolio</div></div>
-  <div class="stat"><div class="stat-n">25+</div><div class="stat-l" data-i18n="stat_experience">Años de trayectoria</div></div>
-  <div class="stat"><div class="stat-n">1.200+</div><div class="stat-l" data-i18n="stat_units">Unidades entregadas</div></div>
-  <div class="stat"><div class="stat-n">4</div><div class="stat-l" data-i18n="stat_zones">Zonas estratégicas</div></div>
-</div>
+<div class="private-proof"><span><strong>05</strong> <span data-i18n="pc_projects">Proyectos</span></span><span><strong>04</strong> <span data-i18n="pc_sectors">Sectores</span></span><span><strong>32</strong> <span data-i18n="pc_images">Imágenes del portafolio</span></span></div>
 
 <section id="coleccion" class="signature-collection" aria-labelledby="collection-title">
-  <div class="signature-section-head"><p class="signature-kicker" data-i18n="signature_selection">LA COLECCIÓN</p><h2 id="collection-title" data-i18n="signature_collection_title">Una colección <em>con carácter.</em></h2><p data-i18n="signature_collection_lead">Conoce cada proyecto, descubre su ubicación y explora su galería y catálogo digital.</p></div>
+  <div class="signature-section-head"><p class="signature-kicker" data-i18n="signature_selection">LA COLECCIÓN</p><h2 id="collection-title" data-i18n="signature_collection_title">Una colección <em>excepcional.</em></h2><p data-i18n="signature_collection_lead">Conoce cada proyecto, descubre su ubicación y explora su galería y catálogo digital.</p></div>
+  <div class="private-discovery"><label for="private-search" data-i18n="pc_search_label">Encuentra tu proyecto</label><input id="private-search" type="search" placeholder="Nombre o sector" data-i18n-placeholder="pc_search_placeholder" autocomplete="off"></div>
   <div class="signature-filters" role="group" aria-label="Filtrar proyectos por sector" hidden>
     <button type="button" data-sector="all" aria-pressed="true" data-i18n="signature_all">Todos</button>
     <button type="button" data-sector="torices" aria-pressed="false">Torices</button>
@@ -1242,7 +1239,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
   <div class="signature-collection-meta"><p id="signature-filter-count" aria-live="polite"></p><button id="signature-saved-filter" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.8 8.6c0 4.2-8.8 9.2-8.8 9.2S3.2 12.8 3.2 8.6a4.6 4.6 0 0 1 8.8-1.8 4.6 4.6 0 0 1 8.8 1.8Z"/></svg><span data-i18n="signature_saved">Guardados</span> <span id="signature-saved-count">0</span></button></div><p id="signature-empty" role="status" hidden data-i18n="signature_empty">No hay proyectos en esta selección.</p>
   {% include "carrusel-inmobiliario.njk" %}
-  <a href="#proyectos" class="signature-secondary signature-details" data-i18n="signature_details">Ver fichas de proyectos <span aria-hidden="true">↗</span></a>
+  <a href="#proyectos" class="signature-secondary signature-details" data-i18n="signature_details">Comparar proyectos <span aria-hidden="true">↗</span></a>
 </section>
 <script src="/js/carrusel.js?v=313e0e2"></script>
 
@@ -1292,7 +1289,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <div>
       <span class="tag reveal" data-i18n="mari_tag">María Auxi · Líder de Proyectos</span>
       <h2 class="sec-title reveal" style="margin-bottom:1.4rem;" data-i18n="mari_title">La persona detrás<br>de cada <em>proyecto</em></h2>
-      <p class="reveal" style="font-size:var(--size-sm);line-height:1.85;color:var(--text-lt);max-width:400px;" data-i18n="mari_desc">Con más de 25 años de trayectoria en proyectos residenciales en Cartagena de Indias, María Auxi combina conocimiento del mercado, visión estratégica y sensibilidad por el diseño.</p>
+      <p class="reveal" style="font-size:var(--size-sm);line-height:1.85;color:var(--text-lt);max-width:400px;" data-i18n="mari_desc">María Auxi combina conocimiento del mercado inmobiliario de Cartagena, visión estratégica y sensibilidad por el diseño. Una asesoría personal para cada decisión.</p>
     </div>
     <div class="reveal" style="display:flex;justify-content:center;">
       <div class="video-phone">
@@ -1314,14 +1311,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </div>
 </div>
 
-<section id="proyectos">
-  <div class="sec-head reveal">
-    <h2 class="sec-title" data-i18n="portafolio_title">Portafolio <em>2026</em></h2>
-    <a href="#contacto" class="sec-link" data-i18n="portafolio_link">Consultar disponibilidad →</a>
-  </div>
-
-  <div class="grid">
-  </div>
+<section id="proyectos" class="private-compare" aria-labelledby="private-compare-title">
+  <p class="signature-kicker" data-i18n="pc_compare_tag">TU SELECCIÓN</p>
+  <h2 class="sec-title" id="private-compare-title" data-i18n="pc_compare_title">Compara con <em>criterio.</em></h2>
+  <p data-i18n="pc_compare_intro">Elige hasta tres proyectos y consulta sus características lado a lado.</p>
+  <div id="private-compare-options" class="private-compare-options" hidden></div>
+  <p id="private-compare-message" role="status"></p>
+  <div id="private-compare-results" class="private-compare-results"></div>
+  <a class="signature-primary" href="#contacto" id="private-compare-contact" data-i18n="signature_advice">Solicitar asesoría</a>
 </section>
 
 <div class="quote-divider reveal">
@@ -1329,14 +1326,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <span class="quote-src">María Auxi · <span data-i18n="quote_src">Líder de Proyectos</span></span>
 </div>
 
-<section class="testimonial reveal">
-  <div class="testimonial-inner">
-    <blockquote data-i18n="testimonial_text">
-      "El acompañamiento fue excelente desde la selección del proyecto hasta la entrega. Una experiencia profesional y transparente."
-    </blockquote>
-    <cite data-i18n="testimonial_cite">— Cliente propietario</cite>
-  </div>
-</section>
+
 
 <section id="contacto">
   <span class="tag reveal" style="text-align:center;" data-i18n="contact_tag">Contacto Directo</span>
@@ -1347,6 +1337,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <span data-i18n="contact_urgency_desc">Identifiquemos el proyecto que mejor se adapte a tus objetivos, estilo de vida o planes de inversión.</span>
   </div>
 
+  <div class="private-concierge"><label for="private-purpose" data-i18n="pc_purpose">¿Qué estás buscando?</label><select id="private-purpose"><option value="comprar" data-i18n="form_interest_buy">Comprar vivienda</option><option value="invertir" data-i18n="form_interest_invest">Invertir</option><option value="informacion" data-i18n="form_interest_info">Información general</option></select><a id="private-whatsapp" class="signature-secondary" href="https://wa.me/573104325477" target="_blank" rel="noopener noreferrer" data-i18n="pc_whatsapp">Consultar por WhatsApp</a></div>
   <form id="lead-form" action="{% if signaturePreview %}/#contacto{% else %}https://formspree.io/f/xgoqdogn{% endif %}" method="POST" class="reveal">
     <div style="display:flex; flex-direction:column; gap:1.2rem;">
       <label for="nombre" class="sr-only" data-i18n="form_name_label">Nombre completo</label>
@@ -1384,24 +1375,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </form>
   <p id="signature-preview-message" role="status" hidden>Vista de prueba: no se envió ninguna solicitud comercial.</p>
 
-  <div class="trust-badges reveal">
-    <div class="trust-badge" data-i18n="trust_1">Más de 1200 unidades entregadas</div>
-    <div class="trust-badge" data-i18n="trust_2">25 años de experiencia</div>
-    <div class="trust-badge" data-i18n="trust_3">Atención personalizada</div>
-  </div>
-</section>
+  </section>
 
 <section id="ubicaciones">
   <div class="ubic-inner">
     <div>
       <span class="tag reveal" data-i18n="ubic_tag">Cartagena de Indias</span>
       <h2 class="sec-title reveal" data-i18n="ubic_title">Ubicaciones con <em>identidad propia.</em></h2>
-      <ul class="zones reveal">
-        <li class="zone"><div class="zone-dot"></div><span class="zone-nm">Manga</span><span class="zone-ct" data-i18n="ubic_manga">3 proyectos</span></li>
-        <li class="zone"><div class="zone-dot"></div><span class="zone-nm">Serena del Mar</span><span class="zone-ct" data-i18n="ubic_serena">1 proyecto</span></li>
-        <li class="zone"><div class="zone-dot"></div><span class="zone-nm">Torices · VIS</span><span class="zone-ct" data-i18n="ubic_torices">1 proyecto</span></li>
-        <li class="zone"><div class="zone-dot"></div><span class="zone-nm">La Providencia</span><span class="zone-ct" data-i18n="ubic_providencia">1 proyecto</span></li>
-      </ul>
+      <ul class="zones private-zones">
+<li><a class="zone" href="#coleccion" data-zone-filter="manga"><span class="zone-nm">Manga</span><span class="zone-ct">2 <span data-i18n="pc_projects_lower">proyectos</span> ↗</span></a></li>
+<li><a class="zone" href="#coleccion" data-zone-filter="torices"><span class="zone-nm">Torices</span><span class="zone-ct">1 <span data-i18n="pc_project_lower">proyecto</span> ↗</span></a></li>
+<li><a class="zone" href="#coleccion" data-zone-filter="providencia"><span class="zone-nm">La Providencia</span><span class="zone-ct">1 <span data-i18n="pc_project_lower">proyecto</span> ↗</span></a></li>
+<li><a class="zone" href="#coleccion" data-zone-filter="via90"><span class="zone-nm">Vía 90A</span><span class="zone-ct">1 <span data-i18n="pc_project_lower">proyecto</span> ↗</span></a></li>
+</ul>
     </div>
     <div class="map-art reveal d2">
       <iframe
@@ -1479,13 +1465,25 @@ const translations = {
     signature_desc_reserva_90_neo: "Un entorno residencial que integra espacios verdes y tranquilidad en la Vía 90A de Cartagena.",
     signature_desc_itaca_tower: "Interiores contemporáneos y piscina panorámica, en el sector de Manga.",
     signature_desc_marduk_tower: "Apartamentos de diseño contemporáneo y espacios versátiles en Manga.",
-    signature_title: "Proyectos residenciales.<br><em>Valor para toda la vida.</em>",
+    pc_search_label: "Encuentra tu proyecto",
+    pc_search_placeholder: "Nombre o sector",
+    pc_compare_tag: "TU SELECCIÓN",
+    pc_compare_title: "Compara con <em>criterio.</em>",
+    pc_compare_intro: "Elige hasta tres proyectos y consulta sus características lado a lado.",
+    pc_projects: "Proyectos",
+    pc_sectors: "Sectores",
+    pc_images: "Imágenes del portafolio",
+    pc_projects_lower: "proyectos",
+    pc_project_lower: "proyecto",
+    pc_purpose: "¿Qué estás buscando?",
+    pc_whatsapp: "Consultar por WhatsApp",
+    signature_title: "Arquitectura para vivir.<br><em>Patrimonio para el futuro.</em>",
     signature_lead: "Descubre nuestra selección de proyectos inmobiliarios en Cartagena y recibe asesoría personalizada para vivir o invertir con confianza.",
     signature_explore: 'Descubrir proyectos',
     signature_advice: "Solicitar asesoría",
     signature_projects_count: 'Proyectos en portafolio',
     signature_selection: 'LA COLECCIÓN',
-    signature_collection_title: "Una colección <em>con carácter.</em>",
+    signature_collection_title: "Una colección <em>excepcional.</em>",
     signature_collection_lead: "Conoce cada proyecto, descubre su ubicación y explora su galería y catálogo digital.",
     signature_all: 'Todos',
     signature_saved: 'Guardados',
@@ -1494,7 +1492,7 @@ const translations = {
     signature_book: "Catálogo digital",
     signature_inquire: "Solicitar información",
 
-    signature_details: 'Ver fichas de proyectos ↗',
+    signature_details: 'Comparar proyectos ↗',
     nav_logo: 'Líder de Proyectos',
     nav_projects: 'Proyectos',
     nav_locations: 'Ubicaciones',
@@ -1524,7 +1522,7 @@ const translations = {
     oporto_card_desc: 'Diseñado para familias que buscan crecimiento patrimonial con conectividad inmediata al Portal de Transcaribe.',
     mari_tag: 'María Auxi · Líder de Proyectos',
     mari_title: 'La persona detrás<br>de cada <em>proyecto</em>',
-    mari_desc: "Con más de 25 años de trayectoria en proyectos residenciales en Cartagena de Indias, María Auxi combina conocimiento del mercado, visión estratégica y sensibilidad por el diseño.",
+    mari_desc: "María Auxi combina conocimiento del mercado inmobiliario de Cartagena, visión estratégica y sensibilidad por el diseño. Una asesoría personal para cada decisión.",
     mari_discover: 'Descubre',
     portafolio_title: 'Portafolio <em>2026</em>',
     portafolio_link: 'Consultar disponibilidad →',
@@ -1598,13 +1596,25 @@ const translations = {
     signature_desc_reserva_90_neo: "A residential setting with green spaces and tranquillity on Cartagena's Vía 90A.",
     signature_desc_itaca_tower: "Contemporary interiors and a panoramic swimming pool in Manga.",
     signature_desc_marduk_tower: "Contemporary apartments with versatile spaces in Manga.",
-    signature_title: "Exceptional residences.<br><em>Lasting value.</em>",
+    pc_search_label: "Find your property",
+    pc_search_placeholder: "Name or location",
+    pc_compare_tag: "YOUR SELECTION",
+    pc_compare_title: "Compare with <em>confidence.</em>",
+    pc_compare_intro: "Choose up to three developments and compare their features side by side.",
+    pc_projects: "Properties",
+    pc_sectors: "Locations",
+    pc_images: "Portfolio images",
+    pc_projects_lower: "properties",
+    pc_project_lower: "property",
+    pc_purpose: "What are you looking for?",
+    pc_whatsapp: "Inquire via WhatsApp",
+    signature_title: "Architecture for living.<br><em>Legacy for the future.</em>",
     signature_lead: "Discover our selection of residential developments in Cartagena, with personal guidance to help you find a home or invest with confidence.",
     signature_explore: 'Explore projects',
     signature_advice: "Request a consultation",
     signature_projects_count: 'Projects in portfolio',
     signature_selection: 'THE COLLECTION',
-    signature_collection_title: "A collection <em>with character.</em>",
+    signature_collection_title: "An exceptional <em>collection.</em>",
     signature_collection_lead: "Discover each development, its location, photo gallery and digital brochure.",
     signature_all: 'All',
     signature_saved: 'Saved',
@@ -1613,7 +1623,7 @@ const translations = {
     signature_book: "Digital brochure",
     signature_inquire: "Request information",
 
-    signature_details: 'View project details ↗',
+    signature_details: 'Compare properties ↗',
     nav_logo: 'Project Leader',
     nav_projects: 'Projects',
     nav_locations: 'Locations',
@@ -1643,7 +1653,7 @@ const translations = {
     oporto_card_desc: 'Designed for families seeking wealth growth with immediate connectivity to the Transcaribe Portal.',
     mari_tag: 'María Auxi · Project Leader',
     mari_title: 'The person behind<br>every <em>project</em>',
-    mari_desc: "With more than 25 years of experience in residential developments in Cartagena de Indias, María Auxi combines market knowledge, strategic insight and an appreciation for design.",
+    mari_desc: "María Auxi combines knowledge of Cartagena's property market, strategic insight and an appreciation for design. Personal guidance for every decision.",
     mari_discover: 'Discover',
     portafolio_title: 'Portfolio <em>2026</em>',
     portafolio_link: 'Check Availability →',
@@ -1994,8 +2004,8 @@ if (leadForm) {
   });
 }
 </script>
-  <script src="/js/cms/cms-project-modal.js?v=audit-dev-20261211"></script>
-  <script src="/js/cms-projects.js?v=audit-dev-20261211"></script>
+
   <script src="/js/signature.js?v=signature3-20261211" defer></script>
+  <script src="/js/private-collection.js?v=20261211" defer></script>
 </body>
 </html>

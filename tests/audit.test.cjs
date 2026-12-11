@@ -94,3 +94,11 @@ test('Signature III gold hierarchy and bilingual project copy preserve assets', 
   assert.ok(cards.includes('href="'+p.pdf+'"'));
  }
 });
+
+test('Private Collection uses only original project media and has a single portfolio',()=>{
+ const html=fs.readFileSync('index.njk','utf8'), cards=fs.readFileSync('_includes/carrusel-inmobiliario.njk','utf8'), tpl=fs.readFileSync('_includes/project-gallery.njk','utf8');
+ assert.ok(html.includes('private-compare-options'));assert.ok(html.includes('private-search'));assert.ok(!html.includes('src="/js/cms-projects.js'));
+ for(const p of Object.values(gallery)){assert.ok(cards.includes(p.pdf));assert.ok(p.photos.some(photo=>cards.includes('src="'+photo+'"')));}
+ assert.ok(tpl.includes('private-gallery-facts'));assert.ok(tpl.includes('signaturePreview'));
+ new vm.Script(fs.readFileSync('js/private-collection.js','utf8'));
+});

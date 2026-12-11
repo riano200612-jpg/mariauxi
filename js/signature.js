@@ -13,11 +13,16 @@
   try { const stored = JSON.parse(localStorage.getItem('mariauxi-saved-projects-v1') || '[]'); if(Array.isArray(stored)) saved = new Set(stored.filter(id => allowed.has(id))); } catch {}
   let sector = 'all';
   let onlySaved = false;
+  const search = document.getElementById('private-search');
+  const norm = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  search?.addEventListener('input',apply);
   const en = () => document.documentElement.lang.startsWith('en');
   function apply() {
     let visible = 0;
     for (const card of cards) {
-      const show = (sector === 'all' || card.dataset.sector === sector) && (!onlySaved || saved.has(card.id));
+      const query = norm(search?.value.trim() || '');
+      const matches = norm(card.dataset.title + ' ' + card.querySelector('.signature-property-location').textContent).includes(query);
+      const show = (sector === 'all' || card.dataset.sector === sector) && (!onlySaved || saved.has(card.id)) && matches;
       card.hidden = !show;
       if (show) visible++;
       const button = card.querySelector('[data-save]');
@@ -34,6 +39,7 @@
   if(savedButton){savedButton.hidden=false;savedButton.addEventListener('click',()=>{onlySaved=!onlySaved;sector='all';apply();});}
   document.querySelectorAll('[data-inquire]').forEach(link=>link.addEventListener('click',()=>{const select=document.getElementById('proyecto');if(select&&Array.from(select.options).some(option=>option.value===link.dataset.inquire))select.value=link.dataset.inquire;}));
   new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  document.querySelectorAll('[data-zone-filter]').forEach(link=>link.addEventListener('click',()=>{sector=link.dataset.zoneFilter;onlySaved=false;if(search)search.value='';apply();}));
   filters.hidden = false;
   apply();
   const hero = document.getElementById('hero');
