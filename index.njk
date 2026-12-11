@@ -408,6 +408,39 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* Portada vertical Mariauxi */
   #hero-video-bg::before { content: ''; position:absolute; inset:-24px; background:linear-gradient(rgba(10,47,82,.45),rgba(10,47,82,.55)),url('/img/uploads/auxi-portada-nueva.jpg') center/cover no-repeat; filter:blur(24px); }
   #hero-video-bg video { position:relative; object-fit:contain; opacity:1; }
+  .hero-sound {
+    position: absolute;
+    left: clamp(12px, 3vw, 28px);
+    bottom: clamp(16px, 4vh, 34px);
+    z-index: 2;
+    min-height: 44px;
+    padding: 4px 0;
+    border: 0;
+    background: transparent;
+    color: #fff9ee;
+    cursor: pointer;
+    font: 400 .75rem/1 var(--f-sans);
+    letter-spacing: .035em;
+  }
+  .hero-sound-pill {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 34px;
+    padding: .4rem .75rem;
+    border: 1px solid rgba(233, 210, 159, .65);
+    border-radius: 999px;
+    background: rgba(8, 30, 49, .72);
+    box-shadow: 0 3px 14px rgba(8, 23, 38, .2);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    transition: background .2s, border-color .2s;
+  }
+  .hero-sound svg { width: 15px; height: 15px; }
+  .hero-sound .sound-waves, .hero-sound[aria-pressed="true"] .sound-off { display: none; }
+  .hero-sound[aria-pressed="true"] .sound-waves { display: initial; }
+  .hero-sound:hover .hero-sound-pill { background: #122f49; border-color: #f0d5a0; }
+  .hero-sound:focus-visible { outline: 2px solid #f0d5a0; outline-offset: 2px; border-radius: 999px; }
   #hero .hero-content { position:absolute; bottom:clamp(20px,4vh,40px); right:clamp(20px,4vw,60px); margin:0; padding:0; }
   @media(max-width:640px) { #hero .hero-content { right:12px; left:auto; bottom:16px; } }
   .hero-content { position: relative; z-index: 2; text-align: center; padding: 0 clamp(1.5rem, 4vw, 3rem); max-width: 700px; margin: 0 auto; }
@@ -1165,6 +1198,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <source src="{{ hero.video }}" type="video/mp4">
     </video>
   </div>
+  <button id="hero-sound-toggle" class="hero-sound" type="button" aria-pressed="false" hidden>
+    <span class="hero-sound-pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5 6 9H2v6h4l5 4z"/>
+        <path class="sound-off" d="m16 9 6 6m0-6-6 6"/>
+        <path class="sound-waves" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>
+      </svg>
+      <span class="hero-sound-label">Activar sonido</span>
+    </span>
+  </button>
   <div class="hero-content">
     <a href="#contacto" class="btn-outline" data-i18n="hero_cta">Solicitar asesoría</a>
   </div>
@@ -1730,7 +1773,29 @@ function safePlay(vid) {
   }
 }
 
-document.querySelectorAll('#hero-video-bg video').forEach(v => safePlay(v));
+const heroVideo = document.querySelector('#hero-video-bg video');
+const heroSound = document.getElementById('hero-sound-toggle');
+if (heroVideo && heroSound) {
+  const heroSoundLabel = heroSound.querySelector('.hero-sound-label');
+  const syncHeroSound = () => {
+    heroSoundLabel.textContent = heroVideo.muted ? 'Activar sonido' : 'Silenciar';
+    heroSound.setAttribute('aria-pressed', String(!heroVideo.muted));
+  };
+  safePlay(heroVideo);
+  heroVideo.addEventListener('volumechange', syncHeroSound);
+  heroSound.addEventListener('click', async () => {
+    heroVideo.muted = !heroVideo.muted;
+    syncHeroSound();
+    try {
+      await heroVideo.play();
+    } catch {
+      heroVideo.muted = true;
+      syncHeroSound();
+    }
+  });
+  syncHeroSound();
+  heroSound.hidden = false;
+}
 
 const vidObs = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
@@ -1850,5 +1915,5 @@ if (leadForm) {
 </script>
   <script src="/js/cms/cms-project-modal.js?v=313e0e2"></script>
   <script src="/js/cms-projects.js?v=vita-native-20261211"></script>
-<style>#hero-sound-toggle{position:absolute;left:clamp(12px,3vw,24px);bottom:clamp(16px,4vh,32px);z-index:10;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:transparent;cursor:pointer;color:#fff;-webkit-tap-highlight-color:transparent}#hero-sound-toggle .hero-sound-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid rgba(215,190,130,.5);background:rgba(10,47,82,.38);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .3s,border-color .3s}#hero-sound-toggle svg{width:16px;height:16px}#hero-sound-toggle:hover .hero-sound-icon,#hero-sound-toggle:focus-visible .hero-sound-icon{background:rgba(10,47,82,.85);border-color:#D7BE82}#hero-sound-toggle:focus-visible{outline:2px solid #D7BE82;outline-offset:2px;border-radius:50%}</style><script>(()=>{const h=document.querySelector('#hero'),v=h&&h.querySelector('video');if(!v)return;const b=document.createElement('button');b.id='hero-sound-toggle';b.type='button';h.appendChild(b);const speaker='<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>';const paint=()=>{const label=v.muted?'Activar sonido':'Silenciar';b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',String(!v.muted));b.title=label;b.innerHTML='<span class="hero-sound-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+speaker+(v.muted?'<path d="m17 9 6 6m0-6-6 6"/>':'<path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>')+'</svg></span>'};v.muted=true;v.addEventListener('volumechange',paint);b.addEventListener('click',()=>{v.muted=!v.muted;paint();const p=v.play();if(p&&p.catch)p.catch(()=>{v.muted=true;paint();v.play().catch(()=>{})})});paint()})();</script></body>
+</body>
 </html>
