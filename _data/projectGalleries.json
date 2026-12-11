@@ -1,0 +1,131 @@
+{
+  "vita-tower": {
+    "title": "Vita Tower",
+    "first": "Vita",
+    "rest": "Tower",
+    "sector": "Torices",
+    "city": "Cartagena",
+    "description": "Apartamentos de 62,15 m² con balcón en Torices, un barrio tradicional de Cartagena.",
+    "pdf": "/docum/vita-tower-book-digital.pdf",
+    "photos": [
+      "/img/carrusel/vita-tower/01-fachada.webp",
+      "/img/carrusel/vita-tower/02-vista-aerea.webp",
+      "/img/carrusel/vita-tower/03-torre.webp",
+      "/img/carrusel/vita-tower/04-salon-social.webp",
+      "/img/carrusel/vita-tower/05-gimnasio.webp",
+      "/img/carrusel/vita-tower/06-lobby.webp",
+      "/img/carrusel/vita-tower/07-sala-comedor.webp",
+      "/img/carrusel/vita-tower/08-sala-balcon.webp",
+      "/img/carrusel/vita-tower/09-cocina.webp",
+      "/img/carrusel/vita-tower/10-master-plan.webp"
+    ],
+    "captions": [
+      "Fachada",
+      "Vista aérea",
+      "Torre",
+      "Salón social",
+      "Gimnasio",
+      "Lobby",
+      "Sala comedor",
+      "Sala y balcón",
+      "Cocina",
+      "Plano general"
+    ]
+  },
+  "reserva-90-neo": {
+    "title": "Reserva 90 NEO",
+    "first": "Reserva",
+    "rest": "90 NEO",
+    "sector": "Vía 90A",
+    "city": "Cartagena",
+    "description": "Refugio natural ideal para inversionistas que valoran la tranquilidad, espacios verdes y valorización sostenida en Cartagena.",
+    "pdf": "/docum/reserva-90-NEO-book-digital.pdf",
+    "photos": [
+      "/img/carrusel/reserva%20neo-tower/01-exterior-atardecer.jpg",
+      "/img/carrusel/reserva%20neo-tower/02-piscina-y-fachada.jpg",
+      "/img/carrusel/reserva%20neo-tower/03-vista-aerea-proyecto.jpg",
+      "/img/carrusel/reserva%20neo-tower/04-gimnasio.jpg",
+      "/img/carrusel/reserva%20neo-tower/05-interior-apartamento.jpg"
+    ],
+    "captions": [
+      "Exterior al atardecer",
+      "Piscina y fachada",
+      "Vista aérea del proyecto",
+      "Gimnasio",
+      "Interior del apartamento"
+    ]
+  },
+  "oporto-tower": {
+    "title": "Oporto Tower",
+    "first": "Oporto",
+    "rest": "Tower",
+    "sector": "La Providencia",
+    "city": "Cartagena",
+    "description": "Diseñado para familias que buscan crecimiento patrimonial con conectividad inmediata al Portal de Transcaribe.",
+    "pdf": "/docum/oporto-book-digital.pdf",
+    "photos": [
+      "/img/carrusel/oporto-tower/01-fachada-principal.jpg",
+      "/img/carrusel/oporto-tower/02-vista-aerea.jpg",
+      "/img/carrusel/oporto-tower/03-fachadas-al-atardecer.jpg",
+      "/img/carrusel/oporto-tower/04-terraza-mirador.jpg",
+      "/img/carrusel/oporto-tower/05-zona-infantil.jpg",
+      "/img/carrusel/oporto-tower/06-sala-apartamento.jpg",
+      "/img/carrusel/oporto-tower/07-gimnasio.jpg",
+      "/img/carrusel/oporto-tower/08-cocina-apartamento.jpg"
+    ],
+    "captions": [
+      "Fachada principal",
+      "Vista aérea",
+      "Fachadas al atardecer",
+      "Terraza mirador",
+      "Zona infantil",
+      "Sala apartamento",
+      "Gimnasio",
+      "Cocina apartamento"
+    ]
+  },
+  "itaca-tower": {
+    "title": "Ítaca Tower",
+    "first": "Ítaca",
+    "rest": "Tower",
+    "sector": "Manga",
+    "city": "Cartagena",
+    "description": "Interiores contemporáneos y piscina panorámica. Para quienes buscan estilo, funcionalidad y ubicación premium en Cartagena.",
+    "pdf": "/docum/itaca-tower-book-digital-2024.pdf",
+    "photos": [
+      "/img/carrusel/itaca-tower/page-01.webp",
+      "/img/carrusel/itaca-tower/page-02.webp",
+      "/img/carrusel/itaca-tower/page-03.webp",
+      "/img/carrusel/itaca-tower/05_itaca_vista_balcon_panoramica.webp",
+      "/img/carrusel/itaca-tower/06_itaca_piscina.webp"
+    ],
+    "captions": [
+      "Imagen del proyecto 1",
+      "Imagen del proyecto 2",
+      "Imagen del proyecto 3",
+      "Vista panorámica desde el balcón",
+      "Piscina"
+    ]
+  },
+  "marduk-tower": {
+    "title": "Marduk Tower",
+    "first": "Marduk",
+    "rest": "Tower",
+    "sector": "Manga · 2da Av.",
+    "city": "Cartagena",
+    "description": "Apartamentos modernos con diseño versátil y helipuerto privado. Para inversionistas y residentes que buscan diferenciarse.",
+    "pdf": "/docum/marduk-book-digital-2026.pdf",
+    "photos": [
+      "/img/carrusel/marduk-tower/01_marduk_fachada_torre.webp",
+      "/img/carrusel/marduk-tower/02_marduk_solarium_piscina.webp",
+      "/img/carrusel/marduk-tower/03_marduk_gimnasio.webp",
+      "/img/carrusel/marduk-tower/04_marduk_interior_apartamento.webp"
+    ],
+    "captions": [
+      "Fachada de la torre",
+      "Solárium y piscina",
+      "Gimnasio",
+      "Interior del apartamento"
+    ]
+  }
+}

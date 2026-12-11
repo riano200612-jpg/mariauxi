@@ -1,0 +1,69 @@
+{% set photos = project.photos %}
+{% set captions = project.captions %}
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ project.title | escape }} | María Auxi</title>
+  <meta name="description" content="{{ project.description | escape }}">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Jost:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/vita-tower.css">
+  <script src="/js/vita-tower.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="wordmark" href="/">María Auxi</a>
+      <a class="back-link" href="/#{{ projectSlug }}"><span aria-hidden="true">←</span> Volver a proyectos</a>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="intro">
+      <div>
+        <p class="location">{{ project.sector | escape }} <span aria-hidden="true">·</span> {{ project.city | escape }}</p>
+        <h1>{{ project.first | escape }} <em>{{ project.rest | escape }}</em></h1>
+      </div>
+      <div class="intro-details">
+        <p>{{ project.description | escape }}</p>
+        <a class="brochure" href="{{ project.pdf | escape }}" target="_blank" rel="noopener noreferrer">
+          Ver brochure <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+
+    <section class="gallery" aria-label="Galería de {{ project.title | escape }}">
+      <div class="gallery-track">
+        {% for photo in photos %}
+        <figure class="slide" id="foto-{{ loop.index }}" data-caption="{{ captions[loop.index0] }}">
+          <img src="{{ photo }}" alt="{{ captions[loop.index0] | escape }} de {{ project.title | escape }}" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+        </figure>
+        {% endfor %}
+      </div>
+      <div class="gallery-bar">
+        <p class="caption" aria-live="polite">{{ captions[0] }}</p>
+        <div class="gallery-controls" hidden>
+          <button type="button" data-step="-1"><span aria-hidden="true">←</span> Anterior</button>
+          <span class="counter" aria-live="polite">01 / {{ photos | length }}</span>
+          <button type="button" data-step="1">Siguiente <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <nav class="thumbs" aria-label="Elegir fotografía">
+        {% for photo in photos %}
+        <a href="#foto-{{ loop.index }}" aria-label="Foto {{ loop.index }}: {{ captions[loop.index0] }}"{% if loop.first %} aria-current="true"{% endif %}>
+          <img src="{{ photo }}" alt="" decoding="async">
+        </a>
+        {% endfor %}
+      </nav>
+    </section>
+  </main>
+  <footer class="shell footer">
+    <span>María Auxi</span>
+    <a href="/#contacto">Solicitar asesoría <span aria-hidden="true">→</span></a>
+  </footer>
+</body>
+</html>
