@@ -362,3 +362,16 @@
   border-color: rgba(212, 175, 55, 0.4);
 }
 /* Duplicado eliminado: .lux-glass-btn ya está definido arriba */
+
+/* Vita Tower: fotografías completas sin zoom excesivo */
+.lux-modal-img-wrap:has(img[src*="/vita-tower/"]) {
+  height: min(60vh, 560px);
+  min-height: 0;
+}
+.lux-modal-img-wrap img[src*="/vita-tower/"],
+.cms-project-modal__media img[src*="vita-tower/"],
+.cms-project-modal__media img[src*="vita-cover.webp"] {
+  object-fit: contain !important;
+  object-position: center !important;
+  transform: none !important;
+}

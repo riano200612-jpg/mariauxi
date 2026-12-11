@@ -352,7 +352,8 @@
         })
       )
 
-      return projects.filter(Boolean)
+      return projects.filter(Boolean).sort((a, b) =>
+        Number(b.slug === 'vita-tower') - Number(a.slug === 'vita-tower'))
     } catch (error) {
       console.warn(
         '[CMS] No se pudieron cargar los proyectos:',

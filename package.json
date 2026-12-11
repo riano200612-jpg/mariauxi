@@ -4,7 +4,8 @@
   "description": "Este repositorio usa Decap CMS con backend GitHub para administrar contenido desde `admin/index.html`.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "eleventy"
   },
   "repository": {
     "type": "git",
