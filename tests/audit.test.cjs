@@ -81,3 +81,16 @@ test('Signature II preserves five original property routes, brochures and inquir
   assert.ok(fs.readFileSync('index.njk','utf8').includes('signature-saved-filter'));
   new vm.Script(fs.readFileSync('js/signature.js','utf8'));
 });
+
+test('Signature III gold hierarchy and bilingual project copy preserve assets', () => {
+ const html=fs.readFileSync('index.njk','utf8');
+ const cards=fs.readFileSync('_includes/carrusel-inmobiliario.njk','utf8');
+ const css=fs.readFileSync('css/signature.css','utf8');
+ assert.ok(css.includes('--signature-gold:#866529'));
+ for(const [slug,p] of Object.entries(gallery)){
+  const key='signature_desc_'+slug.replaceAll('-','_');
+  assert.ok(cards.includes('data-i18n="'+key+'"'));
+  assert.equal((html.match(new RegExp(key+':','g'))||[]).length,2);
+  assert.ok(cards.includes('href="'+p.pdf+'"'));
+ }
+});

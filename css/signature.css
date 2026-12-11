@@ -63,3 +63,25 @@ html.signature{--f-serif:'Newsreader',Georgia,serif;--f-sans:'Manrope',Arial,san
 .signature .sec-title,.signature .sec-title em{font-size:clamp(2rem,3.6vw,3.35rem);font-weight:400;letter-spacing:-.025em;color:#152e42}.signature .manifesto-foot p,.signature .mari-grid p{font-size:1rem;line-height:1.8}.signature .quote-divider blockquote{font:400 italic clamp(1.85rem,3vw,3rem)/1.2 var(--f-serif);letter-spacing:-.02em}.signature .btn-p,.signature .btn-outline,.signature .sec-link{font-weight:600;letter-spacing:.025em;text-transform:none}.signature #proyectos .card .c-name{font:500 1.85rem/1.08 var(--f-serif)}.signature #proyectos .card .c-desc{font-size:.85rem}.signature #contacto input,.signature #contacto textarea,.signature #contacto select{font-family:var(--f-sans);font-size:.94rem}.signature #contacto .urgencia{border:1px solid var(--border);background:transparent;box-shadow:none}.signature .hero-sound-pill,.signature .signature-pause:not([hidden]),.signature #hero .signature-video-cta{background:#152e42dd;border-color:#ffffff50}
 @media(max-width:760px){.signature .signature-intro{display:block;padding-block:42px}.signature .signature-intro h1{font-size:clamp(2.85rem,10vw,4rem);max-width:none}.signature .signature-intro .signature-lead{margin-top:17px}.signature .signature-actions{flex-direction:row;align-items:center;flex-wrap:wrap;max-width:none;margin-top:19px}.signature .signature-section-head{display:block}.signature .signature-section-head h2{font-size:clamp(2.55rem,8vw,3.4rem);margin:12px 0}.signature .signature-section-head>p:last-child{margin-top:12px}.signature .lux-projects-grid{grid-template-columns:1fr;gap:27px}.signature-property-photo{aspect-ratio:16/12}.signature-property-content{padding:16px 0 12px}.signature-property-content h3{font-size:2.15rem}.signature-property-description{font-size:.88rem}.signature .signature-primary,.signature .signature-secondary{padding-inline:13px;font-size:.76rem}.signature .nav-logo span{display:none}.signature .signature-collection{padding-top:46px}}
 @media(prefers-reduced-motion:reduce){.signature-property-photo img{transition:none!important;transform:none!important}}
+
+/* Signature III — restrained champagne accents, readable gold on ivory. */
+html.signature{--signature-gold:#866529;--signature-gold-light:#d7be82;--signature-gold-line:#b79b60;--signature-ink:#142d43}
+.signature .signature-intro h1,.signature .signature-section-head h2,.signature .sec-title,.signature .sec-title em,.signature #contacto .sec-title,.signature .signature-property-content h3,.signature #proyectos .card .c-name{color:var(--signature-gold)!important;font-family:var(--f-serif);font-weight:500;letter-spacing:-.032em}
+.signature .signature-intro h1{font-size:clamp(2.5rem,4.8vw,4.6rem);line-height:1.06}
+.signature .signature-intro h1 em,.signature .signature-section-head h2 em{font-weight:400;font-style:italic;color:inherit}
+.signature .signature-section-head h2{font-size:clamp(2.45rem,4.1vw,3.9rem);line-height:1.1}
+.signature .signature-property-content h3 a{color:inherit}
+.signature .signature-kicker,.signature .tag,.signature .signature-property-location{color:var(--signature-gold);font-weight:600}
+.signature .signature-primary,.signature .signature-property-main,.signature #contacto .btn-p{background:var(--signature-ink);border:1px solid var(--signature-gold-line);color:#fff}
+.signature .signature-secondary,.signature .signature-property-link{text-decoration-color:var(--signature-gold-line)!important}
+.signature .signature-secondary{border-color:var(--signature-gold-line)}
+.signature .signature-property-content,.signature .signature-collection-meta{border-bottom:1px solid #b79b6045}
+.signature .signature-property-main:hover,.signature .signature-primary:hover{background:#263d4f}
+.signature .signature-property-link:hover,.signature .signature-property-content h3 a:hover{color:#694a18}
+.signature .signature-save:not([hidden]){border-color:#b79b6099}.signature .signature-save[aria-pressed=true]{color:var(--signature-gold)}.signature .signature-save[aria-pressed=true] svg{fill:var(--signature-gold)}
+.signature .signature-filters button[aria-pressed=true]{border-color:var(--signature-gold-line)}
+.signature .stat-n,.signature .quote-divider blockquote,.signature .quote-divider blockquote em{color:var(--signature-gold)}
+.signature .signature-nav:not(.scrolled) .nav-logo{color:#f3e5c5}.signature .signature-nav.scrolled .nav-logo{color:var(--signature-gold)}
+.signature footer .ft-brand{color:#d7be82}
+.signature .signature-property-description{line-height:1.72}.signature .signature-property-actions{column-gap:12px}
+@media(max-width:760px){.signature .signature-intro h1{font-size:clamp(2.55rem,9vw,3.65rem)}.signature .signature-section-head h2{font-size:clamp(2.35rem,7vw,3.2rem)}}

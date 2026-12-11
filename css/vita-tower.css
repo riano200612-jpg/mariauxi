@@ -193,3 +193,6 @@ h1 em { font-weight: 400; }
 
 /* Match the editorial typography while preserving the approved gallery geometry. */
 :root{--serif:'Newsreader',Georgia,serif;--sans:'Manrope',Arial,sans-serif} .wordmark{font-weight:500} h1{font-size:clamp(3rem,7vw,6rem);line-height:1;letter-spacing:-.04em}.intro-details p{font-size:.94rem}.brochure,.back-link,.footer a,.gallery-controls button{font-weight:600;letter-spacing:0}.caption{font-style:normal;font-weight:400}.location{letter-spacing:.12em}
+
+/* Signature III — gold editorial hierarchy, unchanged gallery dimensions. */
+:root{--gold:#866529;--gold-line:#b79b60} h1,.wordmark,.caption{color:var(--gold)} h1{font-weight:500;letter-spacing:-.035em} h1 em{font-weight:400} .brochure{border-color:var(--gold-line)} .masthead{border-bottom-color:#b79b6050}
