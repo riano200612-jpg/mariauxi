@@ -102,3 +102,5 @@ test('Private Collection uses only original project media and has a single portf
  assert.ok(tpl.includes('private-gallery-facts'));assert.ok(tpl.includes('signaturePreview'));
  new vm.Script(fs.readFileSync('js/private-collection.js','utf8'));
 });
+
+test('Vita film is optional, isolated and does not autoplay',()=>{const tpl=fs.readFileSync('_includes/project-gallery.njk','utf8');const cards=fs.readFileSync('_includes/carrusel-inmobiliario.njk','utf8');assert.ok(tpl.includes('projectSlug == "vita-tower" and vitaVideo'));assert.ok(tpl.includes('controls playsinline preload="none"'));assert.ok(tpl.includes('/videos/vita-tower-publicitario.mp4'));assert.ok(cards.includes('href="/vita-tower/#video-vita"'));assert.ok(cards.includes('{% if vitaVideo %}'));assert.equal(require('../_data/vitaVideo.js'),fs.existsSync('videos/vita-tower-publicitario.mp4'));});
