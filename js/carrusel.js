@@ -12,9 +12,9 @@
       tag: 'INMOBILIARIA',
       desc: 'Exclusivo diseño arquitectónico con acabados de alta gama y vistas panorámicas excepcionales.'
     },
-    'Reserva 90 NEO': {
+    'Reserva 90 NUO': {
       key: 'reserva-90',
-      titulo: 'Reserva 90 NEO',
+      titulo: 'Reserva 90 NUO',
       tag: 'INMOBILIARIA',
       desc: 'Un concepto residencial contemporáneo que combina confort, naturaleza y diseño de vanguardia.'
     },

@@ -1,5 +1,5 @@
 ---
-title: "Reserva 90 NEO"
+title: "Reserva 90 NUO"
 featured: true
 estado: "Disponible"
 ciudad: "Cartagena"
@@ -16,9 +16,9 @@ gallery: ["/img/carrusel/reserva neo-tower/01-exterior-atardecer.jpg", "/img/car
 video: ""
 pdf: "docum/reserva-90-NEO-book-digital.pdf"
 seo:
-  title: "Reserva 90 NEO | María Auxi"
-  description: "Reserva 90 NEO en Cartagena. Un proyecto residencial pensado para quienes buscan tranquilidad, espacios verdes y valorización."
-  keywords: "Reserva 90 NEO, Cartagena, proyectos inmobiliarios, María Auxi"
+  title: "Reserva 90 NUO | María Auxi"
+  description: "Reserva 90 NUO en Cartagena. Un proyecto residencial pensado para quienes buscan tranquilidad, espacios verdes y valorización."
+  keywords: "Reserva 90 NUO, Cartagena, proyectos inmobiliarios, María Auxi"
 ---
 
 Refugio natural ideal para inversionistas que valoran la tranquilidad, espacios verdes y valorización sostenida en Cartagena.
