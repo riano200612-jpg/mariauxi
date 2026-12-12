@@ -1,2 +1,3 @@
-# Visitas Private Collection DEV
-4 recorridos publicados por sus webs oficiales: Oporto https://mejiavillegas.com/proyectos/oporto-apartamentos/ ; Reserva 90 NUO https://reserva90.com/nuo/ (iframe sección Recorrido 360, no el de vista aérea); Ítaca https://mejiavillegas.com/proyectos/itaca-tower/ ; Marduk https://mejiavillegas.com/proyectos/marduk-tower/. Vita: catálogo de 14 páginas, imágenes sala comedor (9-10) y cocina (11); QR final https://vittatower.co/ no accesible al verificar. No se fabrica panorama. Se usan archivos de galería existentes y se conservan todos los catálogos. Los cuatro visores externos necesitan prueba manual real; no se cambian permisos ni CSP de portada. Si posteriormente se aplica _headers, habilitar solo los orígenes Panoee precisos por ficha. No publicar sin autorización.
+# Cuatro recorridos oficiales — release
+
+Autorización: publicar Oporto, Reserva 90 NUO, Ítaca y Marduk. Vita Tower excluida; conserva galería y video publicitario. Se mantienen los enlaces oficiales, carga voluntaria y enlace externo de respaldo. La prueba de interacción real en navegador sigue pendiente. Sin cambios de permisos, credenciales ni CSP.

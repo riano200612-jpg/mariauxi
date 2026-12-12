@@ -1,17 +1,5 @@
 (() => {
   'use strict';
-  const poster = document.getElementById('visit-poster');
-  const caption = document.getElementById('visit-caption');
-  const stops = Array.from(document.querySelectorAll('[data-visit-stop]'));
-  if (poster && caption) stops.forEach(link => link.addEventListener('click', event => {
-    if (!link.getAttribute('href')?.startsWith('/img/carrusel/vita-tower/')) return;
-    event.preventDefault();
-    poster.src = link.getAttribute('href');
-    poster.alt = link.dataset.caption + ' de Vita Tower';
-    caption.textContent = link.dataset.caption + ' · Vita Tower';
-    stops.forEach(item => item.removeAttribute('aria-current'));
-    link.setAttribute('aria-current', 'true');
-  }));
   const start = document.getElementById('oporto-tour-start');
   const close = document.getElementById('oporto-tour-close');
   const viewer = document.getElementById('oporto-tour-viewer');

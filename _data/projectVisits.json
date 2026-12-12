@@ -1,23 +1,4 @@
 {
-  "vita-tower": {
-    "source": null,
-    "poster": "/img/carrusel/vita-tower/07-sala-comedor.webp",
-    "posterLabel": "Sala comedor",
-    "stops": [
-      {
-        "path": "/img/carrusel/vita-tower/07-sala-comedor.webp",
-        "label": "Sala comedor"
-      },
-      {
-        "path": "/img/carrusel/vita-tower/08-sala-balcon.webp",
-        "label": "Sala y balcón"
-      },
-      {
-        "path": "/img/carrusel/vita-tower/09-cocina.webp",
-        "label": "Cocina"
-      }
-    ]
-  },
   "oporto-tower": {
     "source": "https://tour.panoee.net/iframe/OportoApartamentos",
     "poster": "/img/carrusel/oporto-tower/08-cocina-apartamento.jpg",
