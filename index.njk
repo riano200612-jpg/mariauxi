@@ -1196,7 +1196,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <section id="hero">
   <div id="hero-video-bg" aria-hidden="true">
-    <video autoplay muted loop playsinline preload="metadata" fetchpriority="high" poster="img/proyectos/vita-cover.webp" style="pointer-events:none;">
+    <video autoplay muted loop playsinline webkit-playsinline preload="auto" fetchpriority="high" poster="img/proyectos/vita-cover.webp" style="pointer-events:none;">
       <source src="{{ hero.video }}" type="video/mp4">
     </video>
   </div>
@@ -1868,10 +1868,25 @@ if (heroVideo && heroSound) {
     heroSound.setAttribute('aria-label', label);
     heroSound.setAttribute('aria-pressed', String(!heroVideo.muted));
   };
-  safePlay(heroVideo);
+  const heroReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const resumeHero = () => {
+    if (document.hidden || heroReducedMotion.matches || heroVideo.dataset.userPaused === 'true' || !heroVideo.paused || heroVideo.error) return;
+    heroVideo.play().catch(() => {});
+  };
+  heroVideo.defaultMuted = true;
+  heroVideo.muted = true;
+  if (heroReducedMotion.matches) { heroVideo.autoplay = false; heroVideo.pause(); }
+  else {
+    heroVideo.addEventListener('loadeddata', resumeHero, { once: true });
+    heroVideo.addEventListener('canplay', resumeHero);
+    window.addEventListener('pageshow', resumeHero);
+    document.addEventListener('visibilitychange', resumeHero);
+    resumeHero();
+  }
   heroVideo.addEventListener('volumechange', syncHeroSound);
   new MutationObserver(syncHeroSound).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   heroSound.addEventListener('click', async () => {
+    heroVideo.dataset.userPaused = 'false';
     heroVideo.muted = !heroVideo.muted;
     syncHeroSound();
     try {
@@ -2009,7 +2024,7 @@ if (leadForm) {
 }
 </script>
 
-  <script src="/js/signature.js?v=signature3-20261211" defer></script>
+  <script src="/js/signature.js?v=signature4-20261212" defer></script>
   <script src="/js/private-collection.js?v=20261211" defer></script>
 </body>
 </html>

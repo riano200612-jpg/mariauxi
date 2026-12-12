@@ -56,7 +56,7 @@
       pause.setAttribute('aria-label', stopped ? (en() ? 'Play video' : 'Reproducir video') : (en() ? 'Pause video' : 'Pausar video'));
       pause.querySelector('path').setAttribute('d', stopped ? 'M8 5l11 7-11 7z' : 'M9 5v14m6-14v14');
     };
-    pause.addEventListener('click', () => { if (video.paused) video.play().catch(()=>{}); else video.pause(); paint(); });
+    pause.addEventListener('click', () => { if (video.paused) { video.dataset.userPaused = 'false'; video.play().catch(()=>{}); } else { video.dataset.userPaused = 'true'; video.pause(); } paint(); });
     video.addEventListener('play', paint);
     video.addEventListener('pause', paint);
     new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
