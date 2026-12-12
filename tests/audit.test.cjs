@@ -104,3 +104,12 @@ test('Private Collection uses only original project media and has a single portf
 });
 
 test('Vita film is optional, isolated and does not autoplay',()=>{const tpl=fs.readFileSync('_includes/project-gallery.njk','utf8');const cards=fs.readFileSync('_includes/carrusel-inmobiliario.njk','utf8');assert.ok(tpl.includes('projectSlug == "vita-tower" and vitaVideo'));assert.ok(tpl.includes('controls playsinline preload="none"'));assert.ok(tpl.includes('/videos/vita-tower-publicitario.mp4'));assert.ok(cards.includes('href="/vita-tower/#video-vita"'));assert.ok(cards.includes('{% if vitaVideo %}'));assert.equal(require('../_data/vitaVideo.js'),fs.existsSync('videos/vita-tower-publicitario.mp4'));});
+
+test('Oporto tour uses the official fixed URL and loads only after activation',()=>{
+ const tpl=fs.readFileSync('_includes/project-gallery.njk','utf8'),cards=fs.readFileSync('_includes/carrusel-inmobiliario.njk','utf8'),src=fs.readFileSync('js/oporto-tour.js','utf8');
+ assert.ok(tpl.includes('projectSlug == "oporto-tower"'));assert.ok(tpl.includes('href="https://tour.panoee.net/iframe/OportoApartamentos"'));assert.ok(cards.includes('href="/oporto-tower/#recorrido-360"'));assert.ok(!tpl.includes('<iframe'));assert.ok(!src.includes('innerHTML'));
+ const make=()=>({hidden:true,children:[],events:{},attrs:{},addEventListener(k,f){this.events[k]=f},setAttribute(k,v){this.attrs[k]=v},replaceChildren(...c){this.children=c},focus(){this.focused=true}});
+ const start=make(),close=make(),viewer=make(),status=make();const nodes={'oporto-tour-start':start,'oporto-tour-close':close,'oporto-tour-viewer':viewer,'oporto-tour-status':status};let made=0;
+ vm.runInNewContext(src,{document:{getElementById:id=>nodes[id],createElement:tag=>{assert.equal(tag,'iframe');made++;return make();}}});
+ assert.equal(made,0);assert.equal(start.hidden,false);start.events.click();assert.equal(made,1);assert.equal(viewer.children[0].src,'https://tour.panoee.net/iframe/OportoApartamentos');assert.equal(viewer.hidden,false);start.events.click();assert.equal(made,1);close.events.click();assert.equal(viewer.children.length,0);assert.equal(viewer.hidden,true);assert.equal(start.focused,true);
+});
