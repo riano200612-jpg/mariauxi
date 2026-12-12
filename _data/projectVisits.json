@@ -1,0 +1,65 @@
+{
+  "vita-tower": {
+    "source": null,
+    "poster": "/img/carrusel/vita-tower/07-sala-comedor.webp",
+    "posterLabel": "Sala comedor",
+    "stops": [
+      {
+        "path": "/img/carrusel/vita-tower/07-sala-comedor.webp",
+        "label": "Sala comedor"
+      },
+      {
+        "path": "/img/carrusel/vita-tower/08-sala-balcon.webp",
+        "label": "Sala y balcón"
+      },
+      {
+        "path": "/img/carrusel/vita-tower/09-cocina.webp",
+        "label": "Cocina"
+      }
+    ]
+  },
+  "oporto-tower": {
+    "source": "https://tour.panoee.net/iframe/OportoApartamentos",
+    "poster": "/img/carrusel/oporto-tower/08-cocina-apartamento.jpg",
+    "posterLabel": "Cocina apartamento",
+    "stops": [
+      {
+        "path": "/img/carrusel/oporto-tower/08-cocina-apartamento.jpg",
+        "label": "Cocina apartamento"
+      }
+    ]
+  },
+  "reserva-90-neo": {
+    "source": "https://tour.panoee.net/iframe/68a340f15351da5ca062d66f",
+    "poster": "/img/carrusel/reserva%20neo-tower/05-interior-apartamento.jpg",
+    "posterLabel": "Interior del apartamento",
+    "stops": [
+      {
+        "path": "/img/carrusel/reserva%20neo-tower/05-interior-apartamento.jpg",
+        "label": "Interior del apartamento"
+      }
+    ]
+  },
+  "itaca-tower": {
+    "source": "https://tour.panoee.com/Itaca_Tower_MejiaVillegas",
+    "poster": "/img/carrusel/itaca-tower/05_itaca_vista_balcon_panoramica.webp",
+    "posterLabel": "Vista panorámica desde el balcón",
+    "stops": [
+      {
+        "path": "/img/carrusel/itaca-tower/05_itaca_vista_balcon_panoramica.webp",
+        "label": "Vista panorámica desde el balcón"
+      }
+    ]
+  },
+  "marduk-tower": {
+    "source": "https://tour.panoee.com/Marduk_Tower_360-Mejia_Villegas",
+    "poster": "/img/carrusel/marduk-tower/04_marduk_interior_apartamento.webp",
+    "posterLabel": "Interior del apartamento",
+    "stops": [
+      {
+        "path": "/img/carrusel/marduk-tower/04_marduk_interior_apartamento.webp",
+        "label": "Interior del apartamento"
+      }
+    ]
+  }
+}

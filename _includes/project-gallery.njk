@@ -14,9 +14,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/vita-tower.css?v=signature3-20261211">
-  <link rel="stylesheet" href="/css/private-gallery.css?v=oporto-tour-20261212">
+  <link rel="stylesheet" href="/css/private-gallery.css?v=collection-visits-20261212">
   <script src="/js/vita-tower.js" defer></script>
-  {% if projectSlug == "oporto-tower" %}<script src="/js/oporto-tour.js?v=20261212" defer></script>{% endif %}
+  {% if projectVisits[projectSlug] %}<script src="/js/oporto-tour.js?v=collection-visits-20261212" defer></script>{% endif %}
 </head>
 <body>
   <header class="masthead">
@@ -71,18 +71,37 @@
       <figure class="vita-film-media"><video controls playsinline preload="none" poster="/img/carrusel/vita-tower/01-fachada.webp" aria-label="Video publicitario de Vita Tower"><source src="/videos/vita-tower-publicitario.mp4" type="video/mp4">Tu navegador no admite la reproducción de este video. <a href="/videos/vita-tower-publicitario.mp4">Abrir video</a>.</video><figcaption>Presentación publicitaria del proyecto · 10 segundos</figcaption></figure>
     </section>
     {% endif %}
-    {% if projectSlug == "oporto-tower" %}
-    <section class="oporto-tour" id="recorrido-360" aria-labelledby="oporto-tour-title">
-      <div class="oporto-tour-copy"><p class="vita-film-kicker">OPORTO TOWER · VISITA VIRTUAL</p><h2 id="oporto-tour-title">Entra en tu <em>próximo hogar.</em></h2><p>Explora el apartamento a tu ritmo. Descubre su distribución y recorre los espacios mediante la visita virtual oficial del proyecto.</p><a class="oporto-tour-advice" href="/?proyecto=oporto-tower#contacto">Solicitar asesoría privada ↗</a></div>
+    {% set visit = projectVisits[projectSlug] %}
+    {% if visit %}
+    <section class="oporto-tour" id="{% if visit.source %}recorrido-360{% else %}visita-visual{% endif %}" aria-labelledby="oporto-tour-title">
+      <div class="oporto-tour-copy">
+        <p class="vita-film-kicker">{{ project.title | upper | escape }} · {% if visit.source %}VISITA VIRTUAL{% else %}VISITA VISUAL{% endif %}</p>
+        <h2 id="oporto-tour-title">Entra en tu <em>próximo hogar.</em></h2>
+        <p>{% if visit.source %}Explora los espacios del proyecto a tu ritmo mediante su recorrido virtual oficial.{% else %}Conoce la sala comedor, el balcón y la cocina a través de las imágenes originales del catálogo de Vita Tower.{% endif %}</p>
+        <a class="oporto-tour-advice" href="/?proyecto={{ projectSlug | escape }}#contacto">Solicitar asesoría privada ↗</a>
+      </div>
       <div class="oporto-tour-experience">
         <div class="oporto-tour-stage" id="oporto-tour-stage">
-          <img class="oporto-tour-poster" src="/img/carrusel/oporto-tower/08-cocina-apartamento.jpg" alt="Visualización arquitectónica de la cocina de Oporto" loading="lazy" decoding="async">
-          <button class="oporto-tour-start" id="oporto-tour-start" type="button" aria-controls="oporto-tour-viewer" aria-expanded="false" hidden><span class="oporto-tour-symbol" aria-hidden="true">360°</span><span>Iniciar recorrido 360°</span></button>
+          <img id="visit-poster" class="oporto-tour-poster" src="{{ visit.poster | escape }}" alt="{{ visit.posterLabel | escape }} de {{ project.title | escape }}" loading="lazy" decoding="async">
+          {% if visit.source %}
+          <button class="oporto-tour-start" id="oporto-tour-start" type="button" aria-controls="oporto-tour-viewer" aria-expanded="false" data-tour-url="{{ visit.source | escape }}" hidden><span class="oporto-tour-symbol" aria-hidden="true">360°</span><span>Iniciar recorrido 360°</span></button>
           <div id="oporto-tour-viewer" hidden></div>
+          {% endif %}
         </div>
-        <div class="oporto-tour-tools"><button type="button" id="oporto-tour-close" hidden>Cerrar recorrido</button><a href="https://tour.panoee.net/iframe/OportoApartamentos" target="_blank" rel="noopener noreferrer">Abrir en pantalla completa ↗</a></div>
+        {% if visit.source %}
+        <div class="oporto-tour-tools"><button type="button" id="oporto-tour-close" hidden>Cerrar recorrido</button><a href="{{ visit.source | escape }}" target="_blank" rel="noopener noreferrer">Abrir recorrido en otra pestaña ↗</a></div>
         <p class="oporto-tour-note" id="oporto-tour-status" role="status"></p>
-        <p class="oporto-tour-note">Recorrido oficial de Mejía Villegas Constructores, alojado en Panoee. Al iniciarlo, se conecta con ese servicio externo. Representación digital de referencia; los acabados y condiciones de entrega deben confirmarse con el asesor.</p>
+        <p class="oporto-tour-note">Recorrido oficial enlazado por la constructora, alojado en Panoee. Al iniciarlo, se conecta con ese servicio externo.</p>
+        {% else %}
+        <nav class="visit-stops" aria-label="Explorar imágenes del apartamento">
+          {% for stop in visit.stops %}
+          <a href="{{ stop.path | escape }}" data-visit-stop data-caption="{{ stop.label | escape }}"{% if loop.first %} aria-current="true"{% endif %}>{{ stop.label | escape }}</a>
+          {% endfor %}
+        </nav>
+        <p id="visit-caption" class="oporto-tour-note" aria-live="polite">{{ visit.posterLabel | escape }} · {{ project.title | escape }}</p>
+        <p class="oporto-tour-note">Visita visual por imágenes del catálogo. No es un panorama de 360°.</p>
+        {% endif %}
+        <p class="oporto-tour-note">Representaciones digitales de referencia; confirma las características y condiciones de entrega con el asesor. <a href="{{ project.pdf | escape }}" target="_blank" rel="noopener noreferrer">Consultar catálogo digital ↗</a></p>
       </div>
     </section>
     {% endif %}
