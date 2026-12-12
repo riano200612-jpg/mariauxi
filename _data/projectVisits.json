@@ -42,5 +42,16 @@
         "label": "Interior del apartamento"
       }
     ]
+  },
+  "vita-tower": {
+    "source": "https://tour.panoee.net/6aaef683cfc0acb3b4e25810",
+    "poster": "/img/carrusel/vita-tower/08-sala-balcon.webp",
+    "posterLabel": "Sala con balcón",
+    "stops": [
+      {
+        "path": "/img/carrusel/vita-tower/08-sala-balcon.webp",
+        "label": "Sala con balcón"
+      }
+    ]
   }
 }

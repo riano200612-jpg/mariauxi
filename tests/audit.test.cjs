@@ -105,11 +105,11 @@ test('Private Collection uses only original project media and has a single portf
 
 test('Vita film is optional, isolated and does not autoplay',()=>{const tpl=fs.readFileSync('_includes/project-gallery.njk','utf8');const cards=fs.readFileSync('_includes/carrusel-inmobiliario.njk','utf8');assert.ok(tpl.includes('projectSlug == "vita-tower" and vitaVideo'));assert.ok(tpl.includes('controls playsinline preload="none"'));assert.ok(tpl.includes('/videos/vita-tower-publicitario.mp4'));assert.ok(cards.includes('href="/vita-tower/#video-vita"'));assert.ok(cards.includes('{% if vitaVideo %}'));assert.equal(require('../_data/vitaVideo.js'),fs.existsSync('videos/vita-tower-publicitario.mp4'));});
 
-test('Four official tours preserve original media and exclude Vita Tower',()=>{
+test('Five official tours preserve original media including Vita Tower',()=>{
  const visits=JSON.parse(fs.readFileSync('_data/projectVisits.json','utf8'));
  const tpl=fs.readFileSync('_includes/project-gallery.njk','utf8'),cards=fs.readFileSync('_includes/carrusel-inmobiliario.njk','utf8'),src=fs.readFileSync('js/oporto-tour.js','utf8');
- assert.equal(Object.keys(visits).length,4);assert.equal(Object.values(visits).filter(v=>v.source).length,4);
- assert.equal(visits['vita-tower'],undefined);assert.ok(!cards.includes('/vita-tower/#visita-visual'));assert.ok(cards.includes('/vita-tower/#video-vita'));
+ assert.equal(Object.keys(visits).length,5);assert.equal(Object.values(visits).filter(v=>v.source).length,5);
+ assert.equal(visits['vita-tower'].source,'https://tour.panoee.net/6aaef683cfc0acb3b4e25810');assert.ok(!cards.includes('/vita-tower/#visita-visual'));assert.ok(cards.includes('/vita-tower/#video-vita'));
  for(const [slug,v] of Object.entries(visits)){assert.ok(gallery[slug].photos.includes(v.poster));for(const stop of v.stops)assert.ok(gallery[slug].photos.includes(stop.path));assert.ok(cards.includes('href="/'+slug+'/#'+(v.source?'recorrido-360':'visita-visual')+'"'));}
  assert.ok(!tpl.includes('<iframe'));assert.ok(!src.includes('innerHTML'));
  const make=()=>({hidden:true,children:[],events:{},attrs:{},dataset:{},addEventListener(k,f){this.events[k]=f},setAttribute(k,v){this.attrs[k]=v},replaceChildren(...c){this.children=c},focus(){this.focused=true}});

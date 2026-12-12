@@ -5,7 +5,7 @@
   const viewer = document.getElementById('oporto-tour-viewer');
   const status = document.getElementById('oporto-tour-status');
   if (!start || !close || !viewer || !status) return;
-  const allowed = new Set(["https://tour.panoee.net/iframe/OportoApartamentos","https://tour.panoee.net/iframe/68a340f15351da5ca062d66f","https://tour.panoee.com/Itaca_Tower_MejiaVillegas","https://tour.panoee.com/Marduk_Tower_360-Mejia_Villegas"]);
+  const allowed = new Set(["https://tour.panoee.net/iframe/OportoApartamentos","https://tour.panoee.net/iframe/68a340f15351da5ca062d66f","https://tour.panoee.com/Itaca_Tower_MejiaVillegas","https://tour.panoee.com/Marduk_Tower_360-Mejia_Villegas","https://tour.panoee.net/6aaef683cfc0acb3b4e25810"]);
   const source = start.dataset.tourUrl;
   if (!allowed.has(source)) return;
   start.hidden = false;

@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="/css/vita-tower.css?v=signature3-20261211">
   <link rel="stylesheet" href="/css/private-gallery.css?v={% if projectVisits[projectSlug] %}collection-visits-20261212{% else %}vita-film-20261211{% endif %}">
   <script src="/js/vita-tower.js" defer></script>
-  {% if projectVisits[projectSlug] %}<script src="/js/oporto-tour.js?v=collection-visits-20261212" defer></script>{% endif %}
+  {% if projectVisits[projectSlug] %}<script src="/js/oporto-tour.js?v={% if projectSlug == "vita-tower" %}vita-360-6aaef683{% else %}collection-visits-20261212{% endif %}" defer></script>{% endif %}
 </head>
 <body>
   <header class="masthead">
