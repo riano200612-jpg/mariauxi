@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="/css/vita-tower.css?v=signature3-20261211">
   <link rel="stylesheet" href="/css/private-gallery.css?v={% if projectVisits[projectSlug] %}collection-visits-20261212{% else %}vita-film-20261211{% endif %}">
   <script src="/js/vita-tower.js" defer></script>
-  {% if projectVisits[projectSlug] %}<script src="/js/oporto-tour.js?v={% if projectSlug == "vita-tower" %}vita-360-6aaef683{% else %}collection-visits-20261212{% endif %}" defer></script>{% endif %}
+  {% if projectVisits[projectSlug] %}<script src="/js/oporto-tour.js?v=collection-autoplay-20261213" defer></script>{% endif %}
 </head>
 <body>
   <header class="masthead">
@@ -88,7 +88,7 @@
         </div>
         <div class="oporto-tour-tools"><button type="button" id="oporto-tour-close" hidden>Cerrar recorrido</button><a href="{{ visit.source | escape }}" target="_blank" rel="noopener noreferrer">Abrir recorrido en otra pestaña ↗</a></div>
         <p class="oporto-tour-note" id="oporto-tour-status" role="status"></p>
-        <p class="oporto-tour-note">Recorrido oficial enlazado por la constructora, alojado en Panoee. Al iniciarlo, se conecta con ese servicio externo.</p>
+        <p class="oporto-tour-note">Recorrido oficial enlazado por la constructora, alojado en Panoee. Al mostrarse el recorrido, se conecta con ese servicio externo.</p>
         <p class="oporto-tour-note">Representaciones digitales de referencia; confirma las características y condiciones de entrega con el asesor. <a href="{{ project.pdf | escape }}" target="_blank" rel="noopener noreferrer">Consultar catálogo digital ↗</a></p>
       </div>
     </section>

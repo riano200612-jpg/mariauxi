@@ -147,7 +147,7 @@
     const extraClass = index === 1 ? ' d1' : index === 2 ? ' d2' : ''
 
     const title = String(project.title || 'Proyecto')
-    const galleryRoutes = { 'vita-tower': '/vita-tower/', 'oporto-apartamentos': '/oporto-tower/', 'oporto-tower': '/oporto-tower/', 'reserva-90-neo': '/reserva-90-neo/', 'itaca-tower': '/itaca-tower/', 'marduk-tower': '/marduk-tower/' }
+    const galleryRoutes = { 'vita-tower': '/vita-tower/', 'oporto-apartamentos': '/oporto-tower/', 'oporto-tower': '/oporto-tower/', 'reserva-90-neo': '/reserva-90-neo/', 'reserva-90-nuo': '/reserva-90-neo/', 'itaca-tower': '/itaca-tower/', 'marduk-tower': '/marduk-tower/' }
     const galleryUrl = galleryRoutes[slugify(title)] || ''
     const words = title.split(' ')
 
