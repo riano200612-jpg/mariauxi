@@ -103,7 +103,7 @@ test('Private Collection uses only original project media and has a single portf
  new vm.Script(fs.readFileSync('js/private-collection.js','utf8'));
 });
 
-test('Vita film stays disabled on both surfaces',()=>{const tpl=fs.readFileSync('_includes/project-gallery.njk','utf8');const cards=fs.readFileSync('_includes/carrusel-inmobiliario.njk','utf8');assert.ok(tpl.includes('projectSlug == "vita-tower" and vitaVideo'));assert.ok(tpl.includes('controls playsinline preload="none"'));assert.ok(tpl.includes('/videos/vita-tower-publicitario.mp4'));assert.ok(cards.includes('href="/vita-tower/#video-vita"'));assert.ok(cards.includes('{% if vitaVideo %}'));assert.equal(require('../_data/vitaVideo.js'),false);});
+test('Vita video follows the 360 tour',()=>{const tpl=fs.readFileSync('_includes/project-gallery.njk','utf8');const cards=fs.readFileSync('_includes/carrusel-inmobiliario.njk','utf8');assert.ok(tpl.includes('projectSlug == "vita-tower" and vitaVideo'));assert.ok(tpl.includes('controls playsinline preload="none"'));assert.ok(tpl.includes('/videos/vita-tower-presentacion.mp4'));assert.ok(cards.includes('href="/vita-tower/#video-vita"'));assert.ok(cards.includes('{% if vitaVideo %}'));assert.equal(require('../_data/vitaVideo.js'),true);assert.match(tpl,/id="recorrido-360"[\s\S]*id="video-vita"/);assert.match(cards,/#recorrido-360[\s\S]*#video-vita/);});
 
 test('Five official tours preserve original media including Vita Tower',()=>{
  const visits=JSON.parse(fs.readFileSync('_data/projectVisits.json','utf8'));

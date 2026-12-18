@@ -65,12 +65,6 @@
         {% endfor %}
       </nav>
     </section>
-    {% if projectSlug == "vita-tower" and vitaVideo %}
-    <section class="vita-film" id="video-vita" aria-labelledby="vita-film-title">
-      <div class="vita-film-copy"><p class="vita-film-kicker">VITA TOWER · CARTAGENA</p><h2 id="vita-film-title">Una mirada <em>al proyecto.</em></h2><p>Descubre Vita Tower en su presentación audiovisual.</p></div>
-      <figure class="vita-film-media"><video controls playsinline preload="none" poster="/img/carrusel/vita-tower/01-fachada.webp" aria-label="Video publicitario de Vita Tower"><source src="/videos/vita-tower-publicitario.mp4" type="video/mp4">Tu navegador no admite la reproducción de este video. <a href="/videos/vita-tower-publicitario.mp4">Abrir video</a>.</video><figcaption>Presentación publicitaria del proyecto · 10 segundos</figcaption></figure>
-    </section>
-    {% endif %}
     {% set visit = projectVisits[projectSlug] %}
     {% if visit %}
     <section class="oporto-tour" id="recorrido-360" aria-labelledby="oporto-tour-title">
@@ -91,6 +85,12 @@
         <p class="oporto-tour-note">Recorrido oficial enlazado por la constructora, alojado en Panoee. Al mostrarse el recorrido, se conecta con ese servicio externo.</p>
         <p class="oporto-tour-note">Representaciones digitales de referencia; confirma las características y condiciones de entrega con el asesor. <a href="{{ project.pdf | escape }}" target="_blank" rel="noopener noreferrer">Consultar catálogo digital ↗</a></p>
       </div>
+    </section>
+    {% endif %}
+    {% if projectSlug == "vita-tower" and vitaVideo %}
+    <section class="vita-film" id="video-vita" aria-labelledby="vita-film-title">
+      <div class="vita-film-copy"><p class="vita-film-kicker">VITA TOWER · CARTAGENA</p><h2 id="vita-film-title">Una mirada <em>al proyecto.</em></h2><p>Descubre Vita Tower en su presentación audiovisual.</p></div>
+      <figure class="vita-film-media"><video controls playsinline preload="none" poster="/img/carrusel/vita-tower/01-fachada.webp" aria-label="Video publicitario de Vita Tower"><source src="/videos/vita-tower-presentacion.mp4" type="video/mp4">Tu navegador no admite la reproducción de este video. <a href="/videos/vita-tower-presentacion.mp4">Abrir video</a>.</video><figcaption>Presentación publicitaria del proyecto · 56 segundos</figcaption></figure>
     </section>
     {% endif %}
   </main>
