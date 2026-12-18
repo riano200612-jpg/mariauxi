@@ -103,7 +103,7 @@ test('Private Collection uses only original project media and has a single portf
  new vm.Script(fs.readFileSync('js/private-collection.js','utf8'));
 });
 
-test('Vita video follows the 360 tour',()=>{const tpl=fs.readFileSync('_includes/project-gallery.njk','utf8');const cards=fs.readFileSync('_includes/carrusel-inmobiliario.njk','utf8');assert.ok(tpl.includes('projectSlug == "vita-tower" and vitaVideo'));assert.ok(tpl.includes('controls playsinline preload="none"'));assert.ok(tpl.includes('/videos/vita-tower-presentacion.mp4'));assert.ok(cards.includes('href="/vita-tower/#video-vita"'));assert.ok(cards.includes('{% if vitaVideo %}'));assert.equal(require('../_data/vitaVideo.js'),true);assert.match(tpl,/id="recorrido-360"[\s\S]*id="video-vita"/);assert.match(cards,/#recorrido-360[\s\S]*#video-vita/);});
+test('Vita video follows the 360 tour',()=>{const tpl=fs.readFileSync('_includes/project-gallery.njk','utf8');const cards=fs.readFileSync('_includes/carrusel-inmobiliario.njk','utf8');assert.ok(tpl.includes('projectSlug == "vita-tower" and vitaVideo'));assert.ok(tpl.includes('controls playsinline preload="none"'));assert.ok(tpl.includes('/videos/vita-tower-presentacion.mp4'));assert.ok(cards.includes('href="/vita-tower/#video-vita"'));assert.ok(cards.includes('{% if vitaVideo %}'));assert.equal(require('../_data/vitaVideo.js'),true);assert.match(tpl,/id="recorrido-360"[\s\S]*id: "video-vita"/);assert.match(cards,/#recorrido-360[\s\S]*#video-vita/);});
 
 test('Five official tours preserve original media including Vita Tower',()=>{
  const visits=JSON.parse(fs.readFileSync('_data/projectVisits.json','utf8'));
@@ -115,4 +115,11 @@ test('Five official tours preserve original media including Vita Tower',()=>{
  const make=()=>({hidden:true,children:[],events:{},attrs:{},dataset:{},addEventListener(k,f){this.events[k]=f},setAttribute(k,v){this.attrs[k]=v},replaceChildren(...c){this.children=c},focus(){this.focused=true}});
  for(const url of [...Object.values(visits).map(v=>v.source).filter(Boolean),'https://example.com/']){const start=make(),close=make(),viewer=make(),status=make();start.dataset.tourUrl=url;const nodes={'oporto-tour-start':start,'oporto-tour-close':close,'oporto-tour-viewer':viewer,'oporto-tour-status':status};let made=0;
  vm.runInNewContext(src,{document:{getElementById:id=>nodes[id],querySelectorAll:()=>[],querySelector:()=>({textContent:'Proyecto'}),createElement:tag=>{assert.equal(tag,'iframe');made++;return make();}}});assert.equal(made,0);if(url.includes('example.com')){assert.equal(start.hidden,true);continue;}assert.equal(start.hidden,false);start.events.click();assert.equal(made,1);assert.equal(viewer.children[0].src,url);start.events.click();assert.equal(made,1);close.events.click();assert.equal(viewer.children.length,0);assert.equal(start.focused,true);}
+});
+
+test('Reserva 90 NUO video follows the tour on both pages', () => {
+  const tpl = fs.readFileSync('_includes/project-gallery.njk', 'utf8');
+  const cards = fs.readFileSync('_includes/carrusel-inmobiliario.njk', 'utf8');
+  assert.match(tpl, /id="recorrido-360"[\s\S]*id: "video-reserva"[\s\S]*reserva-90-nuo.mp4/);
+  assert.match(cards, /reserva-90-neo\/#recorrido-360[\s\S]*reserva-90-neo\/#video-reserva/);
 });

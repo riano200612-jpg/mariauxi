@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/vita-tower.css?v=signature3-20261211">
-  <link rel="stylesheet" href="/css/private-gallery.css?v={% if projectVisits[projectSlug] %}collection-visits-20261212{% else %}vita-film-20261211{% endif %}">
+  <link rel="stylesheet" href="/css/private-gallery.css?v={% if projectVisits[projectSlug] %}collection-visits-nuo-video{% else %}vita-film-20261211{% endif %}">
   <script src="/js/vita-tower.js" defer></script>
   {% if projectVisits[projectSlug] %}<script src="/js/oporto-tour.js?v=collection-autoplay-20261213" defer></script>{% endif %}
 </head>
@@ -88,9 +88,24 @@
     </section>
     {% endif %}
     {% if projectSlug == "vita-tower" and vitaVideo %}
-    <section class="vita-film" id="video-vita" aria-labelledby="vita-film-title">
-      <div class="vita-film-copy"><p class="vita-film-kicker">VITA TOWER · CARTAGENA</p><h2 id="vita-film-title">Una mirada <em>al proyecto.</em></h2><p>Descubre Vita Tower en su presentación audiovisual.</p></div>
-      <figure class="vita-film-media"><video controls playsinline preload="none" poster="/img/carrusel/vita-tower/01-fachada.webp" aria-label="Video publicitario de Vita Tower"><source src="/videos/vita-tower-presentacion.mp4" type="video/mp4">Tu navegador no admite la reproducción de este video. <a href="/videos/vita-tower-presentacion.mp4">Abrir video</a>.</video><figcaption>Presentación publicitaria del proyecto · 56 segundos</figcaption></figure>
+      {% set film = { id: "video-vita", src: "/videos/vita-tower-presentacion.mp4", poster: "/img/carrusel/vita-tower/01-fachada.webp", seconds: 56 } %}
+    {% elif projectSlug == "reserva-90-neo" %}
+      {% set film = { id: "video-reserva", src: "/videos/reserva-90-nuo.mp4", poster: "/img/carrusel/reserva-90-neo/01-exterior-atardecer.jpg", seconds: 45, portrait: true } %}
+    {% endif %}
+    {% if film %}
+    <section class="vita-film" id="{{ film.id }}" aria-labelledby="vita-film-title">
+      <div class="vita-film-copy">
+        <p class="vita-film-kicker">{{ project.title | upper | escape }} · CARTAGENA</p>
+        <h2 id="vita-film-title">Una mirada <em>al proyecto.</em></h2>
+        <p>Descubre {{ project.title | escape }} en su presentación audiovisual.</p>
+      </div>
+      <figure class="vita-film-media{% if film.portrait %} film-portrait{% endif %}">
+        <video controls playsinline preload="none" poster="{{ film.poster }}" aria-label="Video publicitario de {{ project.title | escape }}">
+          <source src="{{ film.src }}" type="video/mp4">
+          Tu navegador no admite la reproducción de este video. <a href="{{ film.src }}">Abrir video</a>.
+        </video>
+        <figcaption>Presentación publicitaria del proyecto · {{ film.seconds }} segundos</figcaption>
+      </figure>
     </section>
     {% endif %}
   </main>
