@@ -1,147 +1,29 @@
 <script type="application/json" id="lux-project-galleries-data">
-{
-  "oporto": [
-    "/img/carrusel/oporto-tower/01-fachada-principal.jpg",
-    "/img/carrusel/oporto-tower/02-vista-aerea.jpg",
-    "/img/carrusel/oporto-tower/03-fachadas-al-atardecer.jpg",
-    "/img/carrusel/oporto-tower/04-terraza-mirador.jpg",
-    "/img/carrusel/oporto-tower/05-zona-infantil.jpg",
-    "/img/carrusel/oporto-tower/06-sala-apartamento.jpg",
-    "/img/carrusel/oporto-tower/07-gimnasio.jpg",
-    "/img/carrusel/oporto-tower/08-cocina-apartamento.jpg"
-  ],
-  "reserva-90": [
-    "/img/carrusel/reserva%20neo-tower/01-exterior-atardecer.jpg",
-    "/img/carrusel/reserva%20neo-tower/02-piscina-y-fachada.jpg",
-    "/img/carrusel/reserva%20neo-tower/03-vista-aerea-proyecto.jpg",
-    "/img/carrusel/reserva%20neo-tower/04-gimnasio.jpg",
-    "/img/carrusel/reserva%20neo-tower/05-interior-apartamento.jpg"
-  ],
-  "itaca": [
-    "/img/carrusel/itaca-tower/05_itaca_vista_balcon_panoramica.webp",
-    "/img/carrusel/itaca-tower/06_itaca_piscina.webp",
-    "/img/carrusel/itaca-tower/page-01.webp",
-    "/img/carrusel/itaca-tower/page-02.webp",
-    "/img/carrusel/itaca-tower/page-03.webp"
-  ],
-  "marduk": [
-    "/img/carrusel/marduk-tower/01_marduk_fachada_torre.webp",
-    "/img/carrusel/marduk-tower/02_marduk_solarium_piscina.webp",
-    "/img/carrusel/marduk-tower/03_marduk_gimnasio.webp",
-    "/img/carrusel/marduk-tower/04_marduk_interior_apartamento.webp"
-  ],
-  "vita-tower": [
-    "/img/carrusel/vita-tower/01-fachada.webp",
-    "/img/carrusel/vita-tower/02-vista-aerea.webp",
-    "/img/carrusel/vita-tower/03-torre.webp",
-    "/img/carrusel/vita-tower/04-salon-social.webp",
-    "/img/carrusel/vita-tower/05-gimnasio.webp",
-    "/img/carrusel/vita-tower/06-lobby.webp",
-    "/img/carrusel/vita-tower/07-sala-comedor.webp",
-    "/img/carrusel/vita-tower/08-sala-balcon.webp",
-    "/img/carrusel/vita-tower/09-cocina.webp",
-    "/img/carrusel/vita-tower/10-master-plan.webp"
-  ]
-}
+{{ cms.galleries | jsonScript(2) | safe }}
 </script>
 
 <div class="lux-projects-section"><div class="lux-projects-grid">
-    <article id="vita-tower" data-sector="torices" class="lux-project-card" data-title="Vita Tower">
+{% for p in cms.projects %}    <article id="{{ p.slug }}" data-sector="{{ p.zone | escape }}" class="lux-project-card" data-title="{{ p.title | escape }}">
       <div class="signature-property-media">
-        <a class="signature-property-photo" href="/vita-tower/" aria-label="Galería de Vita Tower"><img src="/img/carrusel/vita-tower/01-fachada.webp" alt="Vita Tower — Torices" loading="lazy" decoding="async"></a>
-        <button type="button" class="signature-save" data-save="vita-tower" aria-label="Guardar Vita Tower" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.8 8.6c0 4.2-8.8 9.2-8.8 9.2S3.2 12.8 3.2 8.6a4.6 4.6 0 0 1 8.8-1.8 4.6 4.6 0 0 1 8.8 1.8Z"/></svg></button>
+        <a class="signature-property-photo" href="/{{ p.slug }}/" aria-label="Galería de {{ p.title | escape }}"><img src="{{ p.cover | escape }}" alt="{{ p.title | escape }} — {{ p.sector | escape }}" loading="lazy" decoding="async"></a>
+        <button type="button" class="signature-save" data-save="{{ p.slug }}" aria-label="Guardar {{ p.title | escape }}" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.8 8.6c0 4.2-8.8 9.2-8.8 9.2S3.2 12.8 3.2 8.6a4.6 4.6 0 0 1 8.8-1.8 4.6 4.6 0 0 1 8.8 1.8Z"/></svg></button>
       </div>
       <div class="signature-property-content">
-        <p class="signature-property-location">Torices <span aria-hidden="true">·</span> Cartagena</p>
-        <h3><a href="/vita-tower/">Vita Tower</a></h3>
-        <p class="signature-property-description" data-i18n="signature_desc_vita_tower">Apartamentos de 62,15 m² con balcón, en el tradicional sector de Torices, Cartagena.</p>
-        <p class="private-property-facts">62,15 m² · 2 alcobas · 2 baños · 10 <span data-i18n="pc_images">Imágenes del portafolio</span></p>
+        <p class="signature-property-location">{{ p.sector | escape }} <span aria-hidden="true">·</span> {{ p.ciudad | escape }}</p>
+        <h3><a href="/{{ p.slug }}/">{{ p.title | escape }}</a></h3>
+        <p class="signature-property-description" data-i18n="{{ p.descriptionKey }}">{{ p.descripcion | htmlText | safe }}</p>
+        <p class="private-property-facts">{% for fact in p.cardFacts %}{{ fact | escape }} · {% endfor %}{{ p.photos | length }} <span data-i18n="pc_images">{{ cms.es.pc_images | htmlText | safe }}</span></p>
         <div class="signature-property-actions">
-          <a class="signature-property-main" href="/vita-tower/"><span data-i18n="signature_gallery">Explorar proyecto</span><span aria-hidden="true">↗</span></a>
-          <a class="signature-property-link vita-film-link" href="/vita-tower/#recorrido-360"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span data-i18n="oporto_tour_label">Recorrido 360°</span></a>
-          {% if vitaVideo %}<a class="signature-property-link vita-film-link" href="/vita-tower/#video-vita"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg><span data-i18n="vita_video_label">Ver video del proyecto</span></a>{% endif %}
-          <a class="signature-property-link" href="/docum/vita-tower-book-digital.pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="signature_book">Catálogo digital</span></a>
-          <a class="signature-property-link" href="#contacto" data-inquire="vita-tower"><span data-i18n="signature_inquire">Solicitar información</span></a>
+          <a class="signature-property-main" href="/{{ p.slug }}/"><span data-i18n="signature_gallery">{{ cms.es.signature_gallery | htmlText | safe }}</span><span aria-hidden="true">↗</span></a>{% if p.visit %}
+          <a class="signature-property-link vita-film-link" href="/{{ p.slug }}/#recorrido-360"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span data-i18n="oporto_tour_label">{{ cms.es.oporto_tour_label | htmlText | safe }}</span></a>{% endif %}{% if p.film %}
+          <a class="signature-property-link vita-film-link" href="/{{ p.slug }}/#{{ p.film.id }}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg><span data-i18n="vita_video_label">{{ cms.es.vita_video_label | htmlText | safe }}</span></a>{% endif %}{% if p.pdf %}
+          <a class="signature-property-link" href="{{ p.pdf | escape }}" target="_blank" rel="noopener noreferrer"><span data-i18n="signature_book">{{ cms.es.signature_book | htmlText | safe }}</span></a>{% endif %}
+          <a class="signature-property-link" href="#contacto" data-inquire="{{ p.inquiry }}"><span data-i18n="signature_inquire">{{ cms.es.signature_inquire | htmlText | safe }}</span></a>
         </div>
       </div>
-    </article>
+    </article>{% if not loop.last %}
 
-    <article id="oporto-tower" data-sector="providencia" class="lux-project-card" data-title="Oporto Tower">
-      <div class="signature-property-media">
-        <a class="signature-property-photo" href="/oporto-tower/" aria-label="Galería de Oporto Tower"><img src="/img/carrusel/oporto-tower/01-fachada-principal.jpg" alt="Oporto Tower — La Providencia" loading="lazy" decoding="async"></a>
-        <button type="button" class="signature-save" data-save="oporto-tower" aria-label="Guardar Oporto Tower" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.8 8.6c0 4.2-8.8 9.2-8.8 9.2S3.2 12.8 3.2 8.6a4.6 4.6 0 0 1 8.8-1.8 4.6 4.6 0 0 1 8.8 1.8Z"/></svg></button>
-      </div>
-      <div class="signature-property-content">
-        <p class="signature-property-location">La Providencia <span aria-hidden="true">·</span> Cartagena</p>
-        <h3><a href="/oporto-tower/">Oporto Tower</a></h3>
-        <p class="signature-property-description" data-i18n="signature_desc_oporto_tower">Un proyecto residencial con conexión al Portal de Transcaribe, en La Providencia.</p>
-        <p class="private-property-facts">8 <span data-i18n="pc_images">Imágenes del portafolio</span></p>
-        <div class="signature-property-actions">
-          <a class="signature-property-main" href="/oporto-tower/"><span data-i18n="signature_gallery">Explorar proyecto</span><span aria-hidden="true">↗</span></a>
-          <a class="signature-property-link vita-film-link" href="/oporto-tower/#recorrido-360"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span data-i18n="oporto_tour_label">Recorrido 360°</span></a>
-          <a class="signature-property-link" href="/docum/oporto-book-digital.pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="signature_book">Catálogo digital</span></a>
-          <a class="signature-property-link" href="#contacto" data-inquire="oporto"><span data-i18n="signature_inquire">Solicitar información</span></a>
-        </div>
-      </div>
-    </article>
-
-    <article id="reserva-90-neo" data-sector="via90" class="lux-project-card" data-title="Reserva 90 NUO">
-      <div class="signature-property-media">
-        <a class="signature-property-photo" href="/reserva-90-neo/" aria-label="Galería de Reserva 90 NUO"><img src="/img/carrusel/reserva%20neo-tower/01-exterior-atardecer.jpg" alt="Reserva 90 NUO — Vía 90A" loading="lazy" decoding="async"></a>
-        <button type="button" class="signature-save" data-save="reserva-90-neo" aria-label="Guardar Reserva 90 NUO" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.8 8.6c0 4.2-8.8 9.2-8.8 9.2S3.2 12.8 3.2 8.6a4.6 4.6 0 0 1 8.8-1.8 4.6 4.6 0 0 1 8.8 1.8Z"/></svg></button>
-      </div>
-      <div class="signature-property-content">
-        <p class="signature-property-location">Vía 90A <span aria-hidden="true">·</span> Cartagena</p>
-        <h3><a href="/reserva-90-neo/">Reserva 90 NUO</a></h3>
-        <p class="signature-property-description" data-i18n="signature_desc_reserva_90_neo">Un entorno residencial que integra espacios verdes y tranquilidad en la Vía 90A de Cartagena.</p>
-        <p class="private-property-facts">5 <span data-i18n="pc_images">Imágenes del portafolio</span></p>
-        <div class="signature-property-actions">
-          <a class="signature-property-main" href="/reserva-90-neo/"><span data-i18n="signature_gallery">Explorar proyecto</span><span aria-hidden="true">↗</span></a>
-          <a class="signature-property-link vita-film-link" href="/reserva-90-neo/#recorrido-360"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span data-i18n="oporto_tour_label">Recorrido 360°</span></a>
-          <a class="signature-property-link vita-film-link" href="/reserva-90-neo/#video-reserva"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg><span data-i18n="vita_video_label">Ver video del proyecto</span></a>
-          <a class="signature-property-link" href="/docum/reserva-90-NEO-book-digital.pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="signature_book">Catálogo digital</span></a>
-          <a class="signature-property-link" href="#contacto" data-inquire="reserva-90"><span data-i18n="signature_inquire">Solicitar información</span></a>
-        </div>
-      </div>
-    </article>
-
-    <article id="itaca-tower" data-sector="manga" class="lux-project-card" data-title="Ítaca Tower">
-      <div class="signature-property-media">
-        <a class="signature-property-photo" href="/itaca-tower/" aria-label="Galería de Ítaca Tower"><img src="/img/carrusel/itaca-tower/05_itaca_vista_balcon_panoramica.webp" alt="Ítaca Tower — Manga" loading="lazy" decoding="async"></a>
-        <button type="button" class="signature-save" data-save="itaca-tower" aria-label="Guardar Ítaca Tower" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.8 8.6c0 4.2-8.8 9.2-8.8 9.2S3.2 12.8 3.2 8.6a4.6 4.6 0 0 1 8.8-1.8 4.6 4.6 0 0 1 8.8 1.8Z"/></svg></button>
-      </div>
-      <div class="signature-property-content">
-        <p class="signature-property-location">Manga <span aria-hidden="true">·</span> Cartagena</p>
-        <h3><a href="/itaca-tower/">Ítaca Tower</a></h3>
-        <p class="signature-property-description" data-i18n="signature_desc_itaca_tower">Interiores contemporáneos y piscina panorámica, en el sector de Manga.</p>
-        <p class="private-property-facts">5 <span data-i18n="pc_images">Imágenes del portafolio</span></p>
-        <div class="signature-property-actions">
-          <a class="signature-property-main" href="/itaca-tower/"><span data-i18n="signature_gallery">Explorar proyecto</span><span aria-hidden="true">↗</span></a>
-          <a class="signature-property-link vita-film-link" href="/itaca-tower/#recorrido-360"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span data-i18n="oporto_tour_label">Recorrido 360°</span></a>
-          <a class="signature-property-link" href="/docum/itaca-tower-book-digital-2024.pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="signature_book">Catálogo digital</span></a>
-          <a class="signature-property-link" href="#contacto" data-inquire="itaca-tower"><span data-i18n="signature_inquire">Solicitar información</span></a>
-        </div>
-      </div>
-    </article>
-
-    <article id="marduk-tower" data-sector="manga" class="lux-project-card" data-title="Marduk Tower">
-      <div class="signature-property-media">
-        <a class="signature-property-photo" href="/marduk-tower/" aria-label="Galería de Marduk Tower"><img src="/img/carrusel/marduk-tower/01_marduk_fachada_torre.webp" alt="Marduk Tower — Manga · 2da Av." loading="lazy" decoding="async"></a>
-        <button type="button" class="signature-save" data-save="marduk-tower" aria-label="Guardar Marduk Tower" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.8 8.6c0 4.2-8.8 9.2-8.8 9.2S3.2 12.8 3.2 8.6a4.6 4.6 0 0 1 8.8-1.8 4.6 4.6 0 0 1 8.8 1.8Z"/></svg></button>
-      </div>
-      <div class="signature-property-content">
-        <p class="signature-property-location">Manga · 2da Av. <span aria-hidden="true">·</span> Cartagena</p>
-        <h3><a href="/marduk-tower/">Marduk Tower</a></h3>
-        <p class="signature-property-description" data-i18n="signature_desc_marduk_tower">Apartamentos de diseño contemporáneo y espacios versátiles en Manga.</p>
-        <p class="private-property-facts">4 <span data-i18n="pc_images">Imágenes del portafolio</span></p>
-        <div class="signature-property-actions">
-          <a class="signature-property-main" href="/marduk-tower/"><span data-i18n="signature_gallery">Explorar proyecto</span><span aria-hidden="true">↗</span></a>
-          <a class="signature-property-link vita-film-link" href="/marduk-tower/#recorrido-360"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span data-i18n="oporto_tour_label">Recorrido 360°</span></a>
-          <a class="signature-property-link" href="/docum/marduk-book-digital-2026.pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="signature_book">Catálogo digital</span></a>
-          <a class="signature-property-link" href="#contacto" data-inquire="marduk-tower"><span data-i18n="signature_inquire">Solicitar información</span></a>
-        </div>
-      </div>
-    </article>
+{% endif %}{% endfor %}
 </div></div>
 
 <div id="modal-proyecto" class="lux-modal-overlay" aria-hidden="true">

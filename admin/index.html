@@ -1,50 +1,66 @@
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>María Auxi · CMS</title>
-    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-  </head>
-  <body>
-    <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
-    <script>
-      CMS.registerPreviewStyle('/css/style.css');
-
-      var PaginasPreview = createClass({
-        render: function() {
-          var entry = this.props.entry;
-          var slug = entry.get('slug'); // Identifica en qué sección estamos
-          
-          // Estas son las secciones que llevan video
-          var paginasConVideo = ['hero', 'inversion', 'destacado', 'historia'];
-
-          if (paginasConVideo.indexOf(slug) !== -1) {
-            var videoPath = entry.getIn(['data', 'video']);
-            var videoUrl = videoPath ? this.props.getAsset(videoPath).toString() : '';
-
-            return h('div', { style: { padding: '30px', fontFamily: 'sans-serif', display: 'flex', flexDirection: 'column', alignItems: 'center', background: '#f9f9f9', minHeight: '100vh' } },
-              h('p', { style: { color: '#666', fontSize: '14px', textTransform: 'uppercase', letterSpacing: '1px', marginBottom: '15px' } }, "Vista Previa: " + slug),
-              videoUrl ? h('video', {
-                src: videoUrl,
-                controls: true,
-                autoPlay: true,
-                loop: true,
-                muted: true,
-                style: { width: '100%', maxWidth: '320px', borderRadius: '16px', boxShadow: '0 10px 30px rgba(0,0,0,0.15)', backgroundColor: '#000' }
-              }) : h('p', { style: { color: '#999', fontStyle: 'italic' } }, 'Selecciona un archivo de video para ver la previsualización.')
-            );
-          } else {
-            return h('div', { style: { padding: '30px', fontFamily: 'sans-serif', background: '#f9f9f9', minHeight: '100vh' } },
-              h('h3', {}, "Sección sin video"),
-              h('p', {}, "Completa los campos a la izquierda. Los cambios se verán al publicar.")
-            );
-          }
-        }
-      });
-
-      // Se registra a la colección general 'paginas'
-      CMS.registerPreviewTemplate('paginas', PaginasPreview);
-    </script>
-  </body>
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' blob:; media-src 'self' blob:; object-src 'none'; form-action 'none'; frame-src 'none'">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/admin/studio.css">
+  <title>María Auxi · Panel editorial</title>
+  <script type="module" src="/admin/studio.mjs"></script>
+</head>
+<body>
+  <main id="access">
+    <div class="welcome">
+      <a class="brand" href="/" aria-label="María Auxi, ir a la web">María <i>Auxi</i></a>
+      <section aria-labelledby="welcome-title">
+        <p class="eyebrow">Panel editorial</p>
+        <h1 id="welcome-title">Gestiona tu <em>web.</em></h1>
+        <p class="intro">Edita proyectos, actualiza las páginas y revisa los cambios antes de publicarlos.</p>
+        <button class="primary" id="login" disabled>
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.38c.6.11.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.47 5.92.43.37.81 1.1.81 2.22v3.3c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
+          Entrar con GitHub
+        </button>
+        <p id="login-status" role="status">Preparando el acceso…</p>
+        <noscript>Activa JavaScript para acceder al editor.</noscript>
+      </section>
+      <a class="back" href="/">← Volver a mariauxi.com</a>
+    </div>
+    <figure class="access-photo">
+      <img src="/img/carrusel/itaca-tower/05_itaca_vista_balcon_panoramica.webp" alt="Balcón de Ítaca Tower con vista a Cartagena de Indias">
+      <figcaption><span>Ítaca Tower</span>Manga · Cartagena de Indias</figcaption>
+    </figure>
+  </main>
+  <div id="studio" hidden>
+    <aside id="sidebar" aria-label="Panel editorial">
+      <div class="side-logo"><a href="#inicio" class="brand">María <i>Auxi</i></a><button class="icon-button" id="close-menu" aria-label="Cerrar menú">×</button></div>
+      <nav id="navigation" aria-label="Contenido"></nav>
+      <div class="side-foot">
+        <button id="help" class="text-button">Guía del panel</button>
+        <a class="text-button mobile-site" target="_blank" rel="noopener noreferrer" href="/">Ver web</a>
+        <div id="account"></div>
+        <button id="logout" class="text-button">Cerrar sesión</button>
+      </div>
+    </aside>
+    <button type="button" id="shade" aria-label="Cerrar navegación" tabindex="-1" hidden></button>
+    <div class="workspace">
+      <header class="bar">
+        <button class="icon-button" id="open-menu" aria-expanded="false" aria-controls="sidebar" aria-label="Abrir menú"></button>
+        <a class="brand mobile-brand" href="#inicio">María <i>Auxi</i></a>
+        <a class="site-link" id="site-link" target="_blank" rel="noopener noreferrer" href="/">Ver web</a>
+        <span class="save-info" id="save-info" role="status"></span>
+        <button id="review" class="primary" disabled>Revisar cambios</button>
+      </header>
+      <div id="notice" role="status" hidden></div>
+      <main id="content" tabindex="-1"></main>
+    </div>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header"><h2 id="dialog-title"></h2><button id="dialog-close" class="icon-button" aria-label="Cerrar">×</button></div>
+    <div id="dialog-content"></div>
+    <div id="dialog-actions" class="buttons"></div>
+  </dialog>
+</body>
 </html>

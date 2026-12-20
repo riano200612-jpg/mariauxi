@@ -4,7 +4,7 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("js");
   eleventyConfig.addPassthroughCopy("videos");
   eleventyConfig.addPassthroughCopy("img/uploads");
-  eleventyConfig.addPassthroughCopy("admin");
+  require('./lib/editorial.cjs')(eleventyConfig);
   eleventyConfig.addPassthroughCopy("contenido");
   eleventyConfig.addPassthroughCopy("docum");
   eleventyConfig.addPassthroughCopy("manifest.json");

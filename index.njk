@@ -24,32 +24,32 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>María Auxi · Líder de Proyectos Inmobiliarios en Cartagena</title>
+<title>{{ cms.sitio.seo.title | escape }}</title>
 
-<meta name="description" content="María Auxi, Líder de Proyectos con 25+ años de experiencia en desarrollos inmobiliarios de lujo en Cartagena de Indias. Oporto, Reserva 90 NUO y más proyectos exclusivos.">
-<meta name="keywords" content="apartamentos Cartagena, proyectos residenciales, inversión inmobiliaria, lujo Caribe, María Auxi, Reserva 90 NUO, Oporto, finca raíz Cartagena">
-<meta name="author" content="María Auxi · Líder de Proyectos">
+<meta name="description" content="{{ cms.sitio.seo.description | escape }}">
+<meta name="keywords" content="{{ cms.sitio.seo.keywords | escape }}">
+<meta name="author" content="{{ cms.sitio.nombre_marca | escape }} · Líder de Proyectos">
 <meta name="robots" content="{% if signaturePreview %}noindex, nofollow{% else %}index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1{% endif %}">
 <meta name="theme-color" content="#F5F8FB">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
-<meta property="og:title" content="María Auxi ">
+<meta property="og:title" content="{{ cms.sitio.nombre_marca | escape }} ">
 <meta property="og:description" content="Espacios que transforman · Descubre portafolio exclusivo en Manga, Serena del Mar y Zona Norte. Más de 25 años liderando proyectos inmobiliarios.">
-<meta property="og:image" content="https://mariauxi.com/img/cover.jpg">
-<meta property="og:image:secure_url" content="https://mariauxi.com/img/cover.jpg">
-<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image" content="https://mariauxi.com{{ cms.sitio.seo.image | escape }}">
+<meta property="og:image:secure_url" content="https://mariauxi.com{{ cms.sitio.seo.image | escape }}">
+{% if cms.sitio.seo.image == "/img/cover.jpg" %}<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="María Auxi - Proyectos Residenciales de Lujo en Cartagena">
+{% endif %}<meta property="og:image:alt" content="{{ cms.sitio.nombre_marca | escape }} - Proyectos Residenciales de Lujo en Cartagena">
 <meta property="og:url" content="https://mariauxi.com/">
-<meta property="og:site_name" content="María Auxi">
+<meta property="og:site_name" content="{{ cms.sitio.nombre_marca | escape }}">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="María Auxi · Proyectos Residenciales de Lujo en Cartagena">
+<meta name="twitter:title" content="{{ cms.sitio.nombre_marca | escape }} · Proyectos Residenciales de Lujo en Cartagena">
 <meta name="twitter:description" content="Espacios que transforman · Descubre portafolio exclusivo en Cartagena. Más de 25 años de experiencia.">
-<meta name="twitter:image" content="https://mariauxi.com/img/cover.jpg">
-<meta name="twitter:image:alt" content="María Auxi - Proyectos Residenciales de Lujo en Cartagena">
+<meta name="twitter:image" content="https://mariauxi.com{{ cms.sitio.seo.image | escape }}">
+<meta name="twitter:image:alt" content="{{ cms.sitio.nombre_marca | escape }} - Proyectos Residenciales de Lujo en Cartagena">
 <meta name="twitter:site" content="@mariauxi">
 <meta name="twitter:creator" content="@mariauxi">
 
@@ -67,10 +67,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
 
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
+{% if cms.sitio.favicon == "/favicon.ico" %}<link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+{% else %}<link rel="icon" href="{{ cms.sitio.favicon | escape }}">
+{% endif %}<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://www.google.com https://www.googletagmanager.com; form-action https://formspree.io;">
@@ -89,18 +90,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "name": "María Auxi · Líder de Proyectos",
+  "name": {{ (cms.sitio.nombre_marca + " · " + cms.es.nav_logo) | jsonScript | safe }},
   "alternateName": "María Auxi Proyectos Inmobiliarios",
   "url": "https://mariauxi.com/",
-  "logo": "https://mariauxi.com/img/logo.png",
+  "logo": {{ ("https://mariauxi.com" + cms.sitio.logo) | jsonScript | safe }},
   "description": "Empresa líder en desarrollo y comercialización de proyectos residenciales de lujo en Cartagena de Indias con más de 25 años de experiencia.",
   "foundingDate": "2000",
   "foundingLocation": "Cartagena, Colombia",
   "contactPoint": {
     "@type": "ContactPoint",
-    "telephone": "+573104325477",
+    "telephone": {{ ("+" + cms.contacto.telefono) | jsonScript | safe }},
     "contactType": "customer service",
-    "email": "proyectoentrelagos1@gmail.com",
+    "email": {{ cms.contacto.email | jsonScript | safe }},
     "availableLanguage": ["Spanish", "English"],
     "areaServed": "CO"
   },
@@ -110,10 +111,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     "addressRegion": "Bolívar",
     "addressCountry": "CO"
   },
-  "sameAs": [
-    "https://www.linkedin.com/in/mariauxi",
-    "https://www.instagram.com/mariauxi",
-    "https://www.youtube.com/@mariauxi"
+  "sameAs": [{% for social in cms.networks %}
+    {{ social | jsonScript | safe }}{% if not loop.last %},{% endif %}{% endfor %}
   ]
 }
 </script>
@@ -123,14 +122,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": "María Auxi · Líder de Proyectos",
+  "name": {{ (cms.sitio.nombre_marca + " · " + cms.es.nav_logo) | jsonScript | safe }},
   "alternateName": "Proyectos Inmobiliarios de Lujo en Cartagena",
   "url": "https://mariauxi.com/",
   "description": "Portafolio exclusivo de proyectos residenciales de lujo en Cartagena de Indias",
   "inLanguage": "es-CO",
   "publisher": {
     "@type": "Organization",
-    "name": "María Auxi · Líder de Proyectos"
+    "name": {{ (cms.sitio.nombre_marca + " · " + cms.es.nav_logo) | jsonScript | safe }}
   }
 }
 </script>
@@ -139,12 +138,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 {
   "@context": "https://schema.org",
   "@type": "RealEstateAgent",
-  "name": "María Auxi",
+  "name": {{ cms.sitio.nombre_marca | jsonScript | safe }},
   "alternateName": "María Auxi Líder de Proyectos",
-  "image": "https://mariauxi.com/img/cover.jpg",
+  "image": {{ ("https://mariauxi.com" + cms.sitio.seo.image) | jsonScript | safe }},
   "description": "Líder de Proyectos Residenciales en Cartagena con más de 25 años de experiencia en desarrollos inmobiliarios de lujo.",
-  "telephone": "+573104325477",
-  "email": "proyectoentrelagos1@gmail.com",
+  "telephone": {{ ("+" + cms.contacto.telefono) | jsonScript | safe }},
+  "email": {{ cms.contacto.email | jsonScript | safe }},
   "url": "https://mariauxi.com/",
   "priceRange": "$$$",
   "areaServed": {
@@ -166,19 +165,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     "latitude": "10.3910",
     "longitude": "-75.4794"
   },
-  "sameAs": [
-    "https://www.linkedin.com/in/mariauxi",
-    "https://www.instagram.com/mariauxi",
-    "https://www.youtube.com/@mariauxi"
+  "sameAs": [{% for social in cms.networks %}
+    {{ social | jsonScript | safe }}{% if not loop.last %},{% endif %}{% endfor %}
   ],
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "Portafolio de Proyectos Inmobiliarios",
-    "itemListElement": [
-      {"@type": "Offer", "itemOffered": {"@type": "Residence", "name": "Oporto Apartamentos"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Residence", "name": "Reserva 90 NUO"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Residence", "name": "Ítaca Tower"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Residence", "name": "Marduk Tower"}}
+    "itemListElement": [{% for p in cms.catalog %}
+      {"@type": "Offer", "itemOffered": {"@type": "Residence", "name": {{ p.menuTitle | jsonScript | safe }}}}{% if not loop.last %},{% endif %}{% endfor %}
     ]
   }
 }
@@ -190,9 +184,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   "@type": "FAQPage",
   "mainEntity": [
     {"@type": "Question", "name": "¿Quién es María Auxi?", "acceptedAnswer": {"@type": "Answer", "text": "María Auxi es una Líder de Proyectos con más de 25 años de experiencia en desarrollos inmobiliarios de lujo en Cartagena de Indias."}},
-    {"@type": "Question", "name": "¿Qué proyectos inmobiliarios lidera María Auxi?", "acceptedAnswer": {"@type": "Answer", "text": "María Auxi lidera proyectos como Oporto Apartamentos, Reserva 90 NUO, Ítaca Tower y Marduk Tower."}},
+    {"@type": "Question", "name": "¿Qué proyectos inmobiliarios lidera María Auxi?", "acceptedAnswer": {"@type": "Answer", "text": {{ ("María Auxi lidera proyectos como " + cms.catalogNames + ".") | jsonScript | safe }}}},
     {"@type": "Question", "name": "¿Dónde están ubicados los proyectos?", "acceptedAnswer": {"@type": "Answer", "text": "Los proyectos están ubicados en las zonas más exclusivas de Cartagena: Manga, Serena del Mar, Torices y La Providencia."}},
-    {"@type": "Question", "name": "¿Cómo puedo invertir en los proyectos?", "acceptedAnswer": {"@type": "Answer", "text": "Contacta a María Auxi por WhatsApp al +57 310 432 5477 o completa el formulario de contacto. Respuesta en menos de 15 minutos."}}
+    {"@type": "Question", "name": "¿Cómo puedo invertir en los proyectos?", "acceptedAnswer": {"@type": "Answer", "text": "Contacta a María Auxi por WhatsApp al {{ cms.waPhone }} o completa el formulario de contacto. Respuesta en menos de 15 minutos."}}
   ]
 }
 </script>
@@ -406,7 +400,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #hero-video-bg video { width:100%; height:100%; object-fit:cover; object-position:center center; opacity:0.85; filter:saturate(1.0) contrast(1.0); }
 
   /* Portada vertical Mariauxi */
-  #hero-video-bg::before { content: ''; position:absolute; inset:-24px; background:linear-gradient(rgba(10,47,82,.45),rgba(10,47,82,.55)),url('{{ hero.poster }}') center/cover no-repeat; filter:blur(24px); }
+  #hero-video-bg::before { content: ''; position:absolute; inset:-24px; background:linear-gradient(rgba(10,47,82,.45),rgba(10,47,82,.55)),url('{{ cms.hero.poster | escape }}') center/cover no-repeat; filter:blur(24px); }
   #hero-video-bg video { position:relative; object-fit:contain; opacity:1; }
   .hero-sound {
     position: absolute;
@@ -1159,11 +1153,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
 
 <nav class="signature-nav" aria-label="Principal">
-  <a href="#hero" class="nav-logo">María Auxi <em>·</em> <span data-i18n="nav_logo">Líder de Proyectos</span></a>
+  <a href="#hero" class="nav-logo">{{ cms.sitio.nombre_marca | escape }} <em>·</em> <span data-i18n="nav_logo">{{ cms.es.nav_logo | htmlText | safe }}</span></a>
   <ul class="nav-links">
-    <li><a href="#coleccion" data-i18n="nav_projects">Proyectos</a></li>
-    <li><a href="#ubicaciones" data-i18n="nav_locations">Ubicaciones</a></li>
-    <li><a href="#contacto" data-i18n="nav_contact">Contacto</a></li>
+    <li><a href="#coleccion" data-i18n="nav_projects">{{ cms.es.nav_projects | htmlText | safe }}</a></li>
+    <li><a href="#ubicaciones" data-i18n="nav_locations">{{ cms.es.nav_locations | htmlText | safe }}</a></li>
+    <li><a href="#contacto" data-i18n="nav_contact">{{ cms.es.nav_contact | htmlText | safe }}</a></li>
     <li>
       <div class="lang-switcher">
         <button class="lang-btn active" data-lang="es" aria-label="Español">ES</button>
@@ -1187,17 +1181,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <button class="lang-btn" data-lang="en" aria-label="English">EN — English</button>
       </div>
     </li>
-    <li><a href="#coleccion" data-i18n="nav_projects">Proyectos</a></li>
-    <li><a href="#ubicaciones" data-i18n="nav_locations">Ubicaciones</a></li>
-    <li><a href="#contacto" data-i18n="nav_contact">Contacto</a></li>
-    <li><a href="https://wa.me/573104325477?text=Hola%20Mar%C3%ADa%20Auxi%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20proyectos%20inmobiliarios." target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+    <li><a href="#coleccion" data-i18n="nav_projects">{{ cms.es.nav_projects | htmlText | safe }}</a></li>
+    <li><a href="#ubicaciones" data-i18n="nav_locations">{{ cms.es.nav_locations | htmlText | safe }}</a></li>
+    <li><a href="#contacto" data-i18n="nav_contact">{{ cms.es.nav_contact | htmlText | safe }}</a></li>
+    <li><a href="{{ cms.wa | escape }}" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
   </ul>
 </div>
 
 <section id="hero">
   <div id="hero-video-bg" aria-hidden="true">
-    <video autoplay muted loop playsinline webkit-playsinline preload="auto" fetchpriority="high" poster="{{ hero.poster }}" style="pointer-events:none;">
-      <source src="{{ hero.video }}" type="video/mp4">
+    <video autoplay muted loop playsinline webkit-playsinline preload="auto" fetchpriority="high" poster="{{ cms.hero.poster | escape }}" style="pointer-events:none;">
+      <source src="{{ cms.hero.video | escape }}" type="{{ cms.hero.video | mediaMime }}">
     </video>
   </div>
   <div class="signature-media-controls">
@@ -1214,93 +1208,90 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <button type="button" id="signature-pause" class="signature-pause" aria-label="Pausar video" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg></button>
   </div>
   <div class="hero-content">
-    <a href="#coleccion" class="btn-outline signature-video-cta" data-i18n="signature_explore">Descubrir proyectos</a>
+    <a href="{{ cms.hero.boton_link | escape }}" class="btn-outline signature-video-cta" data-i18n="signature_explore">{{ cms.es.signature_explore | htmlText | safe }}</a>
   </div>
 </section>
 
 <section class="signature-intro" aria-labelledby="signature-title">
   <p class="signature-kicker">PRIVATE COLLECTION <span aria-hidden="true">·</span> CARTAGENA DE INDIAS</p>
-  <h1 id="signature-title" data-i18n="signature_title">Arquitectura para vivir.<br><em>Patrimonio para el futuro.</em></h1>
-  <p class="signature-lead" data-i18n="signature_lead">Descubre nuestra selección de proyectos inmobiliarios en Cartagena y recibe asesoría personalizada para vivir o invertir con confianza.</p>
-  <div class="signature-actions"><a class="signature-primary" href="#coleccion" data-i18n="signature_explore">Descubrir proyectos</a><a class="signature-secondary" href="#contacto" data-i18n="signature_advice">Solicitar asesoría</a></div>
+  <h1 id="signature-title" data-i18n="signature_title">{{ cms.es.signature_title | htmlText | safe }}</h1>
+  <p class="signature-lead" data-i18n="signature_lead">{{ cms.es.signature_lead | htmlText | safe }}</p>
+  <div class="signature-actions"><a class="signature-primary" href="{{ cms.hero.boton_link | escape }}" data-i18n="signature_explore">{{ cms.es.signature_explore | htmlText | safe }}</a><a class="signature-secondary" href="#contacto" data-i18n="signature_advice">{{ cms.es.signature_advice | htmlText | safe }}</a></div>
 </section>
 
-<div class="private-proof"><span><strong>05</strong> <span data-i18n="pc_projects">Proyectos</span></span><span><strong>04</strong> <span data-i18n="pc_sectors">Sectores</span></span><span><strong>32</strong> <span data-i18n="pc_images">Imágenes del portafolio</span></span></div>
+<div class="private-proof"><span><strong>{{ cms.projects | length | padded }}</strong> <span data-i18n="pc_projects">{{ cms.es.pc_projects | htmlText | safe }}</span></span><span><strong>{{ cms.zones | length | padded }}</strong> <span data-i18n="pc_sectors">{{ cms.es.pc_sectors | htmlText | safe }}</span></span><span><strong>{{ cms.images | padded }}</strong> <span data-i18n="pc_images">{{ cms.es.pc_images | htmlText | safe }}</span></span></div>
 
 <section id="coleccion" class="signature-collection" aria-labelledby="collection-title">
-  <div class="signature-section-head"><p class="signature-kicker" data-i18n="signature_selection">LA COLECCIÓN</p><h2 id="collection-title" data-i18n="signature_collection_title">Una colección <em>excepcional.</em></h2><p data-i18n="signature_collection_lead">Conoce cada proyecto, descubre su ubicación y explora su galería y catálogo digital.</p></div>
-  <div class="private-discovery"><label for="private-search" data-i18n="pc_search_label">Encuentra tu proyecto</label><input id="private-search" type="search" placeholder="Nombre o sector" data-i18n-placeholder="pc_search_placeholder" autocomplete="off"></div>
+  <div class="signature-section-head"><p class="signature-kicker" data-i18n="signature_selection">{{ cms.es.signature_selection | htmlText | safe }}</p><h2 id="collection-title" data-i18n="signature_collection_title">{{ cms.es.signature_collection_title | htmlText | safe }}</h2><p data-i18n="signature_collection_lead">{{ cms.es.signature_collection_lead | htmlText | safe }}</p></div>
+  <div class="private-discovery"><label for="private-search" data-i18n="pc_search_label">{{ cms.es.pc_search_label | htmlText | safe }}</label><input id="private-search" type="search" placeholder="{{ cms.es.pc_search_placeholder | escape }}" data-i18n-placeholder="pc_search_placeholder" autocomplete="off"></div>
   <div class="signature-filters" role="group" aria-label="Filtrar proyectos por sector" hidden>
-    <button type="button" data-sector="all" aria-pressed="true" data-i18n="signature_all">Todos</button>
-    <button type="button" data-sector="torices" aria-pressed="false">Torices</button>
-    <button type="button" data-sector="providencia" aria-pressed="false">La Providencia</button>
-    <button type="button" data-sector="via90" aria-pressed="false">Vía 90A</button>
-    <button type="button" data-sector="manga" aria-pressed="false">Manga</button>
+    <button type="button" data-sector="all" aria-pressed="true" data-i18n="signature_all">{{ cms.es.signature_all | htmlText | safe }}</button>{% for zone in cms.zones %}
+    <button type="button" data-sector="{{ zone.id | escape }}" aria-pressed="false">{{ zone.name | escape }}</button>{% endfor %}
   </div>
-  <div class="signature-collection-meta"><p id="signature-filter-count" aria-live="polite"></p><button id="signature-saved-filter" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.8 8.6c0 4.2-8.8 9.2-8.8 9.2S3.2 12.8 3.2 8.6a4.6 4.6 0 0 1 8.8-1.8 4.6 4.6 0 0 1 8.8 1.8Z"/></svg><span data-i18n="signature_saved">Guardados</span> <span id="signature-saved-count">0</span></button></div><p id="signature-empty" role="status" hidden data-i18n="signature_empty">No hay proyectos en esta selección.</p>
+  <div class="signature-collection-meta"><p id="signature-filter-count" aria-live="polite"></p><button id="signature-saved-filter" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.8 8.6c0 4.2-8.8 9.2-8.8 9.2S3.2 12.8 3.2 8.6a4.6 4.6 0 0 1 8.8-1.8 4.6 4.6 0 0 1 8.8 1.8Z"/></svg><span data-i18n="signature_saved">{{ cms.es.signature_saved | htmlText | safe }}</span> <span id="signature-saved-count">0</span></button></div><p id="signature-empty" role="status" hidden data-i18n="signature_empty">{{ cms.es.signature_empty | htmlText | safe }}</p>
   {% include "carrusel-inmobiliario.njk" %}
-  <a href="#proyectos" class="signature-secondary signature-details" data-i18n="signature_details">Comparar proyectos <span aria-hidden="true">↗</span></a>
+  <a href="#proyectos" class="signature-secondary signature-details" data-i18n="signature_details">{{ cms.es.signature_details | htmlText | arrow | safe }}</a>
 </section>
 <script src="/js/carrusel.js?v=313e0e2"></script>
 
 <section id="manifesto">
-  <span class="tag reveal" data-i18n="manifesto_tag">Mi Historia</span>
+  <span class="tag reveal" data-i18n="manifesto_tag">{{ cms.es.manifesto_tag | htmlText | safe }}</span>
   <div class="manifesto-foot reveal">
-    <p style="color: var(--rose);" data-i18n="manifesto_p1">Acompaño a familias e inversionistas en la elección de propiedades que se ajusten a sus objetivos y estilo de vida. Mi enfoque combina conocimiento del mercado, criterio comercial y atención personalizada.</p>
-    <p data-i18n="manifesto_p2">Cada proyecto merece un análisis cuidadoso de su ubicación, diseño y potencial patrimonial. Mi propósito es ayudarte a tomar decisiones inmobiliarias informadas.</p>
+    <p style="color: var(--rose);" data-i18n="manifesto_p1">{{ cms.es.manifesto_p1 | htmlText | safe }}</p>
+    <p data-i18n="manifesto_p2">{{ cms.es.manifesto_p2 | htmlText | safe }}</p>
   </div>
   <div class="manifesto-foot reveal" style="margin-top: 2rem;">
-    <p style="color: var(--rose); max-width: 100%; font-weight: 300;" data-i18n="manifesto_p3">Construyo relaciones de confianza mediante una asesoría cercana, clara y profesional.</p>
+    <p style="color: var(--rose); max-width: 100%; font-weight: 300;" data-i18n="manifesto_p3">{{ cms.es.manifesto_p3 | htmlText | safe }}</p>
   </div>
 </section>
 
 
 
 
-<section id="oporto">
+{% if cms.destacado.visible %}<section id="oporto">
   <div class="sec-head reveal">
-    <h2 class="sec-title" data-i18n="oporto_title">Proyecto <em>Oporto</em></h2>
-    <span style="font-size:var(--size-xs);letter-spacing:.28em;text-transform:uppercase;color:var(--rose-lt);" data-i18n="oporto_badge">Nuevo · 2026</span>
+    <h2 class="sec-title" data-i18n="oporto_title">{{ cms.es.oporto_title | htmlText | safe }}</h2>
+    <span style="font-size:var(--size-xs);letter-spacing:.28em;text-transform:uppercase;color:var(--rose-lt);" data-i18n="oporto_badge">{{ cms.es.oporto_badge | htmlText | safe }}</span>
   </div>
   <div class="oporto-grid">
     <div class="reveal" style="display:flex;justify-content:center;">
       <div class="video-phone">
-        <video loop playsinline preload="none" muted poster="img/poster-oporto.webp">
-          <source src="/videos/video3-1.webm" type="video/webm">
-          <source src="/videos/video3-1.mp4" type="video/mp4">
+        <video loop playsinline preload="none" muted poster="{{ cms.destacado.poster | relativeAsset }}">
+          {% if cms.destacado.video == "/videos/video3-1.mp4" %}<source src="/videos/video3-1.webm" type="video/webm">
+          {% endif %}<source src="{{ cms.destacado.video | escape }}" type="{{ cms.destacado.video | mediaMime }}">
         </video>
         <button type="button" class="video-sound-btn" aria-label="Activar sonido" aria-pressed="false"></button>
-        <div class="video-badge" data-i18n="oporto_available">Disponible</div>
+        <div class="video-badge" data-i18n="oporto_available">{{ cms.es.oporto_available | htmlText | safe }}</div>
       </div>
     </div>
     <div class="reveal d2">
-      <span class="tag" style="margin-bottom:1.4rem;" data-i18n="oporto_new_dev">Nuevo Desarrollo</span>
+      <span class="tag" style="margin-bottom:1.4rem;" data-i18n="oporto_new_dev">{{ cms.es.oporto_new_dev | htmlText | safe }}</span>
       <p style="font-family:var(--f-serif);font-size:clamp(1.4rem,2.2vw,2rem);font-weight:300;line-height:1.3;margin-bottom:1.8rem;color:#D7BE82;" data-i18n="oporto_subtitle">
-        Una nueva forma de<br><em style="color:var(--rose-lt);" data-i18n="oporto_subtitle_em">vivir en Cartagena</em>
+        {{ cms.es.oporto_subtitle | htmlText("oporto_subtitle") | safe }}
       </p>
-      <p style="font-size:var(--size-sm);line-height:1.85;color:var(--text-lt);margin-bottom:2.2rem;" data-i18n="oporto_desc">Oporto, de Mejía Villegas Constructores, reúne arquitectura contemporánea y una ubicación estratégica junto al Portal de Transcaribe, en Cartagena.</p>
-      <a href="https://wa.me/573104325477?text=Hola%20Mar%C3%ADa%20Auxi%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20proyectos%20inmobiliarios." target="_blank" rel="noopener noreferrer" class="btn-p" data-track="whatsapp_click" data-project="oporto" data-i18n="oporto_cta">Solicitar asesoría personalizada</a>
+      <p style="font-size:var(--size-sm);line-height:1.85;color:var(--text-lt);margin-bottom:2.2rem;" data-i18n="oporto_desc">{{ cms.es.oporto_desc | htmlText | safe }}</p>
+      <a href="{{ cms.wa | escape }}" target="_blank" rel="noopener noreferrer" class="btn-p" data-track="whatsapp_click" data-project="oporto" data-i18n="oporto_cta">{{ cms.es.oporto_cta | htmlText | safe }}</a>
     </div>
   </div>
 </section>
 
-<div class="mari-section">
+{% endif %}<div class="mari-section">
   <div class="mari-grid">
     <div>
-      <span class="tag reveal" data-i18n="mari_tag">María Auxi · Líder de Proyectos</span>
-      <h2 class="sec-title reveal" style="margin-bottom:1.4rem;" data-i18n="mari_title">La persona detrás<br>de cada <em>proyecto</em></h2>
-      <p class="reveal" style="font-size:var(--size-sm);line-height:1.85;color:var(--text-lt);max-width:400px;" data-i18n="mari_desc">María Auxi combina conocimiento del mercado inmobiliario de Cartagena, visión estratégica y sensibilidad por el diseño. Una asesoría personal para cada decisión.</p>
+      <span class="tag reveal" data-i18n="mari_tag">{{ cms.es.mari_tag | htmlText | safe }}</span>
+      <h2 class="sec-title reveal" style="margin-bottom:1.4rem;" data-i18n="mari_title">{{ cms.es.mari_title | htmlText | safe }}</h2>
+      <p class="reveal" style="font-size:var(--size-sm);line-height:1.85;color:var(--text-lt);max-width:400px;" data-i18n="mari_desc">{{ cms.es.mari_desc | htmlText | safe }}</p>
     </div>
     <div class="reveal" style="display:flex;justify-content:center;">
       <div class="video-phone">
-        <video loop playsinline preload="none" muted poster="img/poster-mari.webp">
-          <source src="/videos/mari.webm" type="video/webm">
-          <source src="/videos/mari.mp4" type="video/mp4">
+        <video loop playsinline preload="none" muted poster="{{ cms.historia.poster | relativeAsset }}">
+          {% if cms.historia.video == "/videos/mari.mp4" %}<source src="/videos/mari.webm" type="video/webm">
+          {% endif %}<source src="{{ cms.historia.video | escape }}" type="{{ cms.historia.video | mediaMime }}">
         </video>
         <button type="button" class="video-sound-btn" aria-label="Activar sonido" aria-pressed="false"></button>
         <div style="position:absolute;top:1rem;left:1rem;right:1rem;display:flex;justify-content:space-between;align-items:center;pointer-events:none;">
           <div style="background:rgba(255,255,255,0.05);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.1);padding:.25rem .7rem;">
-            <span style="font-size:0.6rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,0.9);" data-i18n="mari_discover">Descubre</span>
+            <span style="font-size:0.6rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,0.9);" data-i18n="mari_discover">{{ cms.es.mari_discover | htmlText | safe }}</span>
           </div>
           <div style="background:rgba(16,63,110,0.15);backdrop-filter:blur(8px);border:1px solid rgba(16,63,110,0.2);padding:.25rem .7rem;">
             <span style="font-family:var(--f-serif);font-size:0.9rem;font-style:italic;font-weight:300;color:rgba(255,255,255,0.95);">Cartagena</span>
@@ -1312,65 +1303,61 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </div>
 
 <section id="proyectos" class="private-compare" aria-labelledby="private-compare-title">
-  <p class="signature-kicker" data-i18n="pc_compare_tag">TU SELECCIÓN</p>
-  <h2 class="sec-title" id="private-compare-title" data-i18n="pc_compare_title">Compara con <em>criterio.</em></h2>
-  <p data-i18n="pc_compare_intro">Elige hasta tres proyectos y consulta sus características lado a lado.</p>
+  <p class="signature-kicker" data-i18n="pc_compare_tag">{{ cms.es.pc_compare_tag | htmlText | safe }}</p>
+  <h2 class="sec-title" id="private-compare-title" data-i18n="pc_compare_title">{{ cms.es.pc_compare_title | htmlText | safe }}</h2>
+  <p data-i18n="pc_compare_intro">{{ cms.es.pc_compare_intro | htmlText | safe }}</p>
   <div id="private-compare-options" class="private-compare-options" hidden></div>
   <p id="private-compare-message" role="status"></p>
   <div id="private-compare-results" class="private-compare-results"></div>
-  <a class="signature-primary" href="#contacto" id="private-compare-contact" data-i18n="signature_advice">Solicitar asesoría</a>
+  <a class="signature-primary" href="#contacto" id="private-compare-contact" data-i18n="signature_advice">{{ cms.es.signature_advice | htmlText | safe }}</a>
 </section>
 
 <div class="quote-divider reveal">
-  <blockquote data-i18n="quote_text">"El lujo verdadero no se anuncia <br>se <em>descubre</em> en silencio"</blockquote>
-  <span class="quote-src">María Auxi · <span data-i18n="quote_src">Líder de Proyectos</span></span>
+  <blockquote data-i18n="quote_text">{{ cms.es.quote_text | htmlText | spaced | safe }}</blockquote>
+  <span class="quote-src">{{ cms.sitio.nombre_marca | escape }} · <span data-i18n="quote_src">{{ cms.es.quote_src | htmlText | safe }}</span></span>
 </div>
 
 
 
 <section id="contacto">
-  <span class="tag reveal" style="text-align:center;" data-i18n="contact_tag">Contacto Directo</span>
-  <h2 class="sec-title reveal" style="text-align:center; margin-bottom:3rem; color:#D7BE82;" data-i18n="contact_title">Tu próximo proyecto <em>comienza aquí.</em></h2>
+  <span class="tag reveal" style="text-align:center;" data-i18n="contact_tag">{{ cms.es.contact_tag | htmlText | safe }}</span>
+  <h2 class="sec-title reveal" style="text-align:center; margin-bottom:3rem; color:#D7BE82;" data-i18n="contact_title">{{ cms.es.contact_title | htmlText | safe }}</h2>
 
   <div class="urgencia reveal">
-    <strong data-i18n="contact_urgency_title">Agenda una asesoría privada</strong>
-    <span data-i18n="contact_urgency_desc">Identifiquemos el proyecto que mejor se adapte a tus objetivos, estilo de vida o planes de inversión.</span>
+    <strong data-i18n="contact_urgency_title">{{ cms.es.contact_urgency_title | htmlText | safe }}</strong>
+    <span data-i18n="contact_urgency_desc">{{ cms.es.contact_urgency_desc | htmlText | safe }}</span>
   </div>
 
-  <div class="private-concierge"><label for="private-purpose" data-i18n="pc_purpose">¿Qué estás buscando?</label><select id="private-purpose"><option value="comprar" data-i18n="form_interest_buy">Comprar vivienda</option><option value="invertir" data-i18n="form_interest_invest">Invertir</option><option value="informacion" data-i18n="form_interest_info">Información general</option></select><a id="private-whatsapp" class="signature-secondary" href="https://wa.me/573104325477" target="_blank" rel="noopener noreferrer" data-i18n="pc_whatsapp">Consultar por WhatsApp</a></div>
+  <div class="private-concierge"><label for="private-purpose" data-i18n="pc_purpose">{{ cms.es.pc_purpose | htmlText | safe }}</label><select id="private-purpose"><option value="comprar" data-i18n="form_interest_buy">{{ cms.es.form_interest_buy | htmlText | safe }}</option><option value="invertir" data-i18n="form_interest_invest">{{ cms.es.form_interest_invest | htmlText | safe }}</option><option value="informacion" data-i18n="form_interest_info">{{ cms.es.form_interest_info | htmlText | safe }}</option></select><a id="private-whatsapp" class="signature-secondary" href="https://wa.me/{{ cms.contacto.whatsapp }}" target="_blank" rel="noopener noreferrer" data-i18n="pc_whatsapp">{{ cms.es.pc_whatsapp | htmlText | safe }}</a></div>
   <form id="lead-form" action="{% if signaturePreview %}/#contacto{% else %}https://formspree.io/f/xgoqdogn{% endif %}" method="POST" class="reveal">
     <div style="display:flex; flex-direction:column; gap:1.2rem;">
-      <label for="nombre" class="sr-only" data-i18n="form_name_label">Nombre completo</label>
-      <input type="text" id="nombre" name="nombre" placeholder="Nombre completo" data-i18n-placeholder="form_name_ph" required autocomplete="name">
+      <label for="nombre" class="sr-only" data-i18n="form_name_label">{{ cms.es.form_name_label | htmlText | safe }}</label>
+      <input type="text" id="nombre" name="nombre" placeholder="{{ cms.es.form_name_ph | escape }}" data-i18n-placeholder="form_name_ph" required autocomplete="name">
 
-      <label for="email" class="sr-only" data-i18n="form_email_label">Correo electrónico</label>
-      <input type="email" id="email" name="email" placeholder="Correo electrónico" data-i18n-placeholder="form_email_ph" required autocomplete="email">
+      <label for="email" class="sr-only" data-i18n="form_email_label">{{ cms.es.form_email_label | htmlText | safe }}</label>
+      <input type="email" id="email" name="email" placeholder="{{ cms.es.form_email_ph | escape }}" data-i18n-placeholder="form_email_ph" required autocomplete="email">
 
-      <label for="telefono" class="sr-only" data-i18n="form_phone_label">WhatsApp (opcional)</label>
-      <input type="tel" id="telefono" name="telefono" placeholder="WhatsApp (opcional)" data-i18n-placeholder="form_phone_ph" autocomplete="tel">
+      <label for="telefono" class="sr-only" data-i18n="form_phone_label">{{ cms.es.form_phone_label | htmlText | safe }}</label>
+      <input type="tel" id="telefono" name="telefono" placeholder="{{ cms.es.form_phone_ph | escape }}" data-i18n-placeholder="form_phone_ph" autocomplete="tel">
 
-      <label for="interes" class="sr-only" data-i18n="form_interest_label">¿Qué le interesa?</label>
+      <label for="interes" class="sr-only" data-i18n="form_interest_label">{{ cms.es.form_interest_label | htmlText | safe }}</label>
       <select id="interes" name="interes" aria-label="¿Qué le interesa?">
-        <option value="" data-i18n="form_interest_default">¿Qué le interesa?</option>
-        <option value="comprar" data-i18n="form_interest_buy">Comprar vivienda</option>
-        <option value="invertir" data-i18n="form_interest_invest">Invertir</option>
-        <option value="informacion" data-i18n="form_interest_info">Información general</option>
+        <option value="" data-i18n="form_interest_default">{{ cms.es.form_interest_default | htmlText | safe }}</option>
+        <option value="comprar" data-i18n="form_interest_buy">{{ cms.es.form_interest_buy | htmlText | safe }}</option>
+        <option value="invertir" data-i18n="form_interest_invest">{{ cms.es.form_interest_invest | htmlText | safe }}</option>
+        <option value="informacion" data-i18n="form_interest_info">{{ cms.es.form_interest_info | htmlText | safe }}</option>
       </select>
 
-      <label for="proyecto" class="sr-only" data-i18n="form_project_label">Proyecto de interés</label>
+      <label for="proyecto" class="sr-only" data-i18n="form_project_label">{{ cms.es.form_project_label | htmlText | safe }}</label>
       <select id="proyecto" name="proyecto" aria-label="Proyecto de interés">
-        <option value="" data-i18n="form_project_default">Proyecto de interés</option>
-        <option value="vita-tower">Vita Tower</option>
-        <option value="oporto">Oporto</option>
-        <option value="reserva-90">Reserva 90 NUO</option>
-        <option value="itaca-tower">Ítaca Tower</option>
-        <option value="marduk-tower">Marduk Tower</option>
+        <option value="" data-i18n="form_project_default">{{ cms.es.form_project_default | htmlText | safe }}</option>{% for p in cms.projects %}
+        <option value="{{ p.inquiry }}">{{ p.optionTitle | escape }}</option>{% endfor %}
       </select>
 
-      <label for="mensaje" class="sr-only" data-i18n="form_message_label">¿Tienes alguna consulta específica?</label>
-      <textarea id="mensaje" name="mensaje" placeholder="¿Tienes alguna consulta específica?" data-i18n-placeholder="form_message_ph" rows="3"></textarea>
+      <label for="mensaje" class="sr-only" data-i18n="form_message_label">{{ cms.es.form_message_label | htmlText | safe }}</label>
+      <textarea id="mensaje" name="mensaje" placeholder="{{ cms.es.form_message_ph | escape }}" data-i18n-placeholder="form_message_ph" rows="3"></textarea>
 
-      <button type="submit" class="btn-p" style="margin-top: 0.5rem; padding: 1.1rem;" data-i18n="form_submit">Enviar solicitud</button>
+      <button type="submit" class="btn-p" style="margin-top: 0.5rem; padding: 1.1rem;" data-i18n="form_submit">{{ cms.es.form_submit | htmlText | safe }}</button>
     </div>
   </form>
   <p id="signature-preview-message" role="status" hidden>Vista de prueba: no se envió ninguna solicitud comercial.</p>
@@ -1380,18 +1367,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <section id="ubicaciones">
   <div class="ubic-inner">
     <div>
-      <span class="tag reveal" data-i18n="ubic_tag">Cartagena de Indias</span>
-      <h2 class="sec-title reveal" data-i18n="ubic_title">Ubicaciones con <em>identidad propia.</em></h2>
-      <ul class="zones private-zones">
-<li><a class="zone" href="#coleccion" data-zone-filter="manga"><span class="zone-nm">Manga</span><span class="zone-ct">2 <span data-i18n="pc_projects_lower">proyectos</span> ↗</span></a></li>
-<li><a class="zone" href="#coleccion" data-zone-filter="torices"><span class="zone-nm">Torices</span><span class="zone-ct">1 <span data-i18n="pc_project_lower">proyecto</span> ↗</span></a></li>
-<li><a class="zone" href="#coleccion" data-zone-filter="providencia"><span class="zone-nm">La Providencia</span><span class="zone-ct">1 <span data-i18n="pc_project_lower">proyecto</span> ↗</span></a></li>
-<li><a class="zone" href="#coleccion" data-zone-filter="via90"><span class="zone-nm">Vía 90A</span><span class="zone-ct">1 <span data-i18n="pc_project_lower">proyecto</span> ↗</span></a></li>
+      <span class="tag reveal" data-i18n="ubic_tag">{{ cms.es.ubic_tag | htmlText | safe }}</span>
+      <h2 class="sec-title reveal" data-i18n="ubic_title">{{ cms.es.ubic_title | htmlText | safe }}</h2>
+      <ul class="zones private-zones">{% for zone in cms.zonesByCount %}
+<li><a class="zone" href="#coleccion" data-zone-filter="{{ zone.id | escape }}"><span class="zone-nm">{{ zone.name | escape }}</span><span class="zone-ct">{{ zone.count }} {% if zone.count == 1 %}<span data-i18n="pc_project_lower">{{ cms.es.pc_project_lower | htmlText | safe }}</span>{% else %}<span data-i18n="pc_projects_lower">{{ cms.es.pc_projects_lower | htmlText | safe }}</span>{% endif %} ↗</span></a></li>{% endfor %}
 </ul>
     </div>
     <div class="map-art reveal d2">
       <iframe
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d125553.07639535316!2d-75.56839352932371!3d10.400194852904666!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8ef625e174b28891%3A0x1d44747ebafce504!2sCartagena%20de%20Indias%2C%20Provincia%20de%20Cartagena%2C%20Bol%C3%ADvar!5e0!3m2!1ses!2sco!4v1715873995892!5m2!1ses!2sco"
+        src="{{ cms.ubicaciones.mapa_embed | escape }}"
         title="Mapa de Cartagena de Indias"
         allowfullscreen
         loading="lazy"
@@ -1404,48 +1388,45 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <footer>
   <div class="ft-grid">
     <div>
-      <div class="ft-brand">María Auxi <em>· <span data-i18n="nav_logo">Líder de Proyectos</span></em></div>
-      <p class="ft-tagline" data-i18n="footer_tagline">Liderando experiencias residenciales de excelencia en el Caribe colombiano.</p>
-      <div class="ft-social">
-        <a href="https://www.linkedin.com/in/mariauxi" target="_blank" rel="noopener noreferrer" class="soc" aria-label="LinkedIn">in</a>
-        <a href="https://www.instagram.com/mariauxi" target="_blank" rel="noopener noreferrer" class="soc" aria-label="Instagram">ig</a>
-        <a href="https://www.youtube.com/@mariauxi" target="_blank" rel="noopener noreferrer" class="soc" aria-label="YouTube">yt</a>
+      <div class="ft-brand">{{ cms.sitio.nombre_marca | escape }} <em>· <span data-i18n="nav_logo">{{ cms.es.nav_logo | htmlText | safe }}</span></em></div>
+      <p class="ft-tagline" data-i18n="footer_tagline">{{ cms.es.footer_tagline | htmlText | safe }}</p>
+      <div class="ft-social">{% if cms.sitio.redes.linkedin %}
+        <a href="{{ cms.sitio.redes.linkedin | escape }}" target="_blank" rel="noopener noreferrer" class="soc" aria-label="LinkedIn">in</a>{% endif %}{% if cms.sitio.redes.instagram %}
+        <a href="{{ cms.sitio.redes.instagram | escape }}" target="_blank" rel="noopener noreferrer" class="soc" aria-label="Instagram">ig</a>{% endif %}{% if cms.sitio.redes.youtube %}
+        <a href="{{ cms.sitio.redes.youtube | escape }}" target="_blank" rel="noopener noreferrer" class="soc" aria-label="YouTube">yt</a>{% endif %}{% if cms.sitio.redes.facebook %}
+        <a href="{{ cms.sitio.redes.facebook | escape }}" target="_blank" rel="noopener noreferrer" class="soc" aria-label="Facebook">fb</a>{% endif %}
       </div>
     </div>
     <div>
-      <p class="ft-col-t" data-i18n="footer_projects">Proyectos</p>
-      <ul class="ft-links">
-        <li><a href="/vita-tower/">Vita Tower</a></li>
-        <li><a href="/oporto-tower/">Oporto Apartamentos</a></li>
-        <li><a href="/reserva-90-neo/">Reserva 90 NUO</a></li>
-        <li><a href="/itaca-tower/">Ítaca Tower</a></li>
-        <li><a href="/marduk-tower/">Marduk Tower</a></li>
+      <p class="ft-col-t" data-i18n="footer_projects">{{ cms.es.footer_projects | htmlText | safe }}</p>
+      <ul class="ft-links">{% for p in cms.projects %}
+        <li><a href="/{{ p.slug }}/">{{ p.menuTitle | escape }}</a></li>{% endfor %}
       </ul>
     </div>
     <div>
-      <p class="ft-col-t" data-i18n="footer_company">Compañía</p>
+      <p class="ft-col-t" data-i18n="footer_company">{{ cms.es.footer_company | htmlText | safe }}</p>
       <ul class="ft-links">
-        <li><a href="#manifesto" data-i18n="footer_history">Nuestra historia</a></li>
-        <li><a href="#manifesto" data-i18n="footer_philosophy">Filosofía de diseño</a></li>
-        <li><a href="#contacto" data-i18n="footer_alliances">Alianzas</a></li>
+        <li><a href="#manifesto" data-i18n="footer_history">{{ cms.es.footer_history | htmlText | safe }}</a></li>
+        <li><a href="#manifesto" data-i18n="footer_philosophy">{{ cms.es.footer_philosophy | htmlText | safe }}</a></li>
+        <li><a href="#contacto" data-i18n="footer_alliances">{{ cms.es.footer_alliances | htmlText | safe }}</a></li>
       </ul>
     </div>
     <div>
-      <p class="ft-col-t" data-i18n="nav_contact">Contacto</p>
+      <p class="ft-col-t" data-i18n="nav_contact">{{ cms.es.nav_contact | htmlText | safe }}</p>
       <ul class="ft-links">
         <li><a href="#ubicaciones">Cartagena de Indias</a></li>
-        <li><a href="tel:+573104325477" data-track="phone_click">+57 310 432 5477</a></li>
-        <li><a href="mailto:proyectoentrelagos1@gmail.com" data-track="email_click">proyectoentrelagos1@gmail.com</a></li>
+        <li><a href="tel:+{{ cms.contacto.telefono | escape }}" data-track="phone_click">{{ cms.phone | escape }}</a></li>
+        <li><a href="mailto:{{ cms.contacto.email | escape }}" data-track="email_click">{{ cms.contacto.email | escape }}</a></li>
       </ul>
     </div>
   </div>
   <div class="ft-bottom">
-    <p class="ft-copy">© 2026 María Auxi. <span data-i18n="footer_rights">Todos los derechos reservados.</span></p>
+    <p class="ft-copy">© 2026 {{ cms.sitio.nombre_marca | escape }}. <span data-i18n="footer_rights">{{ cms.es.footer_rights | htmlText | safe }}</span></p>
     <div class="ft-badge">Luxury Defined · Cartagena</div>
   </div>
 </footer>
 
-<a href="https://wa.me/573104325477?text=Hola%20Mar%C3%ADa%20Auxi%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20proyectos%20inmobiliarios."
+<a href="{{ cms.wa | escape }}"
    class="whatsapp-float"
    target="_blank"
    rel="noopener noreferrer"
@@ -1460,45 +1441,41 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script>
 const translations = {
   es: {
-    signature_desc_vita_tower: "Apartamentos de 62,15 m² con balcón, en el tradicional sector de Torices, Cartagena.",
-    signature_desc_oporto_tower: "Un proyecto residencial con conexión al Portal de Transcaribe, en La Providencia.",
-    signature_desc_reserva_90_neo: "Un entorno residencial que integra espacios verdes y tranquilidad en la Vía 90A de Cartagena.",
-    signature_desc_itaca_tower: "Interiores contemporáneos y piscina panorámica, en el sector de Manga.",
-    signature_desc_marduk_tower: "Apartamentos de diseño contemporáneo y espacios versátiles en Manga.",
-    pc_search_label: "Encuentra tu proyecto",
-    pc_search_placeholder: "Nombre o sector",
-    pc_compare_tag: "TU SELECCIÓN",
-    pc_compare_title: "Compara con <em>criterio.</em>",
-    pc_compare_intro: "Elige hasta tres proyectos y consulta sus características lado a lado.",
-    pc_projects: "Proyectos",
-    pc_sectors: "Sectores",
-    pc_images: "Imágenes del portafolio",
-    pc_projects_lower: "proyectos",
-    pc_project_lower: "proyecto",
-    pc_purpose: "¿Qué estás buscando?",
-    pc_whatsapp: "Consultar por WhatsApp",
-    oporto_tour_label: "Recorrido 360°",
-    vita_video_label: "Ver video del proyecto",
-    signature_title: "Arquitectura para vivir.<br><em>Patrimonio para el futuro.</em>",
-    signature_lead: "Descubre nuestra selección de proyectos inmobiliarios en Cartagena y recibe asesoría personalizada para vivir o invertir con confianza.",
-    signature_explore: 'Descubrir proyectos',
-    signature_advice: "Solicitar asesoría",
+{% for p in cms.projects %}    {{ p.descriptionKey }}: {{ cms.es[p.descriptionKey] | htmlText | jsText | safe }},
+{% endfor %}    pc_search_label: {{ cms.es.pc_search_label | htmlText | jsText | safe }},
+    pc_search_placeholder: {{ cms.es.pc_search_placeholder | jsText | safe }},
+    pc_compare_tag: {{ cms.es.pc_compare_tag | htmlText | jsText | safe }},
+    pc_compare_title: {{ cms.es.pc_compare_title | htmlText | jsText | safe }},
+    pc_compare_intro: {{ cms.es.pc_compare_intro | htmlText | jsText | safe }},
+    pc_projects: {{ cms.es.pc_projects | htmlText | jsText | safe }},
+    pc_sectors: {{ cms.es.pc_sectors | htmlText | jsText | safe }},
+    pc_images: {{ cms.es.pc_images | htmlText | jsText | safe }},
+    pc_projects_lower: {{ cms.es.pc_projects_lower | htmlText | jsText | safe }},
+    pc_project_lower: {{ cms.es.pc_project_lower | htmlText | jsText | safe }},
+    pc_purpose: {{ cms.es.pc_purpose | htmlText | jsText | safe }},
+    pc_whatsapp: {{ cms.es.pc_whatsapp | htmlText | jsText | safe }},
+    oporto_tour_label: {{ cms.es.oporto_tour_label | htmlText | jsText | safe }},
+    vita_video_label: {{ cms.es.vita_video_label | htmlText | jsText | safe }},
+    signature_title: {{ cms.es.signature_title | htmlText | jsText | safe }},
+    signature_lead: {{ cms.es.signature_lead | htmlText | jsText | safe }},
+    signature_explore: {{ cms.es.signature_explore | htmlText | jsText("'") | safe }},
+    signature_advice: {{ cms.es.signature_advice | htmlText | jsText | safe }},
     signature_projects_count: 'Proyectos en portafolio',
-    signature_selection: 'LA COLECCIÓN',
-    signature_collection_title: "Una colección <em>excepcional.</em>",
-    signature_collection_lead: "Conoce cada proyecto, descubre su ubicación y explora su galería y catálogo digital.",
-    signature_all: 'Todos',
-    signature_saved: 'Guardados',
-    signature_empty: 'No hay proyectos en esta selección.',
-    signature_gallery: 'Explorar proyecto',
-    signature_book: "Catálogo digital",
-    signature_inquire: "Solicitar información",
+    signature_selection: {{ cms.es.signature_selection | htmlText | jsText("'") | safe }},
+    signature_collection_title: {{ cms.es.signature_collection_title | htmlText | jsText | safe }},
+    signature_collection_lead: {{ cms.es.signature_collection_lead | htmlText | jsText | safe }},
+    signature_all: {{ cms.es.signature_all | htmlText | jsText("'") | safe }},
+    signature_saved: {{ cms.es.signature_saved | htmlText | jsText("'") | safe }},
+    signature_empty: {{ cms.es.signature_empty | htmlText | jsText("'") | safe }},
+    signature_gallery: {{ cms.es.signature_gallery | htmlText | jsText("'") | safe }},
+    signature_book: {{ cms.es.signature_book | htmlText | jsText | safe }},
+    signature_inquire: {{ cms.es.signature_inquire | htmlText | jsText | safe }},
 
-    signature_details: 'Comparar proyectos ↗',
-    nav_logo: 'Líder de Proyectos',
-    nav_projects: 'Proyectos',
-    nav_locations: 'Ubicaciones',
-    nav_contact: 'Contacto',
+    signature_details: {{ cms.es.signature_details | htmlText | jsText("'") | safe }},
+    nav_logo: {{ cms.es.nav_logo | htmlText | jsText("'") | safe }},
+    nav_projects: {{ cms.es.nav_projects | htmlText | jsText("'") | safe }},
+    nav_locations: {{ cms.es.nav_locations | htmlText | jsText("'") | safe }},
+    nav_contact: {{ cms.es.nav_contact | htmlText | jsText("'") | safe }},
     hero_title: '<em>Proyectos Exclusivos</em><br>en Cartagena',
     hero_subtitle: 'Más de 25 años liderando proyectos residenciales con ubicación estratégica y valorización en el Caribe colombiano.',
     hero_cta: 'Solicitar asesoría',
@@ -1506,26 +1483,26 @@ const translations = {
     stat_experience: 'Años de trayectoria',
     stat_units: 'Unidades entregadas',
     stat_zones: 'Zonas estratégicas',
-    manifesto_tag: 'Mi Historia',
-    manifesto_p1: "Acompaño a familias e inversionistas en la elección de propiedades que se ajusten a sus objetivos y estilo de vida. Mi enfoque combina conocimiento del mercado, criterio comercial y atención personalizada.",
-    manifesto_p2: "Cada proyecto merece un análisis cuidadoso de su ubicación, diseño y potencial patrimonial. Mi propósito es ayudarte a tomar decisiones inmobiliarias informadas.",
-    manifesto_p3: "Construyo relaciones de confianza mediante una asesoría cercana, clara y profesional.",
+    manifesto_tag: {{ cms.es.manifesto_tag | htmlText | jsText("'") | safe }},
+    manifesto_p1: {{ cms.es.manifesto_p1 | htmlText | jsText | safe }},
+    manifesto_p2: {{ cms.es.manifesto_p2 | htmlText | jsText | safe }},
+    manifesto_p3: {{ cms.es.manifesto_p3 | htmlText | jsText | safe }},
     inversion_eyebrow: 'Oportunidad de Inversión',
     inversion_title: '',
     inversion_desc: 'Asegura tu patrimonio en la ciudad más exclusiva y con mayor proyección del Caribe colombiano. Un estilo de vida inigualable respaldado por una alta valorización en finca raíz.',
     inversion_cta: 'Invertir ahora',
-    oporto_title: 'Proyecto <em>Oporto</em>',
-    oporto_badge: 'Nuevo · 2026',
-    oporto_available: 'Disponible',
-    oporto_new_dev: 'Nuevo Desarrollo',
-    oporto_subtitle: 'Una nueva forma de<br><em style="color:var(--rose-lt);" data-i18n="oporto_subtitle_em">vivir en Cartagena</em>',
-    oporto_desc: "Oporto, de Mejía Villegas Constructores, reúne arquitectura contemporánea y una ubicación estratégica junto al Portal de Transcaribe, en Cartagena.",
-    oporto_cta: 'Solicitar asesoría personalizada',
+    oporto_title: {{ cms.es.oporto_title | htmlText | jsText("'") | safe }},
+    oporto_badge: {{ cms.es.oporto_badge | htmlText | jsText("'") | safe }},
+    oporto_available: {{ cms.es.oporto_available | htmlText | jsText("'") | safe }},
+    oporto_new_dev: {{ cms.es.oporto_new_dev | htmlText | jsText("'") | safe }},
+    oporto_subtitle: {{ cms.es.oporto_subtitle | htmlText("oporto_subtitle") | jsText("'") | safe }},
+    oporto_desc: {{ cms.es.oporto_desc | htmlText | jsText | safe }},
+    oporto_cta: {{ cms.es.oporto_cta | htmlText | jsText("'") | safe }},
     oporto_card_desc: 'Diseñado para familias que buscan crecimiento patrimonial con conectividad inmediata al Portal de Transcaribe.',
-    mari_tag: 'María Auxi · Líder de Proyectos',
-    mari_title: 'La persona detrás<br>de cada <em>proyecto</em>',
-    mari_desc: "María Auxi combina conocimiento del mercado inmobiliario de Cartagena, visión estratégica y sensibilidad por el diseño. Una asesoría personal para cada decisión.",
-    mari_discover: 'Descubre',
+    mari_tag: {{ cms.es.mari_tag | htmlText | jsText("'") | safe }},
+    mari_title: {{ cms.es.mari_title | htmlText | jsText("'") | safe }},
+    mari_desc: {{ cms.es.mari_desc | htmlText | jsText | safe }},
+    mari_discover: {{ cms.es.mari_discover | htmlText | jsText("'") | safe }},
     portafolio_title: 'Portafolio <em>2026</em>',
     portafolio_link: 'Consultar disponibilidad →',
     pill_new: 'Nuevo',
@@ -1547,91 +1524,87 @@ const translations = {
     entre_units: '256 Unidades',
     itaca_card_desc: 'Interiores contemporáneos y piscina panorámica. Para quienes buscan estilo, funcionalidad y ubicación premium en Cartagena.',
     marduk_card_desc: 'Apartamentos modernos con diseño versátil y helipuerto privado. Para inversionistas y residentes que buscan diferenciarse.',
-    quote_text: '"El lujo verdadero no se anuncia <br>se <em>descubre</em> en silencio"',
-    quote_src: 'Líder de Proyectos',
+    quote_text: {{ cms.es.quote_text | htmlText | spaced | jsText("'") | safe }},
+    quote_src: {{ cms.es.quote_src | htmlText | jsText("'") | safe }},
     testimonial_text: '"El acompañamiento fue excelente desde la selección del proyecto hasta la entrega. Una experiencia profesional y transparente."',
     testimonial_cite: '— Cliente propietario',
-    contact_tag: 'Contacto Directo',
-    contact_title: "Tu próximo proyecto <em>comienza aquí.</em>",
-    contact_urgency_title: "Agenda una asesoría privada",
-    contact_urgency_desc: "Identifiquemos el proyecto que mejor se adapte a tus objetivos, estilo de vida o planes de inversión.",
+    contact_tag: {{ cms.es.contact_tag | htmlText | jsText("'") | safe }},
+    contact_title: {{ cms.es.contact_title | htmlText | jsText | safe }},
+    contact_urgency_title: {{ cms.es.contact_urgency_title | htmlText | jsText | safe }},
+    contact_urgency_desc: {{ cms.es.contact_urgency_desc | htmlText | jsText | safe }},
     catalog_title: 'Descarga nuestro catálogo completo',
     catalog_desc: 'Accede a todos los proyectos, planos y precios actualizados',
     catalog_btn: 'Descargar PDF',
-    form_name_label: 'Nombre completo',
-    form_name_ph: 'Nombre completo',
-    form_email_label: 'Correo electrónico',
-    form_email_ph: 'Correo electrónico',
-    form_phone_label: 'WhatsApp (opcional)',
-    form_phone_ph: 'WhatsApp (opcional)',
-    form_interest_label: '¿Qué le interesa?',
-    form_interest_default: '¿Qué le interesa?',
-    form_interest_buy: 'Comprar vivienda',
-    form_interest_invest: 'Invertir',
-    form_interest_info: 'Información general',
-    form_project_label: 'Proyecto de interés',
-    form_project_default: 'Proyecto de interés',
-    form_message_label: '¿Tienes alguna consulta específica?',
-    form_message_ph: '¿Tienes alguna consulta específica?',
-    form_submit: 'Enviar solicitud',
+    form_name_label: {{ cms.es.form_name_label | htmlText | jsText("'") | safe }},
+    form_name_ph: {{ cms.es.form_name_ph | jsText("'") | safe }},
+    form_email_label: {{ cms.es.form_email_label | htmlText | jsText("'") | safe }},
+    form_email_ph: {{ cms.es.form_email_ph | jsText("'") | safe }},
+    form_phone_label: {{ cms.es.form_phone_label | htmlText | jsText("'") | safe }},
+    form_phone_ph: {{ cms.es.form_phone_ph | jsText("'") | safe }},
+    form_interest_label: {{ cms.es.form_interest_label | htmlText | jsText("'") | safe }},
+    form_interest_default: {{ cms.es.form_interest_default | htmlText | jsText("'") | safe }},
+    form_interest_buy: {{ cms.es.form_interest_buy | htmlText | jsText("'") | safe }},
+    form_interest_invest: {{ cms.es.form_interest_invest | htmlText | jsText("'") | safe }},
+    form_interest_info: {{ cms.es.form_interest_info | htmlText | jsText("'") | safe }},
+    form_project_label: {{ cms.es.form_project_label | htmlText | jsText("'") | safe }},
+    form_project_default: {{ cms.es.form_project_default | htmlText | jsText("'") | safe }},
+    form_message_label: {{ cms.es.form_message_label | htmlText | jsText("'") | safe }},
+    form_message_ph: {{ cms.es.form_message_ph | jsText("'") | safe }},
+    form_submit: {{ cms.es.form_submit | htmlText | jsText("'") | safe }},
     trust_1: 'Más de 1200 unidades entregadas',
     trust_2: '25 años de experiencia',
     trust_3: 'Atención personalizada',
-    ubic_tag: 'Cartagena de Indias',
-    ubic_title: "Ubicaciones con <em>identidad propia.</em>",
+    ubic_tag: {{ cms.es.ubic_tag | htmlText | jsText("'") | safe }},
+    ubic_title: {{ cms.es.ubic_title | htmlText | jsText | safe }},
     ubic_manga: '3 proyectos',
     ubic_serena: '1 proyecto',
     ubic_torices: '1 proyecto',
     ubic_providencia: '1 proyecto',
-    footer_tagline: 'Liderando experiencias residenciales de excelencia en el Caribe colombiano.',
-    footer_projects: 'Proyectos',
-    footer_company: 'Compañía',
-    footer_history: 'Nuestra historia',
-    footer_philosophy: 'Filosofía de diseño',
-    footer_alliances: 'Alianzas',
-    footer_rights: 'Todos los derechos reservados.'
+    footer_tagline: {{ cms.es.footer_tagline | htmlText | jsText("'") | safe }},
+    footer_projects: {{ cms.es.footer_projects | htmlText | jsText("'") | safe }},
+    footer_company: {{ cms.es.footer_company | htmlText | jsText("'") | safe }},
+    footer_history: {{ cms.es.footer_history | htmlText | jsText("'") | safe }},
+    footer_philosophy: {{ cms.es.footer_philosophy | htmlText | jsText("'") | safe }},
+    footer_alliances: {{ cms.es.footer_alliances | htmlText | jsText("'") | safe }},
+    footer_rights: {{ cms.es.footer_rights | htmlText | jsText("'") | safe }}
   },
 
   en: {
-    signature_desc_vita_tower: "62.15 m² apartments with balconies in Torices, a traditional neighbourhood of Cartagena.",
-    signature_desc_oporto_tower: "A residential development in La Providencia, with access to the Transcaribe Portal.",
-    signature_desc_reserva_90_neo: "A residential setting with green spaces and tranquillity on Cartagena's Vía 90A.",
-    signature_desc_itaca_tower: "Contemporary interiors and a panoramic swimming pool in Manga.",
-    signature_desc_marduk_tower: "Contemporary apartments with versatile spaces in Manga.",
-    pc_search_label: "Find your property",
-    pc_search_placeholder: "Name or location",
-    pc_compare_tag: "YOUR SELECTION",
-    pc_compare_title: "Compare with <em>confidence.</em>",
-    pc_compare_intro: "Choose up to three developments and compare their features side by side.",
-    pc_projects: "Properties",
-    pc_sectors: "Locations",
-    pc_images: "Portfolio images",
-    pc_projects_lower: "properties",
-    pc_project_lower: "property",
-    pc_purpose: "What are you looking for?",
-    pc_whatsapp: "Inquire via WhatsApp",
-    oporto_tour_label: "360° virtual tour",
-    vita_video_label: "Watch project film",
-    signature_title: "Architecture for living.<br><em>Legacy for the future.</em>",
-    signature_lead: "Discover our selection of residential developments in Cartagena, with personal guidance to help you find a home or invest with confidence.",
-    signature_explore: 'Explore projects',
-    signature_advice: "Request a consultation",
+{% for p in cms.projects %}    {{ p.descriptionKey }}: {{ cms.en[p.descriptionKey] | htmlText | jsText | safe }},
+{% endfor %}    pc_search_label: {{ cms.en.pc_search_label | htmlText | jsText | safe }},
+    pc_search_placeholder: {{ cms.en.pc_search_placeholder | jsText | safe }},
+    pc_compare_tag: {{ cms.en.pc_compare_tag | htmlText | jsText | safe }},
+    pc_compare_title: {{ cms.en.pc_compare_title | htmlText | jsText | safe }},
+    pc_compare_intro: {{ cms.en.pc_compare_intro | htmlText | jsText | safe }},
+    pc_projects: {{ cms.en.pc_projects | htmlText | jsText | safe }},
+    pc_sectors: {{ cms.en.pc_sectors | htmlText | jsText | safe }},
+    pc_images: {{ cms.en.pc_images | htmlText | jsText | safe }},
+    pc_projects_lower: {{ cms.en.pc_projects_lower | htmlText | jsText | safe }},
+    pc_project_lower: {{ cms.en.pc_project_lower | htmlText | jsText | safe }},
+    pc_purpose: {{ cms.en.pc_purpose | htmlText | jsText | safe }},
+    pc_whatsapp: {{ cms.en.pc_whatsapp | htmlText | jsText | safe }},
+    oporto_tour_label: {{ cms.en.oporto_tour_label | htmlText | jsText | safe }},
+    vita_video_label: {{ cms.en.vita_video_label | htmlText | jsText | safe }},
+    signature_title: {{ cms.en.signature_title | htmlText | jsText | safe }},
+    signature_lead: {{ cms.en.signature_lead | htmlText | jsText | safe }},
+    signature_explore: {{ cms.en.signature_explore | htmlText | jsText("'") | safe }},
+    signature_advice: {{ cms.en.signature_advice | htmlText | jsText | safe }},
     signature_projects_count: 'Projects in portfolio',
-    signature_selection: 'THE COLLECTION',
-    signature_collection_title: "An exceptional <em>collection.</em>",
-    signature_collection_lead: "Discover each development, its location, photo gallery and digital brochure.",
-    signature_all: 'All',
-    signature_saved: 'Saved',
-    signature_empty: 'No projects in this selection.',
-    signature_gallery: 'Explore property',
-    signature_book: "Digital brochure",
-    signature_inquire: "Request information",
+    signature_selection: {{ cms.en.signature_selection | htmlText | jsText("'") | safe }},
+    signature_collection_title: {{ cms.en.signature_collection_title | htmlText | jsText | safe }},
+    signature_collection_lead: {{ cms.en.signature_collection_lead | htmlText | jsText | safe }},
+    signature_all: {{ cms.en.signature_all | htmlText | jsText("'") | safe }},
+    signature_saved: {{ cms.en.signature_saved | htmlText | jsText("'") | safe }},
+    signature_empty: {{ cms.en.signature_empty | htmlText | jsText("'") | safe }},
+    signature_gallery: {{ cms.en.signature_gallery | htmlText | jsText("'") | safe }},
+    signature_book: {{ cms.en.signature_book | htmlText | jsText | safe }},
+    signature_inquire: {{ cms.en.signature_inquire | htmlText | jsText | safe }},
 
-    signature_details: 'Compare properties ↗',
-    nav_logo: 'Project Leader',
-    nav_projects: 'Projects',
-    nav_locations: 'Locations',
-    nav_contact: 'Contact',
+    signature_details: {{ cms.en.signature_details | htmlText | jsText("'") | safe }},
+    nav_logo: {{ cms.en.nav_logo | htmlText | jsText("'") | safe }},
+    nav_projects: {{ cms.en.nav_projects | htmlText | jsText("'") | safe }},
+    nav_locations: {{ cms.en.nav_locations | htmlText | jsText("'") | safe }},
+    nav_contact: {{ cms.en.nav_contact | htmlText | jsText("'") | safe }},
     hero_title: '<em>Exclusive Projects</em><br>in Cartagena',
     hero_subtitle: 'Over 25 years leading residential projects with strategic locations and appreciation in the Colombian Caribbean.',
     hero_cta: 'Request Consultation',
@@ -1639,26 +1612,26 @@ const translations = {
     stat_experience: 'Years of Experience',
     stat_units: 'Units Delivered',
     stat_zones: 'Strategic Zones',
-    manifesto_tag: 'My Story',
-    manifesto_p1: "I guide families and investors towards properties that suit their goals and lifestyles, combining market knowledge, commercial insight and personal attention.",
-    manifesto_p2: "Every development deserves careful consideration of its location, design and long-term potential. My purpose is to help you make informed real estate decisions.",
-    manifesto_p3: "I build lasting relationships through thoughtful, transparent and professional guidance.",
+    manifesto_tag: {{ cms.en.manifesto_tag | htmlText | jsText("'") | safe }},
+    manifesto_p1: {{ cms.en.manifesto_p1 | htmlText | jsText | safe }},
+    manifesto_p2: {{ cms.en.manifesto_p2 | htmlText | jsText | safe }},
+    manifesto_p3: {{ cms.en.manifesto_p3 | htmlText | jsText | safe }},
     inversion_eyebrow: 'Investment Opportunity',
     inversion_title: '',
     inversion_desc: 'Secure your assets in the most exclusive city with the greatest potential in the Colombian Caribbean. An unparalleled lifestyle backed by high real estate appreciation.',
     inversion_cta: 'Invest Now',
-    oporto_title: 'Project <em>Oporto</em>',
-    oporto_badge: 'New · 2026',
-    oporto_available: 'Available',
-    oporto_new_dev: 'New Development',
-    oporto_subtitle: 'A new way to<br><em style="color:var(--rose-lt);" data-i18n="oporto_subtitle_em">live in Cartagena</em>',
-    oporto_desc: "Oporto, by Mejía Villegas Constructores, combines contemporary architecture with a strategic location next to the Transcaribe Portal in Cartagena.",
-    oporto_cta: 'Request Personalized Consultation',
+    oporto_title: {{ cms.en.oporto_title | htmlText | jsText("'") | safe }},
+    oporto_badge: {{ cms.en.oporto_badge | htmlText | jsText("'") | safe }},
+    oporto_available: {{ cms.en.oporto_available | htmlText | jsText("'") | safe }},
+    oporto_new_dev: {{ cms.en.oporto_new_dev | htmlText | jsText("'") | safe }},
+    oporto_subtitle: {{ cms.en.oporto_subtitle | htmlText("oporto_subtitle") | jsText("'") | safe }},
+    oporto_desc: {{ cms.en.oporto_desc | htmlText | jsText | safe }},
+    oporto_cta: {{ cms.en.oporto_cta | htmlText | jsText("'") | safe }},
     oporto_card_desc: 'Designed for families seeking wealth growth with immediate connectivity to the Transcaribe Portal.',
-    mari_tag: 'María Auxi · Project Leader',
-    mari_title: 'The person behind<br>every <em>project</em>',
-    mari_desc: "María Auxi combines knowledge of Cartagena's property market, strategic insight and an appreciation for design. Personal guidance for every decision.",
-    mari_discover: 'Discover',
+    mari_tag: {{ cms.en.mari_tag | htmlText | jsText("'") | safe }},
+    mari_title: {{ cms.en.mari_title | htmlText | jsText("'") | safe }},
+    mari_desc: {{ cms.en.mari_desc | htmlText | jsText | safe }},
+    mari_discover: {{ cms.en.mari_discover | htmlText | jsText("'") | safe }},
     portafolio_title: 'Portfolio <em>2026</em>',
     portafolio_link: 'Check Availability →',
     pill_new: 'New',
@@ -1680,49 +1653,49 @@ const translations = {
     entre_units: '256 Units',
     itaca_card_desc: 'Contemporary interiors and panoramic pool. For those seeking style, functionality, and premium location in Cartagena.',
     marduk_card_desc: 'Modern apartments with versatile design and private helipad. For investors and residents seeking to stand out.',
-    quote_text: '"True luxury is not announced, <br>it is <em>discovered</em> in silence"',
-    quote_src: 'Project Leader',
+    quote_text: {{ cms.en.quote_text | htmlText | spaced | jsText("'") | safe }},
+    quote_src: {{ cms.en.quote_src | htmlText | jsText("'") | safe }},
     testimonial_text: '"The support was excellent from project selection to delivery. A professional and transparent experience."',
     testimonial_cite: '— Homeowner Client',
-    contact_tag: 'Direct Contact',
-    contact_title: "Your next property <em>starts here.</em>",
-    contact_urgency_title: "Arrange a private consultation",
-    contact_urgency_desc: "Let us find the development that best suits your goals, lifestyle or investment plans.",
+    contact_tag: {{ cms.en.contact_tag | htmlText | jsText("'") | safe }},
+    contact_title: {{ cms.en.contact_title | htmlText | jsText | safe }},
+    contact_urgency_title: {{ cms.en.contact_urgency_title | htmlText | jsText | safe }},
+    contact_urgency_desc: {{ cms.en.contact_urgency_desc | htmlText | jsText | safe }},
     catalog_title: 'Download our complete catalog',
     catalog_desc: 'Access all projects, floor plans, and updated prices',
     catalog_btn: 'Download PDF',
-    form_name_label: 'Full name',
-    form_name_ph: 'Full name',
-    form_email_label: 'Email address',
-    form_email_ph: 'Email address',
-    form_phone_label: 'WhatsApp (optional)',
-    form_phone_ph: 'WhatsApp (optional)',
-    form_interest_label: 'What are you interested in?',
-    form_interest_default: 'What are you interested in?',
-    form_interest_buy: 'Buy a home',
-    form_interest_invest: 'Invest',
-    form_interest_info: 'General information',
-    form_project_label: 'Project of interest',
-    form_project_default: 'Project of interest',
-    form_message_label: 'Do you have a specific question?',
-    form_message_ph: 'Do you have a specific question?',
-    form_submit: 'Submit Request',
+    form_name_label: {{ cms.en.form_name_label | htmlText | jsText("'") | safe }},
+    form_name_ph: {{ cms.en.form_name_ph | jsText("'") | safe }},
+    form_email_label: {{ cms.en.form_email_label | htmlText | jsText("'") | safe }},
+    form_email_ph: {{ cms.en.form_email_ph | jsText("'") | safe }},
+    form_phone_label: {{ cms.en.form_phone_label | htmlText | jsText("'") | safe }},
+    form_phone_ph: {{ cms.en.form_phone_ph | jsText("'") | safe }},
+    form_interest_label: {{ cms.en.form_interest_label | htmlText | jsText("'") | safe }},
+    form_interest_default: {{ cms.en.form_interest_default | htmlText | jsText("'") | safe }},
+    form_interest_buy: {{ cms.en.form_interest_buy | htmlText | jsText("'") | safe }},
+    form_interest_invest: {{ cms.en.form_interest_invest | htmlText | jsText("'") | safe }},
+    form_interest_info: {{ cms.en.form_interest_info | htmlText | jsText("'") | safe }},
+    form_project_label: {{ cms.en.form_project_label | htmlText | jsText("'") | safe }},
+    form_project_default: {{ cms.en.form_project_default | htmlText | jsText("'") | safe }},
+    form_message_label: {{ cms.en.form_message_label | htmlText | jsText("'") | safe }},
+    form_message_ph: {{ cms.en.form_message_ph | jsText("'") | safe }},
+    form_submit: {{ cms.en.form_submit | htmlText | jsText("'") | safe }},
     trust_1: 'Over 1,200 units delivered',
     trust_2: '25 years of experience',
     trust_3: 'Personalized attention',
-    ubic_tag: 'Cartagena de Indias',
-    ubic_title: "Distinctive <em>locations.</em>",
+    ubic_tag: {{ cms.en.ubic_tag | htmlText | jsText("'") | safe }},
+    ubic_title: {{ cms.en.ubic_title | htmlText | jsText | safe }},
     ubic_manga: '3 projects',
     ubic_serena: '1 project',
     ubic_torices: '1 project',
     ubic_providencia: '1 project',
-    footer_tagline: 'Leading residential experiences of excellence in the Colombian Caribbean.',
-    footer_projects: 'Projects',
-    footer_company: 'Company',
-    footer_history: 'Our Story',
-    footer_philosophy: 'Design Philosophy',
-    footer_alliances: 'Partnerships',
-    footer_rights: 'All rights reserved.'
+    footer_tagline: {{ cms.en.footer_tagline | htmlText | jsText("'") | safe }},
+    footer_projects: {{ cms.en.footer_projects | htmlText | jsText("'") | safe }},
+    footer_company: {{ cms.en.footer_company | htmlText | jsText("'") | safe }},
+    footer_history: {{ cms.en.footer_history | htmlText | jsText("'") | safe }},
+    footer_philosophy: {{ cms.en.footer_philosophy | htmlText | jsText("'") | safe }},
+    footer_alliances: {{ cms.en.footer_alliances | htmlText | jsText("'") | safe }},
+    footer_rights: {{ cms.en.footer_rights | htmlText | jsText("'") | safe }}
   }
 };
 

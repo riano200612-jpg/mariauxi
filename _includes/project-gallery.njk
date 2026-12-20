@@ -5,23 +5,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ project.title | escape }} | María Auxi</title>
-  <meta name="description" content="{{ project.description | escape }}">
+  <title>{% if project.seo.title %}{{ project.seo.title | escape }}{% else %}{{ project.title | escape }} | {{ cms.sitio.nombre_marca | escape }}{% endif %}</title>{% if project.seo.keywords %}
+  <meta name="keywords" content="{{ project.seo.keywords | escape }}">{% endif %}
+  <meta name="description" content="{{ (project.seo.description or project.descripcion) | escape }}">
   <meta name="robots" content="{% if signaturePreview %}noindex, nofollow{% else %}index, follow{% endif %}">
   <link rel="canonical" href="https://mariauxi.com/{{ projectSlug | escape }}/">
-  <link rel="icon" href="/favicon.ico">
+  <link rel="icon" href="{{ cms.sitio.favicon | escape }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/vita-tower.css?v=signature3-20261211">
-  <link rel="stylesheet" href="/css/private-gallery.css?v={% if projectVisits[projectSlug] %}collection-visits-nuo-video{% else %}vita-film-20261211{% endif %}">
+  <link rel="stylesheet" href="/css/private-gallery.css?v={% if project.visit %}collection-visits-nuo-video{% else %}vita-film-20261211{% endif %}">
   <script src="/js/vita-tower.js" defer></script>
-  {% if projectVisits[projectSlug] %}<script src="/js/oporto-tour.js?v=collection-autoplay-20261213" defer></script>{% endif %}
+  {% if project.visit %}<script src="/js/oporto-tour.js?v=collection-autoplay-20261213" defer></script>{% endif %}
 </head>
 <body>
   <header class="masthead">
     <div class="shell masthead-inner">
-      <a class="wordmark" href="/">María Auxi</a>
+      <a class="wordmark" href="/">{{ cms.sitio.nombre_marca | escape }}</a>
       <a class="back-link" href="/#{{ projectSlug }}"><span aria-hidden="true">←</span> Volver a proyectos</a>
     </div>
   </header>
@@ -29,28 +30,29 @@
   <main class="shell">
     <div class="intro">
       <div>
-        <p class="location">{{ project.sector | escape }} <span aria-hidden="true">·</span> {{ project.city | escape }}</p>
-        <h1>{{ project.first | escape }} <em>{{ project.rest | escape }}</em></h1>
+        <p class="location">{{ project.sector | escape }} <span aria-hidden="true">·</span> {{ project.ciudad | escape }}</p>
+        <h1>{{ project.first | escape }}{% if project.rest %} <em>{{ project.rest | escape }}</em>{% endif %}</h1>
       </div>
       <div class="intro-details">
-        <p>{{ project.description | escape }}</p>
+        <p>{{ project.descripcion | htmlText | safe }}</p>{% if project.mostrar_detalle and project.body %}
+        <p>{{ project.body | htmlText | safe }}</p>{% endif %}{% if project.pdf %}
         <a class="brochure" href="{{ project.pdf | escape }}" target="_blank" rel="noopener noreferrer">
           Ver catálogo digital <span aria-hidden="true">→</span>
-        </a>
+        </a>{% endif %}
       </div>
     </div>
 
-    <div class="private-gallery-facts">{% if projectSlug == "vita-tower" %}<span>62,15 m² construidos</span><span>2 alcobas</span><span>2 baños</span>{% endif %}<span>{{ photos | length }} imágenes del proyecto</span><a href="/?proyecto={{ projectSlug | escape }}#contacto">Solicitar asesoría ↗</a></div>
+    <div class="private-gallery-facts">{% for fact in project.facts %}<span>{{ fact | escape }}</span>{% endfor %}<span>{{ photos | length }} imágenes del proyecto</span><a href="/?proyecto={{ projectSlug | escape }}#contacto">Solicitar asesoría ↗</a></div>
     <section class="gallery" aria-label="Galería de {{ project.title | escape }}">
       <div class="gallery-track">
         {% for photo in photos %}
-        <figure class="slide" id="foto-{{ loop.index }}" data-caption="{{ captions[loop.index0] }}">
-          <img src="{{ photo }}" alt="{{ captions[loop.index0] | escape }} de {{ project.title | escape }}" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+        <figure class="slide" id="foto-{{ loop.index }}" data-caption="{{ captions[loop.index0] | escape }}">
+          <img src="{{ photo | escape }}" alt="{{ captions[loop.index0] | escape }} de {{ project.title | escape }}" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
         </figure>
         {% endfor %}
       </div>
       <div class="gallery-bar">
-        <p class="caption" aria-live="polite">{{ captions[0] }}</p>
+        <p class="caption" aria-live="polite">{{ captions[0] | escape }}</p>
         <div class="gallery-controls" hidden>
           <button type="button" data-step="-1"><span aria-hidden="true">←</span> Anterior</button>
           <span class="counter" aria-live="polite">01 / {{ photos | length }}</span>
@@ -59,13 +61,13 @@
       </div>
       <nav class="thumbs" aria-label="Elegir fotografía">
         {% for photo in photos %}
-        <a href="#foto-{{ loop.index }}" aria-label="Foto {{ loop.index }}: {{ captions[loop.index0] }}"{% if loop.first %} aria-current="true"{% endif %}>
-          <img src="{{ photo }}" alt="" decoding="async">
+        <a href="#foto-{{ loop.index }}" aria-label="Foto {{ loop.index }}: {{ captions[loop.index0] | escape }}"{% if loop.first %} aria-current="true"{% endif %}>
+          <img src="{{ photo | escape }}" alt="" decoding="async">
         </a>
         {% endfor %}
       </nav>
     </section>
-    {% set visit = projectVisits[projectSlug] %}
+    {% set visit = project.visit %}
     {% if visit %}
     <section class="oporto-tour" id="recorrido-360" aria-labelledby="oporto-tour-title">
       <div class="oporto-tour-copy">
@@ -83,34 +85,32 @@
         <div class="oporto-tour-tools"><button type="button" id="oporto-tour-close" hidden>Cerrar recorrido</button><a href="{{ visit.source | escape }}" target="_blank" rel="noopener noreferrer">Abrir recorrido en otra pestaña ↗</a></div>
         <p class="oporto-tour-note" id="oporto-tour-status" role="status"></p>
         <p class="oporto-tour-note">Recorrido oficial enlazado por la constructora, alojado en Panoee. Al mostrarse el recorrido, se conecta con ese servicio externo.</p>
-        <p class="oporto-tour-note">Representaciones digitales de referencia; confirma las características y condiciones de entrega con el asesor. <a href="{{ project.pdf | escape }}" target="_blank" rel="noopener noreferrer">Consultar catálogo digital ↗</a></p>
+        <p class="oporto-tour-note">Representaciones digitales de referencia; confirma las características y condiciones de entrega con el asesor.{% if project.pdf %} <a href="{{ project.pdf | escape }}" target="_blank" rel="noopener noreferrer">Consultar catálogo digital ↗</a>{% endif %}</p>
       </div>
     </section>
     {% endif %}
-    {% if projectSlug == "vita-tower" and vitaVideo %}
-      {% set film = { id: "video-vita", src: "/videos/vita-tower-presentacion.mp4", poster: "/img/carrusel/vita-tower/01-fachada.webp", seconds: 56 } %}
-    {% elif projectSlug == "reserva-90-neo" %}
-      {% set film = { id: "video-reserva", src: "/videos/reserva-90-nuo.mp4", poster: "/img/carrusel/reserva-90-neo/01-exterior-atardecer.jpg", seconds: 45, portrait: true } %}
+    {% if project.film %}
+      {% set film = project.film %}
     {% endif %}
     {% if film %}
     <section class="vita-film" id="{{ film.id }}" aria-labelledby="vita-film-title">
       <div class="vita-film-copy">
-        <p class="vita-film-kicker">{{ project.title | upper | escape }} · CARTAGENA</p>
+        <p class="vita-film-kicker">{{ project.title | upper | escape }} · {{ project.ciudad | upper | escape }}</p>
         <h2 id="vita-film-title">Una mirada <em>al proyecto.</em></h2>
         <p>Descubre {{ project.title | escape }} en su presentación audiovisual.</p>
       </div>
       <figure class="vita-film-media{% if film.portrait %} film-portrait{% endif %}">
-        <video controls playsinline preload="none" poster="{{ film.poster }}" aria-label="Video publicitario de {{ project.title | escape }}">
-          <source src="{{ film.src }}" type="video/mp4">
-          Tu navegador no admite la reproducción de este video. <a href="{{ film.src }}">Abrir video</a>.
+        <video controls playsinline preload="none" poster="{{ film.poster | escape }}" aria-label="Video publicitario de {{ project.title | escape }}">
+          <source src="{{ film.src | escape }}" type="{{ film.src | mediaMime }}">
+          Tu navegador no admite la reproducción de este video. <a href="{{ film.src | escape }}">Abrir video</a>.
         </video>
-        <figcaption>Presentación publicitaria del proyecto · {{ film.seconds }} segundos</figcaption>
+        <figcaption>Presentación publicitaria del proyecto{% if film.seconds %} · {{ film.seconds }} segundos{% endif %}</figcaption>
       </figure>
     </section>
     {% endif %}
   </main>
   <footer class="shell footer">
-    <span>María Auxi</span>
+    <span>{{ cms.sitio.nombre_marca | escape }}</span>
     <a href="/?proyecto={{ projectSlug | escape }}#contacto">Solicitar asesoría <span aria-hidden="true">→</span></a>
   </footer>
 </body>

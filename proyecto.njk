@@ -1,0 +1,11 @@
+---
+pagination:
+  data: cms.projects
+  size: 1
+  alias: ficha
+permalink: "/{{ ficha.slug }}/index.html"
+layout: false
+---
+{% set projectSlug = ficha.slug %}
+{% set project = ficha %}
+{% include "project-gallery.njk" %}

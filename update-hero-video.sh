@@ -1,11 +1,7 @@
 #!/usr/bin/env bash
-# Actualiza el video del hero en _data/hero.json, contenido/pagina/hero.md
-# y regenera+conecta el poster (fotograma fijo) en index.njk, todo en un solo paso.
-#
-# Uso:
-#   ./update-hero-video.sh nombre-del-video.mp4
-#
-# El archivo debe existir ya en img/uploads/. Requiere ffmpeg.
+# Actualiza el video y genera el póster de la portada en la fuente del panel.
+# Requiere npm ci y ffmpeg. El video debe existir en img/uploads/.
+# Uso: ./update-hero-video.sh nombre-del-video.mp4
 
 set -euo pipefail
 
@@ -22,18 +18,13 @@ if [ ! -f "${UPLOAD_PATH}" ]; then
   exit 1
 fi
 
-if [ ! -f "_data/hero.json" ]; then
-  echo "❌ No se encontró _data/hero.json en el directorio actual. ¿Estás en la raíz del proyecto?" >&2
+if [[ ! "$FILENAME" =~ ^[A-Za-z0-9_-][A-Za-z0-9._-]*\.(mp4|webm)$ ]]; then
+  echo "Usa un archivo MP4 o WebM con un nombre sin espacios ni subcarpetas." >&2
   exit 1
 fi
 
-if [ ! -f "contenido/pagina/hero.md" ]; then
-  echo "❌ No se encontró contenido/pagina/hero.md en el directorio actual." >&2
-  exit 1
-fi
-
-if [ ! -f "index.njk" ]; then
-  echo "❌ No se encontró index.njk en el directorio actual." >&2
+if [ ! -f editorial/pagina/hero.md ] || [ ! -d node_modules/js-yaml ]; then
+  echo "Abre la raíz del proyecto e instala las dependencias con npm ci." >&2
   exit 1
 fi
 
@@ -57,62 +48,18 @@ fi
 
 echo "✓ Poster generado: ${POSTER_PATH}"
 
-python3 - "$UPLOAD_PATH" "$POSTER_PATH" <<'PY'
-import json
-import re
-import sys
+node --input-type=module - "$UPLOAD_PATH" "$POSTER_PATH" <<'NODE'
+import fs from 'node:fs';
+import * as yaml from 'js-yaml';
+import { loadEntries, buildSite } from './lib/site.mjs';
+import { serializeEntry } from './admin/content.mjs';
 
-upload_path = sys.argv[1]
-poster_path = sys.argv[2]
-
-# --- _data/hero.json ---
-json_path = "_data/hero.json"
-with open(json_path, "r", encoding="utf-8") as f:
-    data = json.load(f)
-
-data["video"] = upload_path
-
-with open(json_path, "w", encoding="utf-8") as f:
-    json.dump(data, f, indent=2, ensure_ascii=False)
-    f.write("\n")
-
-# --- contenido/pagina/hero.md ---
-md_path = "contenido/pagina/hero.md"
-with open(md_path, "r", encoding="utf-8") as f:
-    content = f.read()
-
-new_video_line = f"video: /{upload_path}"
-
-if re.search(r"^video:.*$", content, flags=re.MULTILINE):
-    content = re.sub(r"^video:.*$", new_video_line, content, flags=re.MULTILINE)
-else:
-    content = content.replace("---\n", f"---\n{new_video_line}\n", 1)
-
-with open(md_path, "w", encoding="utf-8") as f:
-    f.write(content)
-
-# --- index.njk: actualizar el atributo poster="..." del video del hero ---
-njk_path = "index.njk"
-with open(njk_path, "r", encoding="utf-8") as f:
-    njk_content = f.read()
-
-pattern = re.compile(r'(id="hero-video-bg"[\s\S]*?<video[^>]*?)poster="[^"]*"')
-new_njk_content, count = pattern.subn(
-    lambda m: m.group(1) + f'poster="{poster_path}"',
-    njk_content,
-    count=1,
-)
-
-if count == 0:
-    print("⚠ No se encontró el atributo poster= en el <video> del hero en index.njk — revísalo manualmente.")
-else:
-    with open(njk_path, "w", encoding="utf-8") as f:
-        f.write(new_njk_content)
-
-print(f"✓ _data/hero.json -> {upload_path}")
-print(f"✓ contenido/pagina/hero.md -> /{upload_path}")
-print(f"✓ index.njk poster -> {poster_path}")
-PY
-
-echo ""
-echo "Listo."
+const entries = loadEntries(process.cwd());
+const file = 'editorial/pagina/hero.md';
+const hero = entries.get(file);
+hero.video = '/' + process.argv[2];
+hero.poster = '/' + process.argv[3];
+buildSite(entries, url => fs.existsSync(decodeURIComponent(url.slice(1))));
+fs.writeFileSync(file, serializeEntry(hero, yaml));
+console.log('Portada actualizada en ' + file);
+NODE
