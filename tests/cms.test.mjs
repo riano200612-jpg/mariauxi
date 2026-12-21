@@ -9,6 +9,7 @@ import { assetPath, parseEntry, projectSlug, serializeEntry, slugify, validTour,
 import { pages, projectPath, blankProject } from '../admin/schema.mjs';
 import { checkFile } from '../admin/media.mjs';
 import { buildSite, loadEntries, loadSite } from '../lib/site.mjs';
+import { verifyMedia } from '../lib/verify-media.mjs';
 import configure from '../lib/editorial.cjs';
 
 const entries = () => loadEntries(process.cwd());
@@ -130,6 +131,24 @@ test('el contenido de texto y los datos estructurados no se interpretan como có
   assert.throws(() => parseEntry('---\ntitle: 1\ntitle: 2\n---\n', yaml));
 });
 
+test('la verificación de medios rechaza una portada ausente, vacía o sustituida por HTML', () => {
+  const output = fs.mkdtempSync(path.join(os.tmpdir(), 'mariauxi-medios-'));
+  try {
+    const poster = path.join(output, 'img', 'portada.jpg');
+    fs.mkdirSync(path.dirname(poster));
+    fs.writeFileSync(path.join(output, 'index.html'), '<video poster="img/portada.jpg"></video>');
+    assert.throws(() => verifyMedia(output, []), /Falta el archivo.*portada\.jpg/);
+    for (const bad of ['', '<!DOCTYPE html><html lang="es"><body>Inicio</body></html>']) {
+      fs.writeFileSync(poster, bad);
+      assert.throws(() => verifyMedia(output, []), /Contenido vacío o HTML.*portada\.jpg/);
+    }
+    fs.copyFileSync('img/carrusel/reserva neo-tower/01-exterior-atardecer.jpg', poster);
+    assert.deepEqual(verifyMedia(output, []), { pages: 1, files: 1 });
+  } finally {
+    fs.rmSync(output, { recursive: true, force: true });
+  }
+});
+
 test('compilación principal publica el panel autocontenido y restringe las cabeceras al administrador', async () => {
   const output = fs.mkdtempSync(path.join(os.tmpdir(), 'mariauxi-production-'));
   try {
@@ -141,6 +160,17 @@ test('compilación principal publica el panel autocontenido y restringe las cabe
     assert.equal(path.resolve(build.outputDir), output);
     await build.write();
     const read = file => fs.readFileSync(path.join(output, file), 'utf8');
+    const poster = 'img/carrusel/reserva-90-neo/01-exterior-atardecer.jpg';
+    assert.ok(fs.readFileSync(path.join(output, poster)).equals(
+      fs.readFileSync('img/carrusel/reserva neo-tower/01-exterior-atardecer.jpg')));
+    const data = entries();
+    const reserva = data.get(projectPath + 'reserva-90-neo.md');
+    const film = () => buildSite(data, filesExist).projects.find(p => p.slug === 'reserva-90-neo').film;
+    assert.ok(read('reserva-90-neo/index.html').includes('poster="' + film().poster + '"'));
+    reserva.poster_video = reserva.gallery[1].path;
+    assert.equal(film().poster, reserva.poster_video);
+    reserva.poster_video = '';
+    assert.equal(film().poster, '/' + poster);
     const login = read('admin/index.html');
     assert.match(login, /src="\/admin\/studio\.mjs"/);
     assert.doesNotMatch(login, /<script[^>]*src="https?:/);

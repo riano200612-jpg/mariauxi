@@ -482,7 +482,14 @@ def public_pages(browser, output, screenshots):
                 page.locator("#oporto-tour-close").click()
                 expect(page.locator("#oporto-tour-viewer iframe")).to_have_count(0)
                 if slug in ("vita-tower","reserva-90-neo"):
-                    expect(page.locator(".vita-film video")).to_have_count(1)
+                    video = page.locator(".vita-film video")
+                    expect(video).to_have_count(1)
+                    assert video.evaluate("""async el => {
+                        const image = new Image();
+                        image.src = el.poster;
+                        await image.decode();
+                        return image.naturalWidth > 0 && image.naturalHeight > 0;
+                    }"""), slug
             assert totals == 32
             assert not [r for r in site.blocked if r[0] != "GET"], site.blocked
             assert not site.errors, site.errors
