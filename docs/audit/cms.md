@@ -22,6 +22,10 @@ El repositorio es público. Los archivos publicados, incluso los de fichas ocult
 
 ## Verificación
 
+Cloudflare Pages publica la web desde `main`. El proyecto secundario de Workers Builds comprueba los recursos con `npm run verify:media` después de compilar. Esta comprobación local evita un segundo despliegue sobre el mismo dominio y funciona sin permisos de publicación de Pages. El Worker de autorización `mariauxi-oauth` es independiente.
+
+La compilación de producción revisa las fotos, portadas de video, videos y catálogos de la portada y de las fichas visibles. Para repetir la revisión en otra carpeta, usa `npm run verify:media -- <salida>`. La imagen de Reserva 90 NUO se sirve también en la ruta histórica que usa el video. Ambas direcciones provienen de la misma foto de la galería. Si eliges otra portada de video en el CMS, esa selección tiene prioridad.
+
 Con Node 22 o superior, instala dependencias con `npm ci` y ejecuta `npm test`. Las pruebas de migración comprueban las cinco fichas y los 32 registros de fotografía existentes al conectar el panel. Para probar cambios de contenidos posteriores, ajusta esas expectativas según lo aprobado.
 
 Para `npm run test:e2e` instala Playwright para Python y Chromium. Se puede indicar la ubicación de Chromium con `CHROMIUM_PATH`. Las sesiones de prueba interceptan las peticiones del navegador, simulan la autorización y la API de GitHub, y compilan los cambios en una carpeta temporal. La prueba no envía mensajes a través del formulario.

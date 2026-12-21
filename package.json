@@ -8,6 +8,7 @@
     "build": "eleventy",
     "test:e2e": "python3 tests/browser.py",
     "check": "npm test",
+    "verify:media": "node scripts/verify-media.mjs",
     "verify:public": "node tests/compare-public.cjs"
   },
   "repository": {
@@ -22,6 +23,7 @@
   "homepage": "https://github.com/riano200612-jpg/mariauxi#readme",
   "devDependencies": {
     "@11ty/eleventy": "3.1.6",
+    "htmlparser2": "7.2.0",
     "js-yaml": "4.3.2"
   }
 }
