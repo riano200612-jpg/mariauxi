@@ -27,7 +27,8 @@ gallery:
 pdf: /docum/oporto-book-digital.pdf
 recorrido: https://tour.panoee.net/iframe/OportoApartamentos
 poster_recorrido: /img/carrusel/oporto-tower/08-cocina-apartamento.jpg
-video: ''
+video: /videos/oporto-apartamento.mp4
+poster_video: /img/carrusel/oporto-tower/06-sala-apartamento.jpg
 vertical: false
 area: ''
 habitaciones: 0
