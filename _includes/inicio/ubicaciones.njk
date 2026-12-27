@@ -1,0 +1,20 @@
+<section id="ubicaciones">
+  <div class="ubic-inner">
+    <div>
+      <span class="tag reveal" data-i18n="ubic_tag">{{ cms.es.ubic_tag | htmlText | safe }}</span>
+      <h2 class="sec-title reveal" data-i18n="ubic_title">{{ cms.es.ubic_title | htmlText | safe }}</h2>
+      <ul class="zones private-zones">{% for zone in cms.zonesByCount %}
+<li><a class="zone" {% if cms.shown.coleccion %}href="#coleccion" data-zone-filter="{{ zone.id | escape }}"{% else %}href="{{ cms.contactLink | escape }}"{% endif %}><span class="zone-nm">{{ zone.name | escape }}</span><span class="zone-ct">{{ zone.count }} {% if zone.count == 1 %}<span data-i18n="pc_project_lower">{{ cms.es.pc_project_lower | htmlText | safe }}</span>{% else %}<span data-i18n="pc_projects_lower">{{ cms.es.pc_projects_lower | htmlText | safe }}</span>{% endif %} ↗</span></a></li>{% endfor %}
+</ul>
+    </div>
+    <div class="map-art reveal d2">
+      <iframe
+        src="{{ cms.ubicaciones.mapa_embed | escape }}"
+        title="{{ cms.ubicaciones.nombre_mapa | escape }}"
+        allowfullscreen
+        loading="lazy"
+        fetchpriority="low"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>

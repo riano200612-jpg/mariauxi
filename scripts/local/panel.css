@@ -1,0 +1,21 @@
+#loading { margin:3rem auto; padding:1rem; max-width:38rem; }
+.offline-flag { color:#31664d; background:#e4f2ea; padding:.4rem .8rem; font-size:.85rem; font-weight:600; border-radius:6px; }
+dialog.site-preview { width:97vw; max-width:1800px; height:97dvh; max-height:97dvh; }
+.site-preview #dialog-content { padding:0; display:flex; flex-direction:column; flex:1; }
+.site-preview #dialog-actions, .site-preview .dialog-header { padding:.65rem 1.35rem; }
+.site-preview .dialog-header h2 { font-size:1.5rem; }
+.local-controls { display:flex; align-items:center; gap:.65rem; padding:.6rem 1rem; border-bottom:1px solid var(--line); }
+.local-controls select { width:min(290px,42vw); padding:.65rem; }
+.local-controls .secondary { padding:.6rem .95rem; }
+.local-frame { display:block; width:100%; flex:1; height:100%; min-height:0; border:0; background:white; }
+.site-preview #dialog-content > .local-frame { margin:0 auto; }
+.site-preview #dialog-content:has(.mobile) { background:var(--soft); }
+.local-frame.mobile { max-width:390px; }
+@media (max-width:760px) {
+  .local-controls .muted, .local-controls button:nth-child(3), .offline-flag { display:none; }
+  .local-controls { justify-content:space-between; }
+  .local-controls select { width:60%; }
+  .site-preview .dialog-header { padding:.4rem 1rem; }
+  .site-preview #dialog-actions { padding:.45rem .75rem; }
+  .site-preview #dialog-actions button { width:100%; }
+}

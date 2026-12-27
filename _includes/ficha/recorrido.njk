@@ -1,0 +1,22 @@
+    {% set visit = project.visit %}
+    {% if visit %}
+    <section class="oporto-tour" id="recorrido-360" aria-labelledby="oporto-tour-title">
+      <div class="oporto-tour-copy">
+        <p class="vita-film-kicker">{{ project.title | upper | escape }} · {{ t.visita | escape }}</p>
+        <h2 id="oporto-tour-title">{{ t.titulo_360 | htmlText | safe }}</h2>
+        <p>{{ t.texto_360 | htmlText | safe }}</p>
+        <a class="oporto-tour-advice" href="{% if cms.shown.contacto %}/?proyecto={{ projectSlug | escape }}#contacto{% else %}{{ cms.wa | escape }}{% endif %}">{{ t.asesoria_360 | escape }} ↗</a>
+      </div>
+      <div class="oporto-tour-experience">
+        <div class="oporto-tour-stage" id="oporto-tour-stage">
+          <img id="visit-poster" class="oporto-tour-poster" src="{{ visit.poster | escape }}" alt="{{ visit.alternative | escape }}" loading="lazy" decoding="async">
+          <button class="oporto-tour-start" id="oporto-tour-start" type="button" aria-controls="oporto-tour-viewer" aria-expanded="false" data-tour-url="{{ visit.source | escape }}"{% if project.customTour %} data-title="{{ t.nombre_360 | escape }}" data-status="{{ t.espera | escape }}"{% endif %} hidden><span class="oporto-tour-symbol" aria-hidden="true">360°</span><span>{{ t.iniciar | escape }}</span></button>
+          <div id="oporto-tour-viewer" hidden></div>
+        </div>
+        <div class="oporto-tour-tools"><button type="button" id="oporto-tour-close" hidden>{{ t.cerrar | escape }}</button><a href="{{ visit.source | escape }}" target="_blank" rel="noopener noreferrer">{{ t.abrir | escape }} ↗</a></div>
+        <p class="oporto-tour-note" id="oporto-tour-status" role="status"></p>
+        <p class="oporto-tour-note">{{ t.servicio | htmlText | safe }}</p>
+        <p class="oporto-tour-note">{{ t.aviso | htmlText | safe }}{% if project.pdf %} <a href="{{ project.pdf | escape }}" target="_blank" rel="noopener noreferrer">{{ t.consultar | escape }} ↗</a>{% endif %}</p>
+      </div>
+    </section>
+    {% endif %}

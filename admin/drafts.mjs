@@ -109,6 +109,7 @@ export class Drafts {
   }
 
   url(path) {
+    if (this.snapshot.local && !this.uploads.has(path)) return this.snapshot.media.get(path)?.url || '';
     if (!this.uploads.has(path)) return this.exists(path) ? path : '';
     if (!this.#urls.has(path)) this.#urls.set(path, URL.createObjectURL(this.uploads.get(path)));
     return this.#urls.get(path);

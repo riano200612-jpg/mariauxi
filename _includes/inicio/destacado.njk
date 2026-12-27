@@ -1,0 +1,26 @@
+<section id="oporto">
+  <div class="sec-head reveal">
+    <h2 class="sec-title" data-i18n="oporto_title">{{ cms.es.oporto_title | htmlText | safe }}</h2>
+    <span style="font-size:var(--size-xs);letter-spacing:.28em;text-transform:uppercase;color:var(--rose-lt);" data-i18n="oporto_badge">{{ cms.es.oporto_badge | htmlText | safe }}</span>
+  </div>
+  <div class="oporto-grid">
+    <div class="reveal" style="display:flex;justify-content:center;">
+      <div class="video-phone">
+        <video loop playsinline preload="none" muted poster="{{ cms.destacado.poster | relativeAsset }}">
+          {% if cms.destacado.video == "/videos/video3-1.mp4" %}<source src="/videos/video3-1.webm" type="video/webm">
+          {% endif %}<source src="{{ cms.destacado.video | escape }}" type="{{ cms.destacado.video | mediaMime }}">
+        </video>
+        <button type="button" class="video-sound-btn" aria-label="Activar sonido" aria-pressed="false"></button>
+        <div class="video-badge" data-i18n="oporto_available">{{ cms.es.oporto_available | htmlText | safe }}</div>
+      </div>
+    </div>
+    <div class="reveal d2">
+      <span class="tag" style="margin-bottom:1.4rem;" data-i18n="oporto_new_dev">{{ cms.es.oporto_new_dev | htmlText | safe }}</span>
+      <p style="font-family:var(--f-serif);font-size:clamp(1.4rem,2.2vw,2rem);font-weight:300;line-height:1.3;margin-bottom:1.8rem;color:#D7BE82;" data-i18n="oporto_subtitle">
+        {{ cms.es.oporto_subtitle | htmlText("oporto_subtitle") | safe }}
+      </p>
+      <p style="font-size:var(--size-sm);line-height:1.85;color:var(--text-lt);margin-bottom:2.2rem;" data-i18n="oporto_desc">{{ cms.es.oporto_desc | htmlText | safe }}</p>
+      <a href="{{ cms.wa | escape }}" target="_blank" rel="noopener noreferrer" class="btn-p" data-track="whatsapp_click" data-project="oporto" data-i18n="oporto_cta">{{ cms.es.oporto_cta | htmlText | safe }}</a>
+    </div>
+  </div>
+</section>

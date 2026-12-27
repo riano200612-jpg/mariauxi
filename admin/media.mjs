@@ -33,7 +33,7 @@ export async function checkFile(file, kind) {
 export function thumbnail(drafts, url, className = 'thumb') {
   const box = el('span', className);
   const source = drafts.url(url);
-  if (!source) {
+  if (!source && !drafts.exists(url)) {
     box.append(icon('medios'));
     return box;
   }
@@ -72,11 +72,12 @@ export function library(root, drafts, kind, pick) {
     for (const [url, file] of all) {
       const format = mediaKind(url);
       if (!assetPath(url, format) || (select.value && select.value !== format) || !decodeURIComponent(url).toLowerCase().includes(term)) continue;
-      const tile = pick ? button('', () => pick(url), 'asset') : link('', drafts.url(url), 'asset');
+      const href = drafts.url(url);
+      const tile = pick ? button('', () => pick(url), 'asset') : href ? link('', href, 'asset') : el('div', 'asset');
       const label = titleOf(url);
       tile.title = label;
       tile.append(thumbnail(drafts, url, 'asset-preview'), el('strong', '', label),
-        el('span', 'muted', (drafts.uploads.has(url) ? 'Borrador · ' : '') + sizeOf(file.size)));
+        el('span', 'muted', (drafts.uploads.has(url) ? 'Borrador · ' : !href ? 'Solo referencia · ' : '') + sizeOf(file.size)));
       grid.append(tile);
     }
     count.textContent = grid.children.length === 1 ? '1 archivo' : grid.children.length + ' archivos';
@@ -97,7 +98,8 @@ export function chooseFile(drafts, type, select) {
   const upload = button('Añadir archivo', () => input.click(), 'primary', 'upload');
   const body = dialog('Elegir archivo', upload);
   $('dialog').className = 'wide';
-  const message = el('p', 'muted', 'Hasta 25 MB por archivo. Se subirá a GitHub al publicar el contenido.');
+  const message = el('p', 'muted', drafts.snapshot.local ? 'Hasta 25 MB por archivo. Se guardará en este navegador.' :
+    'Hasta 25 MB por archivo. Se subirá a GitHub al publicar el contenido.');
   body.append(input, message);
   const choose = url => {
     closeDialog();

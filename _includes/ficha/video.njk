@@ -1,0 +1,19 @@
+    {% if project.film %}
+      {% set film = project.film %}
+    {% endif %}
+    {% if film %}
+    <section class="vita-film" id="{{ film.id }}" aria-labelledby="vita-film-title">
+      <div class="vita-film-copy">
+        <p class="vita-film-kicker">{{ project.title | upper | escape }} · {{ project.ciudad | upper | escape }}</p>
+        <h2 id="vita-film-title">{{ t.titulo_video | htmlText | safe }}</h2>
+        <p>{{ t.texto_video | htmlText | safe }}</p>
+      </div>
+      <figure class="vita-film-media{% if film.portrait %} film-portrait{% endif %}">
+        <video controls playsinline preload="none" poster="{{ film.poster | escape }}" aria-label="{{ t.nombre_video | escape }}">
+          <source src="{{ film.src | escape }}" type="{{ film.src | mediaMime }}">
+          {{ t.alternativa | escape }} <a href="{{ film.src | escape }}">{{ t.enlace_video | escape }}</a>.
+        </video>
+        <figcaption>{{ t.pie_video | escape }}{% if film.seconds %} · {{ film.seconds }} {{ t.segundos | escape }}{% endif %}</figcaption>
+      </figure>
+    </section>
+    {% endif %}

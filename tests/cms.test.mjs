@@ -18,7 +18,8 @@ const filesExist = url => fs.existsSync(decodeURIComponent(url.slice(1)));
 
 test('el panel y Eleventy leen los mismos documentos sin perder campos o acentos', () => {
   const original = entries();
-  assert.equal(pages.length, 9);
+  assert.equal(pages.filter(page => !page.settings).length, 9);
+  assert.equal(pages.filter(page => page.settings).length, 4);
   assert.deepEqual(validate(original, filesExist), []);
   for (const [name, data] of original) {
     assert.deepEqual(parseEntry(serializeEntry(data, yaml), yaml), data, name);

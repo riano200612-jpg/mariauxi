@@ -203,7 +203,12 @@ def sign_in(page, new=True):
 
 
 def no_overflow(page):
-    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), page.url
+    page.evaluate("() => new Promise(resolve => requestAnimationFrame(()=>requestAnimationFrame(resolve)))")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (page.url, page.evaluate("""() => ({
+      width: document.documentElement.scrollWidth, viewport: innerWidth,
+      overflow: [...document.querySelectorAll('body *')].filter(el=>el.getBoundingClientRect().right>innerWidth+1)
+        .slice(0,10).map(el=>[el.tagName,el.id,String(el.className), el.getBoundingClientRect().right])
+    })"""))
 
 
 def check_admin(browser, output, screenshots):
@@ -392,8 +397,8 @@ def check_mobile(browser, output, screenshots):
         page.context.close()
 
 
-def verify_build(browser, tmp, changes):
-    source = Path(tmp) / "checkout"
+def isolated_source(tmp, changes, directory="checkout"):
+    source = Path(tmp) / directory
     source.mkdir()
     for entry in ROOT.iterdir():
         if entry.name == "node_modules":
@@ -405,6 +410,11 @@ def verify_build(browser, tmp, changes):
                 shutil.copy2(entry, source / entry.name)
     for path, data in changes.items():
         (source / path).write_bytes(data)
+    return source
+
+
+def verify_build(browser, tmp, changes):
+    source = isolated_source(tmp, changes)
     out = Path(tmp) / "modified"
     build(source, out)
     site = OfflineSite(out)
@@ -502,11 +512,276 @@ def public_pages(browser, output, screenshots):
             page.context.close()
 
 
+def check_settings(browser, output, screenshots, tmp):
+    site = OfflineSite(output)
+    page = site.browser(browser)
+    try:
+        sign_in(page)
+        page.locator('#navigation a[href="#personalizar"]').click()
+        expect(page.locator(".option-card")).to_have_count(4)
+        screen(page, screenshots, "personalizar")
+        page.locator('.option-card[href$="apariencia.md"]').click()
+        expect(page.locator(".theme-sample")).to_be_visible()
+        page.locator("#field-texto input:not([type=color])").fill("#faf8f3")
+        expect(page.locator(".live-preview .error")).to_be_visible()
+        page.locator("#review").click()
+        expect(page.locator("#dialog .issue-link")).to_contain_text("contraste")
+        expect(page.locator("#dialog-actions .primary")).to_be_disabled()
+        page.locator("#dialog-close").click()
+        page.get_by_role("button", name="Manglar").click()
+        expect(page.locator(".live-preview .error")).to_have_count(0)
+        expect(page.locator("#field-tinta input[type=color]")).to_have_value("#163c38")
+        page.locator("#field-titulos").select_option("georgia")
+        page.locator("#field-cuerpo").select_option("sistema")
+        page.locator("#field-columnas").select_option("tres")
+        page.locator("#field-altura").select_option("media")
+        page.locator("#field-espacio").select_option("compacto")
+        page.locator("#field-encuadre").select_option("cover")
+        page.locator("#field-esquinas").select_option("suaves")
+        page.locator("#field-fotos").select_option("cover")
+        page.locator("#field-primera").uncheck()
+        page.evaluate("scrollTo(0,0)")
+        screen(page, screenshots, "diseno")
+        no_overflow(page)
+        page.locator("#content a.back").click()
+        page.locator('.option-card[href$="estructura.md"]').click()
+        page.get_by_role("button", name="Subir Resumen en cifras").click()
+        page.locator("#part-inicio-destacado").uncheck()
+        page.locator("#part-inicio-coleccion").uncheck()
+        expect(page.locator("#part-inicio-comparador")).to_be_disabled()
+        page.locator("#part-inicio-coleccion").check()
+        page.get_by_role("button", name="Subir Video del proyecto").click()
+        page.locator("#field-progreso").uncheck()
+        page.locator("#field-whatsapp").uncheck()
+        page.locator("#field-pie").uncheck()
+        page.evaluate("scrollTo(0,0)")
+        screen(page, screenshots, "estructura")
+        page.get_by_role("button", name="Añadir sección").click()
+        page.locator("#review").click()
+        expect(page.locator("#dialog .issue-link")).to_contain_text("Título en español")
+        expect(page.locator("#dialog-actions .primary")).to_be_disabled()
+        page.locator("#dialog-close").click()
+        extra = page.locator(".extra-fields")
+        for label, text in [
+            ("Título en español", "Tu *hogar* en Cartagena"), ("Texto en español", "Contenido local <prueba> & sol"),
+            ("Título en inglés", "Your *home* in Cartagena"), ("Texto en inglés", "Sun & sea <example>")
+        ]:
+            extra.get_by_label(label, exact=True).fill(text)
+        extra.get_by_role("button", name=re.compile("Elegir archivo")).click()
+        page.locator('input[type="file"]').set_input_files(ROOT / "img/poster-mari.webp")
+        expect(page.locator("#dialog")).not_to_be_visible()
+        page.get_by_role("button", name="Subir Tu hogar en Cartagena").click()
+        expect(page.locator("#field-inicio li").nth(10)).to_contain_text("Tu hogar en Cartagena")
+        page.reload()
+        sign_in(page, False)
+        page.locator(".extra-fields summary").click()
+        expect(extra.locator("img")).to_have_attribute("src", re.compile("blob:.*"))
+        page.set_viewport_size({"width": 390, "height": 844})
+        extra.locator("summary").scroll_into_view_if_needed()
+        no_overflow(page)
+        screen(page, screenshots, "bloque-movil")
+        page.get_by_role("button", name="Añadir sección").click()
+        page.get_by_role("button", name="Quitar Sección nueva").click()
+        page.get_by_role("button", name="Quitar sección", exact=True).click()
+        expect(extra).to_have_count(1)
+        page.locator("#content a.back").click()
+        no_overflow(page)
+        screen(page, screenshots, "personalizar-movil")
+        page.locator('.option-card[href$="fichas.md"]').click()
+        page.locator("#field-asesoria").fill("Conocer {proyecto}")
+        page.locator(".copy-group summary").filter(has_text="Recorrido 360°").click()
+        page.locator("#field-nombre_360").fill("Paseo por {proyecto}")
+        page.locator("#field-espera").fill("Preparando {proyecto}…")
+        page.locator("#field-titulo_360").fill("Explora *{ciudad}*")
+        page.locator(".copy-group summary").filter(has_text="Video").click()
+        page.locator("#field-texto_video").fill("Todo sobre {proyecto} y {sector}.")
+        no_overflow(page)
+        page.set_viewport_size({"width": 1440, "height": 980})
+        page.evaluate("scrollTo(0,0)")
+        screen(page, screenshots, "fichas")
+        page.locator("#content a.back").click()
+        page.locator('.option-card[href$="envios.md"]').click()
+        page.locator("#field-formspree").fill("https://example.org/")
+        page.locator("#field-consentimiento").check()
+        page.locator("#part-campos-email").select_option("opcional")
+        page.locator("#review").click()
+        expect(page.locator("#dialog .issue-link")).to_have_count(4)
+        expect(page.locator("#dialog-actions .primary")).to_be_disabled()
+        page.locator("#dialog-close").click()
+        page.locator("#field-formspree").fill("abcd1234")
+        page.locator("#field-asunto").fill('Consulta "local" de prueba')
+        page.locator("#field-antispam").check()
+        page.locator("#field-aviso").fill("Acepto el tratamiento de mis datos.")
+        page.locator("#field-aviso_en").fill("I agree to the processing of my data.")
+        page.get_by_role("button", name="Subir Correo", exact=True).click()
+        page.locator("#part-campos-telefono").select_option("obligatorio")
+        page.locator("#part-campos-interes").select_option("oculto")
+        page.locator("#part-campos-proyecto").select_option("oculto")
+        page.locator("#part-campos-mensaje").select_option("obligatorio")
+        page.locator("#field-campos").scroll_into_view_if_needed()
+        no_overflow(page)
+        screen(page, screenshots, "envios")
+        page.locator('#navigation a[href="#proyectos"]').click()
+        page.locator(".project-tile").filter(has_text="Oporto").click()
+        page.locator(".copy-group summary").filter(has_text="Navegación").click()
+        expect(page.locator("#field-textos-asesoria")).to_have_attribute("placeholder", "Conocer {proyecto}")
+        page.locator("#field-textos-asesoria").fill("Agendar visita a {proyecto}")
+        page.locator("#field-menu").fill("Oporto local")
+        page.locator("#field-opcion").fill("Oporto de prueba")
+        page.locator("#review").click()
+        expect(page.locator(".review-group")).to_have_count(5)
+        expect(page.locator("#dialog-content")).to_contain_text("Contenido local <prueba> & sol")
+        expect(page.locator("#dialog-content")).to_contain_text("Correo · Opcional")
+        expect(page.locator("#dialog-content")).to_contain_text("destino de las consultas")
+        assert not site.sent
+        page.get_by_role("button", name="Publicar en la web").click()
+        expect(page.locator("#notice")).to_contain_text("Publicación confirmada", timeout=12000)
+        assert len(site.modified) == 6, list(site.modified)
+        assert not site.errors, site.errors
+        assert not site.blocked, site.blocked
+        print("OK · personalización, validación, orden, alta y baja de bloques, imágenes, textos y consultas en el panel local")
+    except Exception:
+        screen(page, screenshots, "error-opciones")
+        print("Errores de personalización", site.errors)
+        raise
+    finally:
+        page.context.close()
+    source = isolated_source(tmp, site.modified, "configuracion")
+    out = Path(tmp) / "personalizado"
+    build(source, out)
+    check_edited_site(browser, out, screenshots)
+    check_private_build(browser, source, tmp)
+
+
+def check_edited_site(browser, out, screenshots):
+    site = OfflineSite(out)
+    page = site.browser(browser)
+    try:
+        page.goto(DOMAIN + "/")
+        expect(page.locator("body")).to_have_css("background-color", "rgb(247, 250, 246)")
+        expect(page.locator("#hero-video-bg video")).to_have_css("object-fit", "cover")
+        expect(page.locator("#hero")).to_have_css("height", "735px")
+        expect(page.locator(".signature-property-photo img").first).to_have_css("object-fit", "cover")
+        expect(page.locator(".signature-property-media").first).to_have_css("border-radius", "20px")
+        assert page.locator(".lux-projects-grid").evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length") == 3
+        expect(page.locator("#oporto, #progress-bar, footer, .whatsapp-float")).to_have_count(0)
+        expect(page.locator(".private-proof + .signature-intro")).to_have_count(1)
+        expect(page.locator(".cms-extra + #ubicaciones")).to_have_count(1)
+        expect(page.locator(".cms-extra h2 em")).to_have_text("hogar")
+        expect(page.locator(".cms-extra p")).to_have_text("Contenido local <prueba> & sol")
+        expect(page.locator(".cms-extra img")).to_have_attribute("src", re.compile("/img/uploads/poster-mari-.*"))
+        expect(page.locator("#lead-form")).to_have_attribute("action", "https://formspree.io/f/abcd1234")
+        expect(page.locator('#lead-form input[name="_subject"]')).to_have_value('Consulta "local" de prueba')
+        expect(page.locator('#lead-form input[name="_gotcha"]')).to_be_hidden()
+        expect(page.locator("#interes, #proyecto")).to_have_count(0)
+        assert page.locator("#lead-form [name]").evaluate_all("a=>a.map(el=>el.name)") == [
+            "_subject", "_gotcha", "email", "nombre", "telefono", "mensaje", "consentimiento"]
+        assert page.locator("#lead-form :required").evaluate_all("a=>a.map(el=>el.name)") == [
+            "nombre", "telefono", "mensaje", "consentimiento"]
+        expect(page.locator("#telefono")).to_have_attribute("placeholder", "WhatsApp")
+        expect(page.locator(".cms-consent")).to_contain_text("Acepto el tratamiento")
+        page.locator(".nav-links [data-lang=en]").click()
+        expect(page.locator(".cms-extra h2 em")).to_have_text("home")
+        expect(page.locator(".cms-extra p")).to_have_text("Sun & sea <example>")
+        expect(page.locator(".cms-consent")).to_contain_text("I agree")
+        page.locator(".nav-links [data-lang=es]").click()
+        # Un evento sintético cancelado comprueba la analítica aunque falten campos, sin enviar el formulario.
+        page.locator("#lead-form").evaluate("""f => {
+            f.addEventListener('submit', e => e.preventDefault(), {once:true});
+            f.dispatchEvent(new Event('submit',{cancelable:true}));
+        }""")
+        page.locator(".lux-projects-grid").evaluate("e=>e.scrollIntoView({block:'start',behavior:'instant'})")
+        page.wait_for_function("[...document.querySelectorAll('.signature-property-photo img')].every(i=>i.complete && i.naturalWidth)")
+        assert page.locator(".signature-property-photo").evaluate_all("a=>a[0].clientHeight === a[1].clientHeight")
+        screen(page, screenshots, "coleccion-personalizada")
+        no_overflow(page)
+        page.set_viewport_size({"width": 390, "height": 844})
+        no_overflow(page)
+        assert page.locator(".lux-projects-grid").evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length") == 1
+        page.goto(DOMAIN + "/oporto-tower/")
+        expect(page.locator(".private-gallery-facts a")).to_have_text("Agendar visita a Oporto Tower ↗")
+        expect(page.locator(".vita-film + .oporto-tour")).to_have_count(1)
+        expect(page.locator(".vita-film-copy > p").last).to_have_text("Todo sobre Oporto Tower y La Providencia.")
+        expect(page.locator(".oporto-tour h2 em")).to_have_text("Cartagena")
+        page.locator("#oporto-tour-start").click()
+        expect(page.locator("#oporto-tour-viewer iframe")).to_have_attribute("title", "Paseo por Oporto Tower")
+        expect(page.locator("#oporto-tour-status")).to_have_text("Preparando Oporto Tower…")
+        no_overflow(page)
+        page.goto(DOMAIN + "/vita-tower/")
+        expect(page.locator(".private-gallery-facts a")).to_have_text("Conocer Vita Tower ↗")
+        expect(page.locator("footer")).to_have_count(0)
+        assert not site.errors, site.errors
+        assert not [request for request in site.blocked if request[0] != "GET"], site.blocked
+        print("OK · el sitio recompilado aplica paleta, estructura, textos, traducciones y campos, sin envíos externos")
+    except Exception:
+        screen(page, screenshots, "error-pagina-editada")
+        print("Errores de página personalizada", site.errors)
+        raise
+    finally:
+        page.context.close()
+
+
+def check_private_build(browser, source, tmp):
+    # En ramas de prueba, ni el panel real ni el destino de Formspree deben estar disponibles.
+    out = Path(tmp) / "privado"
+    build(source, out, branch="borrador")
+    assert "formspree.io/f/" not in (out / "index.html").read_text()
+    assert not (out / "admin/studio.mjs").exists()
+    assert "noindex" in (out / "index.html").read_text()
+    site = OfflineSite(out)
+    page = site.browser(browser, 390, 844)
+    try:
+        page.goto("https://mariauxi-staging.pages.dev/")
+        expect(page.locator("#lead-form")).to_have_attribute("action", "/#contacto")
+        page.locator("#nombre").fill("Prueba local")
+        page.locator("#telefono").fill("1234")
+        page.locator("#mensaje").fill("Sin enviar")
+        assert not page.locator("#lead-form").evaluate("f=>f.checkValidity()")
+        page.locator(".cms-consent input").check()
+        assert page.locator("#lead-form").evaluate("f=>f.checkValidity()")
+        page.locator("#lead-form button").click()
+        expect(page.locator("#signature-preview-message")).to_be_visible()
+        assert not site.errors, site.errors
+        assert not [request for request in site.blocked if request[0] != "GET"], site.blocked
+    finally:
+        page.context.close()
+    # Ocultar la colección no debe dejar controles sin funcionar ni enlaces rotos.
+    subprocess.run(["node", "--input-type=module", "-e", """
+        import fs from 'node:fs';
+        import * as yaml from 'js-yaml';
+        import {parseEntry,serializeEntry} from './admin/content.mjs';
+        const name='editorial/configuracion/estructura.md';
+        const data=parseEntry(fs.readFileSync(name,'utf8'),yaml);
+        for(const p of data.inicio) if (['coleccion','historia','contacto','ubicaciones'].includes(p.id)) p.visible=false;
+        for(const p of data.proyecto) if (['galeria','recorrido','video'].includes(p.id)) p.visible=false;
+        data.pie=true;
+        fs.writeFileSync(name,serializeEntry(data,yaml));
+    """], cwd=source, check=True)
+    build(source, out, branch="borrador")
+    page = site.browser(browser)
+    try:
+        page.goto("https://mariauxi-staging.pages.dev/")
+        expect(page.locator("#coleccion, #proyectos, #contacto, #ubicaciones, #manifesto")).to_have_count(0)
+        expect(page.locator("#signature-pause")).to_be_visible()
+        expect(page.locator(".signature-intro .signature-primary")).to_have_attribute("href", re.compile("https://wa.me/.*"))
+        expect(page.locator('footer a[href="/oporto-tower/"]')).to_have_text("Oporto local")
+        assert not page.locator('a[href^="#"]').evaluate_all("a=>a.map(l=>l.hash.slice(1)).filter(id=>!document.getElementById(id))")
+        page.goto("https://mariauxi-staging.pages.dev/oporto-tower/")
+        expect(page.locator(".gallery,.vita-film,.oporto-tour")).to_have_count(0)
+        expect(page.locator(".back-link")).to_have_attribute("href", "/")
+        expect(page.locator(".private-gallery-facts a")).to_have_attribute("href", re.compile("https://wa.me/.*"))
+        assert not site.errors, site.errors
+        assert not [request for request in site.blocked if request[0] != "GET"], site.blocked
+        print("OK · vista privada sin acceso ni envíos, consentimiento, secciones ocultas y enlaces alternativos")
+    finally:
+        page.context.close()
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--site", type=Path)
     parser.add_argument("--screens", type=Path)
-    parser.add_argument("--only", choices=("desktop","mobile","public"))
+    parser.add_argument("--only", choices=("desktop","mobile","public","settings"))
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
         output = args.site or Path(tmp) / "site"
@@ -521,9 +796,12 @@ def main():
                 return check_mobile(browser, output, args.screens)
             if args.only == "desktop":
                 return check_admin(browser, output, args.screens)
+            if args.only == "settings":
+                return check_settings(browser, output, args.screens, tmp)
             desktop = check_admin(browser, output, args.screens)
             mobile = check_mobile(browser, output, args.screens)
             verify_build(browser, tmp, {**desktop.modified, **mobile.modified})
+            check_settings(browser, output, args.screens, tmp)
             public_pages(browser, output, args.screens)
         finally:
             browser.close()

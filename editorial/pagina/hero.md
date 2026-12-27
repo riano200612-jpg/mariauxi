@@ -1,4 +1,6 @@
 ---
+distintivo: PRIVATE COLLECTION
+lugar: CARTAGENA DE INDIAS
 video: /videos/Vita_Tower_Portada_Cierre_Luz_Dorada.mp4
 poster: /img/proyectos/vita-portada-luz-dorada.webp
 boton_link: '#coleccion'

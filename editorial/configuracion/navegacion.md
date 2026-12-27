@@ -1,4 +1,7 @@
 ---
+ciudad: Cartagena de Indias
+sello: Luxury Defined · Cartagena
+anio: '2026'
 en:
   nav_logo: Project Leader
   nav_projects: Projects

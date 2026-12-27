@@ -1,4 +1,4 @@
-{% set photos = project.photos %}
+{% set t = project.labels %}{% set photos = project.photos %}
 {% set captions = project.captions %}
 <!doctype html>
 <html lang="es-CO">
@@ -16,14 +16,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/vita-tower.css?v=signature3-20261211">
   <link rel="stylesheet" href="/css/private-gallery.css?v={% if project.visit %}collection-visits-nuo-video{% else %}vita-film-20261211{% endif %}">
-  <script src="/js/vita-tower.js" defer></script>
-  {% if project.visit %}<script src="/js/oporto-tour.js?v=collection-autoplay-20261213" defer></script>{% endif %}
-</head>
+{% if cms.detailShown.galeria %}  <script src="/js/vita-tower.js" defer></script>
+{% endif %}  {% if project.visit %}<script src="/js/oporto-tour.js?v=collection-autoplay-20261213" defer></script>{% endif %}
+{% if cms.style %}<style>{{ cms.style | safe }}</style>
+{% endif %}</head>
 <body>
   <header class="masthead">
     <div class="shell masthead-inner">
       <a class="wordmark" href="/">{{ cms.sitio.nombre_marca | escape }}</a>
-      <a class="back-link" href="/#{{ projectSlug }}"><span aria-hidden="true">←</span> Volver a proyectos</a>
+      <a class="back-link" href="/{% if cms.shown.coleccion %}#{{ projectSlug }}{% endif %}"><span aria-hidden="true">←</span> {{ t.volver | escape }}</a>
     </div>
   </header>
 
@@ -37,81 +38,15 @@
         <p>{{ project.descripcion | htmlText | safe }}</p>{% if project.mostrar_detalle and project.body %}
         <p>{{ project.body | htmlText | safe }}</p>{% endif %}{% if project.pdf %}
         <a class="brochure" href="{{ project.pdf | escape }}" target="_blank" rel="noopener noreferrer">
-          Ver catálogo digital <span aria-hidden="true">→</span>
+          {{ t.catalogo | escape }} <span aria-hidden="true">→</span>
         </a>{% endif %}
       </div>
     </div>
 
-    <div class="private-gallery-facts">{% for fact in project.facts %}<span>{{ fact | escape }}</span>{% endfor %}<span>{{ photos | length }} imágenes del proyecto</span><a href="/?proyecto={{ projectSlug | escape }}#contacto">Solicitar asesoría ↗</a></div>
-    <section class="gallery" aria-label="Galería de {{ project.title | escape }}">
-      <div class="gallery-track">
-        {% for photo in photos %}
-        <figure class="slide" id="foto-{{ loop.index }}" data-caption="{{ captions[loop.index0] | escape }}">
-          <img src="{{ photo | escape }}" alt="{{ captions[loop.index0] | escape }} de {{ project.title | escape }}" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
-        </figure>
-        {% endfor %}
-      </div>
-      <div class="gallery-bar">
-        <p class="caption" aria-live="polite">{{ captions[0] | escape }}</p>
-        <div class="gallery-controls" hidden>
-          <button type="button" data-step="-1"><span aria-hidden="true">←</span> Anterior</button>
-          <span class="counter" aria-live="polite">01 / {{ photos | length }}</span>
-          <button type="button" data-step="1">Siguiente <span aria-hidden="true">→</span></button>
-        </div>
-      </div>
-      <nav class="thumbs" aria-label="Elegir fotografía">
-        {% for photo in photos %}
-        <a href="#foto-{{ loop.index }}" aria-label="Foto {{ loop.index }}: {{ captions[loop.index0] | escape }}"{% if loop.first %} aria-current="true"{% endif %}>
-          <img src="{{ photo | escape }}" alt="" decoding="async">
-        </a>
-        {% endfor %}
-      </nav>
-    </section>
-    {% set visit = project.visit %}
-    {% if visit %}
-    <section class="oporto-tour" id="recorrido-360" aria-labelledby="oporto-tour-title">
-      <div class="oporto-tour-copy">
-        <p class="vita-film-kicker">{{ project.title | upper | escape }} · VISITA VIRTUAL</p>
-        <h2 id="oporto-tour-title">Entra en tu <em>próximo hogar.</em></h2>
-        <p>Explora los espacios del proyecto a tu ritmo mediante su recorrido virtual oficial.</p>
-        <a class="oporto-tour-advice" href="/?proyecto={{ projectSlug | escape }}#contacto">Solicitar asesoría privada ↗</a>
-      </div>
-      <div class="oporto-tour-experience">
-        <div class="oporto-tour-stage" id="oporto-tour-stage">
-          <img id="visit-poster" class="oporto-tour-poster" src="{{ visit.poster | escape }}" alt="{{ visit.posterLabel | escape }} de {{ project.title | escape }}" loading="lazy" decoding="async">
-          <button class="oporto-tour-start" id="oporto-tour-start" type="button" aria-controls="oporto-tour-viewer" aria-expanded="false" data-tour-url="{{ visit.source | escape }}" hidden><span class="oporto-tour-symbol" aria-hidden="true">360°</span><span>Iniciar recorrido 360°</span></button>
-          <div id="oporto-tour-viewer" hidden></div>
-        </div>
-        <div class="oporto-tour-tools"><button type="button" id="oporto-tour-close" hidden>Cerrar recorrido</button><a href="{{ visit.source | escape }}" target="_blank" rel="noopener noreferrer">Abrir recorrido en otra pestaña ↗</a></div>
-        <p class="oporto-tour-note" id="oporto-tour-status" role="status"></p>
-        <p class="oporto-tour-note">Recorrido oficial enlazado por la constructora, alojado en Panoee. Al mostrarse el recorrido, se conecta con ese servicio externo.</p>
-        <p class="oporto-tour-note">Representaciones digitales de referencia; confirma las características y condiciones de entrega con el asesor.{% if project.pdf %} <a href="{{ project.pdf | escape }}" target="_blank" rel="noopener noreferrer">Consultar catálogo digital ↗</a>{% endif %}</p>
-      </div>
-    </section>
-    {% endif %}
-    {% if project.film %}
-      {% set film = project.film %}
-    {% endif %}
-    {% if film %}
-    <section class="vita-film" id="{{ film.id }}" aria-labelledby="vita-film-title">
-      <div class="vita-film-copy">
-        <p class="vita-film-kicker">{{ project.title | upper | escape }} · {{ project.ciudad | upper | escape }}</p>
-        <h2 id="vita-film-title">Una mirada <em>al proyecto.</em></h2>
-        <p>Descubre {{ project.title | escape }} en su presentación audiovisual.</p>
-      </div>
-      <figure class="vita-film-media{% if film.portrait %} film-portrait{% endif %}">
-        <video controls playsinline preload="none" poster="{{ film.poster | escape }}" aria-label="Video publicitario de {{ project.title | escape }}">
-          <source src="{{ film.src | escape }}" type="{{ film.src | mediaMime }}">
-          Tu navegador no admite la reproducción de este video. <a href="{{ film.src | escape }}">Abrir video</a>.
-        </video>
-        <figcaption>Presentación publicitaria del proyecto{% if film.seconds %} · {{ film.seconds }} segundos{% endif %}</figcaption>
-      </figure>
-    </section>
-    {% endif %}
-  </main>
-  <footer class="shell footer">
+{% for parte in cms.partesFicha %}{% include parte %}{% endfor %}  </main>
+{% if cms.estructura.pie %}  <footer class="shell footer">
     <span>{{ cms.sitio.nombre_marca | escape }}</span>
-    <a href="/?proyecto={{ projectSlug | escape }}#contacto">Solicitar asesoría <span aria-hidden="true">→</span></a>
-  </footer>
+    <a href="{% if cms.shown.contacto %}/?proyecto={{ projectSlug | escape }}#contacto{% else %}{{ cms.wa | escape }}{% endif %}">{{ t.pie | escape }} <span aria-hidden="true">→</span></a>
+  </footer>{% endif %}
 </body>
 </html>

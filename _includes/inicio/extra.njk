@@ -1,0 +1,7 @@
+<section class="cms-extra" id="{{ bloque.id }}" aria-labelledby="{{ bloque.id }}-titulo">
+  {% if bloque.imagen %}<img src="{{ bloque.imagen | escape }}" alt="" loading="lazy" decoding="async">{% endif %}
+  <div>
+    <h2 class="sec-title" id="{{ bloque.id }}-titulo" data-i18n="{{ bloque.id }}-titulo">{{ bloque.titulo | htmlText | safe }}</h2>
+    <p data-i18n="{{ bloque.id }}-texto">{{ bloque.texto | htmlText | safe }}</p>
+  </div>
+</section>
