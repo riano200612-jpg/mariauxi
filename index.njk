@@ -1147,17 +1147,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="stylesheet" href="/css/carrusel.css?v=313e0e2">
   <link rel="stylesheet" href="/css/signature.css?v=signature3-20261211">
   <link rel="stylesheet" href="/css/private-collection.css?v=vita-film-20261211">
-</head>
+{% if cms.style %}<style>{{ cms.style | safe }}</style>
+{% endif %}</head>
 <body>
 {% if not signaturePreview %}<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T9XLKSQB" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>{% endif %}
-<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
-
+{% if cms.estructura.progreso %}<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+{% endif %}
 <nav class="signature-nav" aria-label="Principal">
-  <a href="#hero" class="nav-logo">{{ cms.sitio.nombre_marca | escape }} <em>·</em> <span data-i18n="nav_logo">{{ cms.es.nav_logo | htmlText | safe }}</span></a>
+  <a href="{% if cms.shown.hero %}#hero{% else %}/{% endif %}" class="nav-logo">{{ cms.sitio.nombre_marca | escape }} <em>·</em> <span data-i18n="nav_logo">{{ cms.es.nav_logo | htmlText | safe }}</span></a>
   <ul class="nav-links">
-    <li><a href="#coleccion" data-i18n="nav_projects">{{ cms.es.nav_projects | htmlText | safe }}</a></li>
-    <li><a href="#ubicaciones" data-i18n="nav_locations">{{ cms.es.nav_locations | htmlText | safe }}</a></li>
-    <li><a href="#contacto" data-i18n="nav_contact">{{ cms.es.nav_contact | htmlText | safe }}</a></li>
+{% if cms.shown.coleccion %}    <li><a href="#coleccion" data-i18n="nav_projects">{{ cms.es.nav_projects | htmlText | safe }}</a></li>
+{% endif %}{% if cms.shown.ubicaciones %}    <li><a href="#ubicaciones" data-i18n="nav_locations">{{ cms.es.nav_locations | htmlText | safe }}</a></li>
+{% endif %}    <li><a href="{{ cms.contactLink | escape }}" data-i18n="nav_contact">{{ cms.es.nav_contact | htmlText | safe }}</a></li>
     <li>
       <div class="lang-switcher">
         <button class="lang-btn active" data-lang="es" aria-label="Español">ES</button>
@@ -1181,211 +1182,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <button class="lang-btn" data-lang="en" aria-label="English">EN — English</button>
       </div>
     </li>
-    <li><a href="#coleccion" data-i18n="nav_projects">{{ cms.es.nav_projects | htmlText | safe }}</a></li>
-    <li><a href="#ubicaciones" data-i18n="nav_locations">{{ cms.es.nav_locations | htmlText | safe }}</a></li>
-    <li><a href="#contacto" data-i18n="nav_contact">{{ cms.es.nav_contact | htmlText | safe }}</a></li>
+{% if cms.shown.coleccion %}    <li><a href="#coleccion" data-i18n="nav_projects">{{ cms.es.nav_projects | htmlText | safe }}</a></li>
+{% endif %}{% if cms.shown.ubicaciones %}    <li><a href="#ubicaciones" data-i18n="nav_locations">{{ cms.es.nav_locations | htmlText | safe }}</a></li>
+{% endif %}    <li><a href="{{ cms.contactLink | escape }}" data-i18n="nav_contact">{{ cms.es.nav_contact | htmlText | safe }}</a></li>
     <li><a href="{{ cms.wa | escape }}" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
   </ul>
 </div>
 
-<section id="hero">
-  <div id="hero-video-bg" aria-hidden="true">
-    <video autoplay muted loop playsinline webkit-playsinline preload="auto" fetchpriority="high" poster="{{ cms.hero.poster | escape }}" style="pointer-events:none;">
-      <source src="{{ cms.hero.video | escape }}" type="{{ cms.hero.video | mediaMime }}">
-    </video>
-  </div>
-  <div class="signature-media-controls">
-  <button id="hero-sound-toggle" class="hero-sound" type="button" aria-pressed="false" hidden>
-    <span class="hero-sound-pill">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M11 5 6 9H2v6h4l5 4z"/>
-        <path class="sound-off" d="m16 9 6 6m0-6-6 6"/>
-        <path class="sound-waves" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>
-      </svg>
-      <span class="hero-sound-label">Activar sonido</span>
-    </span>
-  </button>
-  <button type="button" id="signature-pause" class="signature-pause" aria-label="Pausar video" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg></button>
-  </div>
-  <div class="hero-content">
-    <a href="{{ cms.hero.boton_link | escape }}" class="btn-outline signature-video-cta" data-i18n="signature_explore">{{ cms.es.signature_explore | htmlText | safe }}</a>
-  </div>
-</section>
-
-<section class="signature-intro" aria-labelledby="signature-title">
-  <p class="signature-kicker">PRIVATE COLLECTION <span aria-hidden="true">·</span> CARTAGENA DE INDIAS</p>
-  <h1 id="signature-title" data-i18n="signature_title">{{ cms.es.signature_title | htmlText | safe }}</h1>
-  <p class="signature-lead" data-i18n="signature_lead">{{ cms.es.signature_lead | htmlText | safe }}</p>
-  <div class="signature-actions"><a class="signature-primary" href="{{ cms.hero.boton_link | escape }}" data-i18n="signature_explore">{{ cms.es.signature_explore | htmlText | safe }}</a><a class="signature-secondary" href="#contacto" data-i18n="signature_advice">{{ cms.es.signature_advice | htmlText | safe }}</a></div>
-</section>
-
-<div class="private-proof"><span><strong>{{ cms.projects | length | padded }}</strong> <span data-i18n="pc_projects">{{ cms.es.pc_projects | htmlText | safe }}</span></span><span><strong>{{ cms.zones | length | padded }}</strong> <span data-i18n="pc_sectors">{{ cms.es.pc_sectors | htmlText | safe }}</span></span><span><strong>{{ cms.images | padded }}</strong> <span data-i18n="pc_images">{{ cms.es.pc_images | htmlText | safe }}</span></span></div>
-
-<section id="coleccion" class="signature-collection" aria-labelledby="collection-title">
-  <div class="signature-section-head"><p class="signature-kicker" data-i18n="signature_selection">{{ cms.es.signature_selection | htmlText | safe }}</p><h2 id="collection-title" data-i18n="signature_collection_title">{{ cms.es.signature_collection_title | htmlText | safe }}</h2><p data-i18n="signature_collection_lead">{{ cms.es.signature_collection_lead | htmlText | safe }}</p></div>
-  <div class="private-discovery"><label for="private-search" data-i18n="pc_search_label">{{ cms.es.pc_search_label | htmlText | safe }}</label><input id="private-search" type="search" placeholder="{{ cms.es.pc_search_placeholder | escape }}" data-i18n-placeholder="pc_search_placeholder" autocomplete="off"></div>
-  <div class="signature-filters" role="group" aria-label="Filtrar proyectos por sector" hidden>
-    <button type="button" data-sector="all" aria-pressed="true" data-i18n="signature_all">{{ cms.es.signature_all | htmlText | safe }}</button>{% for zone in cms.zones %}
-    <button type="button" data-sector="{{ zone.id | escape }}" aria-pressed="false">{{ zone.name | escape }}</button>{% endfor %}
-  </div>
-  <div class="signature-collection-meta"><p id="signature-filter-count" aria-live="polite"></p><button id="signature-saved-filter" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.8 8.6c0 4.2-8.8 9.2-8.8 9.2S3.2 12.8 3.2 8.6a4.6 4.6 0 0 1 8.8-1.8 4.6 4.6 0 0 1 8.8 1.8Z"/></svg><span data-i18n="signature_saved">{{ cms.es.signature_saved | htmlText | safe }}</span> <span id="signature-saved-count">0</span></button></div><p id="signature-empty" role="status" hidden data-i18n="signature_empty">{{ cms.es.signature_empty | htmlText | safe }}</p>
-  {% include "carrusel-inmobiliario.njk" %}
-  <a href="#proyectos" class="signature-secondary signature-details" data-i18n="signature_details">{{ cms.es.signature_details | htmlText | arrow | safe }}</a>
-</section>
-<script src="/js/carrusel.js?v=313e0e2"></script>
-
-<section id="manifesto">
-  <span class="tag reveal" data-i18n="manifesto_tag">{{ cms.es.manifesto_tag | htmlText | safe }}</span>
-  <div class="manifesto-foot reveal">
-    <p style="color: var(--rose);" data-i18n="manifesto_p1">{{ cms.es.manifesto_p1 | htmlText | safe }}</p>
-    <p data-i18n="manifesto_p2">{{ cms.es.manifesto_p2 | htmlText | safe }}</p>
-  </div>
-  <div class="manifesto-foot reveal" style="margin-top: 2rem;">
-    <p style="color: var(--rose); max-width: 100%; font-weight: 300;" data-i18n="manifesto_p3">{{ cms.es.manifesto_p3 | htmlText | safe }}</p>
-  </div>
-</section>
-
-
-
-
-{% if cms.destacado.visible %}<section id="oporto">
-  <div class="sec-head reveal">
-    <h2 class="sec-title" data-i18n="oporto_title">{{ cms.es.oporto_title | htmlText | safe }}</h2>
-    <span style="font-size:var(--size-xs);letter-spacing:.28em;text-transform:uppercase;color:var(--rose-lt);" data-i18n="oporto_badge">{{ cms.es.oporto_badge | htmlText | safe }}</span>
-  </div>
-  <div class="oporto-grid">
-    <div class="reveal" style="display:flex;justify-content:center;">
-      <div class="video-phone">
-        <video loop playsinline preload="none" muted poster="{{ cms.destacado.poster | relativeAsset }}">
-          {% if cms.destacado.video == "/videos/video3-1.mp4" %}<source src="/videos/video3-1.webm" type="video/webm">
-          {% endif %}<source src="{{ cms.destacado.video | escape }}" type="{{ cms.destacado.video | mediaMime }}">
-        </video>
-        <button type="button" class="video-sound-btn" aria-label="Activar sonido" aria-pressed="false"></button>
-        <div class="video-badge" data-i18n="oporto_available">{{ cms.es.oporto_available | htmlText | safe }}</div>
-      </div>
-    </div>
-    <div class="reveal d2">
-      <span class="tag" style="margin-bottom:1.4rem;" data-i18n="oporto_new_dev">{{ cms.es.oporto_new_dev | htmlText | safe }}</span>
-      <p style="font-family:var(--f-serif);font-size:clamp(1.4rem,2.2vw,2rem);font-weight:300;line-height:1.3;margin-bottom:1.8rem;color:#D7BE82;" data-i18n="oporto_subtitle">
-        {{ cms.es.oporto_subtitle | htmlText("oporto_subtitle") | safe }}
-      </p>
-      <p style="font-size:var(--size-sm);line-height:1.85;color:var(--text-lt);margin-bottom:2.2rem;" data-i18n="oporto_desc">{{ cms.es.oporto_desc | htmlText | safe }}</p>
-      <a href="{{ cms.wa | escape }}" target="_blank" rel="noopener noreferrer" class="btn-p" data-track="whatsapp_click" data-project="oporto" data-i18n="oporto_cta">{{ cms.es.oporto_cta | htmlText | safe }}</a>
-    </div>
-  </div>
-</section>
-
-{% endif %}<div class="mari-section">
-  <div class="mari-grid">
-    <div>
-      <span class="tag reveal" data-i18n="mari_tag">{{ cms.es.mari_tag | htmlText | safe }}</span>
-      <h2 class="sec-title reveal" style="margin-bottom:1.4rem;" data-i18n="mari_title">{{ cms.es.mari_title | htmlText | safe }}</h2>
-      <p class="reveal" style="font-size:var(--size-sm);line-height:1.85;color:var(--text-lt);max-width:400px;" data-i18n="mari_desc">{{ cms.es.mari_desc | htmlText | safe }}</p>
-    </div>
-    <div class="reveal" style="display:flex;justify-content:center;">
-      <div class="video-phone">
-        <video loop playsinline preload="none" muted poster="{{ cms.historia.poster | relativeAsset }}">
-          {% if cms.historia.video == "/videos/mari.mp4" %}<source src="/videos/mari.webm" type="video/webm">
-          {% endif %}<source src="{{ cms.historia.video | escape }}" type="{{ cms.historia.video | mediaMime }}">
-        </video>
-        <button type="button" class="video-sound-btn" aria-label="Activar sonido" aria-pressed="false"></button>
-        <div style="position:absolute;top:1rem;left:1rem;right:1rem;display:flex;justify-content:space-between;align-items:center;pointer-events:none;">
-          <div style="background:rgba(255,255,255,0.05);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.1);padding:.25rem .7rem;">
-            <span style="font-size:0.6rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,0.9);" data-i18n="mari_discover">{{ cms.es.mari_discover | htmlText | safe }}</span>
-          </div>
-          <div style="background:rgba(16,63,110,0.15);backdrop-filter:blur(8px);border:1px solid rgba(16,63,110,0.2);padding:.25rem .7rem;">
-            <span style="font-family:var(--f-serif);font-size:0.9rem;font-style:italic;font-weight:300;color:rgba(255,255,255,0.95);">Cartagena</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<section id="proyectos" class="private-compare" aria-labelledby="private-compare-title">
-  <p class="signature-kicker" data-i18n="pc_compare_tag">{{ cms.es.pc_compare_tag | htmlText | safe }}</p>
-  <h2 class="sec-title" id="private-compare-title" data-i18n="pc_compare_title">{{ cms.es.pc_compare_title | htmlText | safe }}</h2>
-  <p data-i18n="pc_compare_intro">{{ cms.es.pc_compare_intro | htmlText | safe }}</p>
-  <div id="private-compare-options" class="private-compare-options" hidden></div>
-  <p id="private-compare-message" role="status"></p>
-  <div id="private-compare-results" class="private-compare-results"></div>
-  <a class="signature-primary" href="#contacto" id="private-compare-contact" data-i18n="signature_advice">{{ cms.es.signature_advice | htmlText | safe }}</a>
-</section>
-
-<div class="quote-divider reveal">
-  <blockquote data-i18n="quote_text">{{ cms.es.quote_text | htmlText | spaced | safe }}</blockquote>
-  <span class="quote-src">{{ cms.sitio.nombre_marca | escape }} · <span data-i18n="quote_src">{{ cms.es.quote_src | htmlText | safe }}</span></span>
-</div>
-
-
-
-<section id="contacto">
-  <span class="tag reveal" style="text-align:center;" data-i18n="contact_tag">{{ cms.es.contact_tag | htmlText | safe }}</span>
-  <h2 class="sec-title reveal" style="text-align:center; margin-bottom:3rem; color:#D7BE82;" data-i18n="contact_title">{{ cms.es.contact_title | htmlText | safe }}</h2>
-
-  <div class="urgencia reveal">
-    <strong data-i18n="contact_urgency_title">{{ cms.es.contact_urgency_title | htmlText | safe }}</strong>
-    <span data-i18n="contact_urgency_desc">{{ cms.es.contact_urgency_desc | htmlText | safe }}</span>
-  </div>
-
-  <div class="private-concierge"><label for="private-purpose" data-i18n="pc_purpose">{{ cms.es.pc_purpose | htmlText | safe }}</label><select id="private-purpose"><option value="comprar" data-i18n="form_interest_buy">{{ cms.es.form_interest_buy | htmlText | safe }}</option><option value="invertir" data-i18n="form_interest_invest">{{ cms.es.form_interest_invest | htmlText | safe }}</option><option value="informacion" data-i18n="form_interest_info">{{ cms.es.form_interest_info | htmlText | safe }}</option></select><a id="private-whatsapp" class="signature-secondary" href="https://wa.me/{{ cms.contacto.whatsapp }}" target="_blank" rel="noopener noreferrer" data-i18n="pc_whatsapp">{{ cms.es.pc_whatsapp | htmlText | safe }}</a></div>
-  <form id="lead-form" action="{% if signaturePreview %}/#contacto{% else %}https://formspree.io/f/xgoqdogn{% endif %}" method="POST" class="reveal">
-    <div style="display:flex; flex-direction:column; gap:1.2rem;">
-      <label for="nombre" class="sr-only" data-i18n="form_name_label">{{ cms.es.form_name_label | htmlText | safe }}</label>
-      <input type="text" id="nombre" name="nombre" placeholder="{{ cms.es.form_name_ph | escape }}" data-i18n-placeholder="form_name_ph" required autocomplete="name">
-
-      <label for="email" class="sr-only" data-i18n="form_email_label">{{ cms.es.form_email_label | htmlText | safe }}</label>
-      <input type="email" id="email" name="email" placeholder="{{ cms.es.form_email_ph | escape }}" data-i18n-placeholder="form_email_ph" required autocomplete="email">
-
-      <label for="telefono" class="sr-only" data-i18n="form_phone_label">{{ cms.es.form_phone_label | htmlText | safe }}</label>
-      <input type="tel" id="telefono" name="telefono" placeholder="{{ cms.es.form_phone_ph | escape }}" data-i18n-placeholder="form_phone_ph" autocomplete="tel">
-
-      <label for="interes" class="sr-only" data-i18n="form_interest_label">{{ cms.es.form_interest_label | htmlText | safe }}</label>
-      <select id="interes" name="interes" aria-label="¿Qué le interesa?">
-        <option value="" data-i18n="form_interest_default">{{ cms.es.form_interest_default | htmlText | safe }}</option>
-        <option value="comprar" data-i18n="form_interest_buy">{{ cms.es.form_interest_buy | htmlText | safe }}</option>
-        <option value="invertir" data-i18n="form_interest_invest">{{ cms.es.form_interest_invest | htmlText | safe }}</option>
-        <option value="informacion" data-i18n="form_interest_info">{{ cms.es.form_interest_info | htmlText | safe }}</option>
-      </select>
-
-      <label for="proyecto" class="sr-only" data-i18n="form_project_label">{{ cms.es.form_project_label | htmlText | safe }}</label>
-      <select id="proyecto" name="proyecto" aria-label="Proyecto de interés">
-        <option value="" data-i18n="form_project_default">{{ cms.es.form_project_default | htmlText | safe }}</option>{% for p in cms.projects %}
-        <option value="{{ p.inquiry }}">{{ p.optionTitle | escape }}</option>{% endfor %}
-      </select>
-
-      <label for="mensaje" class="sr-only" data-i18n="form_message_label">{{ cms.es.form_message_label | htmlText | safe }}</label>
-      <textarea id="mensaje" name="mensaje" placeholder="{{ cms.es.form_message_ph | escape }}" data-i18n-placeholder="form_message_ph" rows="3"></textarea>
-
-      <button type="submit" class="btn-p" style="margin-top: 0.5rem; padding: 1.1rem;" data-i18n="form_submit">{{ cms.es.form_submit | htmlText | safe }}</button>
-    </div>
-  </form>
-  <p id="signature-preview-message" role="status" hidden>Vista de prueba: no se envió ninguna solicitud comercial.</p>
-
-  </section>
-
-<section id="ubicaciones">
-  <div class="ubic-inner">
-    <div>
-      <span class="tag reveal" data-i18n="ubic_tag">{{ cms.es.ubic_tag | htmlText | safe }}</span>
-      <h2 class="sec-title reveal" data-i18n="ubic_title">{{ cms.es.ubic_title | htmlText | safe }}</h2>
-      <ul class="zones private-zones">{% for zone in cms.zonesByCount %}
-<li><a class="zone" href="#coleccion" data-zone-filter="{{ zone.id | escape }}"><span class="zone-nm">{{ zone.name | escape }}</span><span class="zone-ct">{{ zone.count }} {% if zone.count == 1 %}<span data-i18n="pc_project_lower">{{ cms.es.pc_project_lower | htmlText | safe }}</span>{% else %}<span data-i18n="pc_projects_lower">{{ cms.es.pc_projects_lower | htmlText | safe }}</span>{% endif %} ↗</span></a></li>{% endfor %}
-</ul>
-    </div>
-    <div class="map-art reveal d2">
-      <iframe
-        src="{{ cms.ubicaciones.mapa_embed | escape }}"
-        title="Mapa de Cartagena de Indias"
-        allowfullscreen
-        loading="lazy"
-        fetchpriority="low"
-        referrerpolicy="no-referrer-when-downgrade"></iframe>
-    </div>
-  </div>
-</section>
-
-<footer>
+{% for bloque in cms.inicio %}{% include bloque.plantilla %}
+{% endfor %}{% if cms.estructura.pie %}<footer>
   <div class="ft-grid">
     <div>
       <div class="ft-brand">{{ cms.sitio.nombre_marca | escape }} <em>· <span data-i18n="nav_logo">{{ cms.es.nav_logo | htmlText | safe }}</span></em></div>
@@ -1406,27 +1211,27 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <div>
       <p class="ft-col-t" data-i18n="footer_company">{{ cms.es.footer_company | htmlText | safe }}</p>
       <ul class="ft-links">
-        <li><a href="#manifesto" data-i18n="footer_history">{{ cms.es.footer_history | htmlText | safe }}</a></li>
-        <li><a href="#manifesto" data-i18n="footer_philosophy">{{ cms.es.footer_philosophy | htmlText | safe }}</a></li>
-        <li><a href="#contacto" data-i18n="footer_alliances">{{ cms.es.footer_alliances | htmlText | safe }}</a></li>
+{% if cms.shown.historia %}        <li><a href="#manifesto" data-i18n="footer_history">{{ cms.es.footer_history | htmlText | safe }}</a></li>
+{% endif %}{% if cms.shown.historia %}        <li><a href="#manifesto" data-i18n="footer_philosophy">{{ cms.es.footer_philosophy | htmlText | safe }}</a></li>
+{% endif %}        <li><a href="{{ cms.contactLink | escape }}" data-i18n="footer_alliances">{{ cms.es.footer_alliances | htmlText | safe }}</a></li>
       </ul>
     </div>
     <div>
       <p class="ft-col-t" data-i18n="nav_contact">{{ cms.es.nav_contact | htmlText | safe }}</p>
       <ul class="ft-links">
-        <li><a href="#ubicaciones">Cartagena de Indias</a></li>
-        <li><a href="tel:+{{ cms.contacto.telefono | escape }}" data-track="phone_click">{{ cms.phone | escape }}</a></li>
+{% if cms.shown.ubicaciones %}        <li><a href="#ubicaciones">{{ cms.navegacion.ciudad | escape }}</a></li>
+{% endif %}        <li><a href="tel:+{{ cms.contacto.telefono | escape }}" data-track="phone_click">{{ cms.phone | escape }}</a></li>
         <li><a href="mailto:{{ cms.contacto.email | escape }}" data-track="email_click">{{ cms.contacto.email | escape }}</a></li>
       </ul>
     </div>
   </div>
   <div class="ft-bottom">
-    <p class="ft-copy">© 2026 {{ cms.sitio.nombre_marca | escape }}. <span data-i18n="footer_rights">{{ cms.es.footer_rights | htmlText | safe }}</span></p>
-    <div class="ft-badge">Luxury Defined · Cartagena</div>
+    <p class="ft-copy">© {{ cms.navegacion.anio | escape }} {{ cms.sitio.nombre_marca | escape }}. <span data-i18n="footer_rights">{{ cms.es.footer_rights | htmlText | safe }}</span></p>
+    <div class="ft-badge">{{ cms.navegacion.sello | escape }}</div>
   </div>
-</footer>
+</footer>{% endif %}
 
-<a href="{{ cms.wa | escape }}"
+{% if cms.estructura.whatsapp %}<a href="{{ cms.wa | escape }}"
    class="whatsapp-float"
    target="_blank"
    rel="noopener noreferrer"
@@ -1436,12 +1241,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <svg viewBox="0 0 32 32" width="22" height="22" fill="currentColor" aria-hidden="true">
     <path d="M19.11 17.42c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.28-.47-2.43-1.49-.9-.8-1.5-1.8-1.67-2.1-.18-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.08-.8.37-.27.3-1.05 1.02-1.05 2.5 0 1.47 1.08 2.9 1.23 3.1.15.2 2.12 3.24 5.14 4.55.72.31 1.28.5 1.72.64.72.23 1.38.2 1.9.12.58-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.08-.12-.28-.2-.58-.35z"/>
   </svg>
-</a>
+</a>{% endif %}
 
 <script>
 const translations = {
   es: {
-{% for p in cms.projects %}    {{ p.descriptionKey }}: {{ cms.es[p.descriptionKey] | htmlText | jsText | safe }},
+{% for bloque in cms.extras %}    "{{ bloque.id }}-titulo": {{ bloque.titulo | htmlText | jsText | safe }},
+    "{{ bloque.id }}-texto": {{ bloque.texto | htmlText | jsText | safe }},
+{% endfor %}{% if cms.shown.contacto and cms.envios.activo and cms.envios.consentimiento %}    form_agree: {{ cms.envios.aviso | htmlText | jsText | safe }},
+{% endif %}{% for p in cms.projects %}    {{ p.descriptionKey }}: {{ cms.es[p.descriptionKey] | htmlText | jsText | safe }},
 {% endfor %}    pc_search_label: {{ cms.es.pc_search_label | htmlText | jsText | safe }},
     pc_search_placeholder: {{ cms.es.pc_search_placeholder | jsText | safe }},
     pc_compare_tag: {{ cms.es.pc_compare_tag | htmlText | jsText | safe }},
@@ -1570,7 +1378,10 @@ const translations = {
   },
 
   en: {
-{% for p in cms.projects %}    {{ p.descriptionKey }}: {{ cms.en[p.descriptionKey] | htmlText | jsText | safe }},
+{% for bloque in cms.extras %}    "{{ bloque.id }}-titulo": {{ bloque.titulo_en | htmlText | jsText | safe }},
+    "{{ bloque.id }}-texto": {{ bloque.texto_en | htmlText | jsText | safe }},
+{% endfor %}{% if cms.shown.contacto and cms.envios.activo and cms.envios.consentimiento %}    form_agree: {{ cms.envios.aviso_en | htmlText | jsText | safe }},
+{% endif %}{% for p in cms.projects %}    {{ p.descriptionKey }}: {{ cms.en[p.descriptionKey] | htmlText | jsText | safe }},
 {% endfor %}    pc_search_label: {{ cms.en.pc_search_label | htmlText | jsText | safe }},
     pc_search_placeholder: {{ cms.en.pc_search_placeholder | jsText | safe }},
     pc_compare_tag: {{ cms.en.pc_compare_tag | htmlText | jsText | safe }},
@@ -1990,8 +1801,8 @@ if (leadForm) {
     }
     trackEvent('generate_lead', {
       form_type: 'contacto',
-      project: this.proyecto.value,
-      interes: this.interes.value
+      project: {% if cms.modes.proyecto == "oculto" %}''{% else %}this.proyecto.value{% endif %},
+      interes: {% if cms.modes.interes == "oculto" %}''{% else %}this.interes.value{% endif %}
     });
   });
 }

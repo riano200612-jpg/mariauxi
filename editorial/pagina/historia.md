@@ -1,4 +1,5 @@
 ---
+ciudad: Cartagena
 video: /videos/mari.mp4
 poster: /img/poster-mari.webp
 en:

@@ -1,0 +1,23 @@
+<section id="hero">
+  <div id="hero-video-bg" aria-hidden="true">
+    <video autoplay muted loop playsinline webkit-playsinline preload="auto" fetchpriority="high" poster="{{ cms.hero.poster | escape }}" style="pointer-events:none;">
+      <source src="{{ cms.hero.video | escape }}" type="{{ cms.hero.video | mediaMime }}">
+    </video>
+  </div>
+  <div class="signature-media-controls">
+  <button id="hero-sound-toggle" class="hero-sound" type="button" aria-pressed="false" hidden>
+    <span class="hero-sound-pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5 6 9H2v6h4l5 4z"/>
+        <path class="sound-off" d="m16 9 6 6m0-6-6 6"/>
+        <path class="sound-waves" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>
+      </svg>
+      <span class="hero-sound-label">Activar sonido</span>
+    </span>
+  </button>
+  <button type="button" id="signature-pause" class="signature-pause" aria-label="Pausar video" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg></button>
+  </div>
+  <div class="hero-content">
+    <a href="{{ cms.heroLink | escape }}" class="btn-outline signature-video-cta" data-i18n="signature_explore">{{ cms.es.signature_explore | htmlText | safe }}</a>
+  </div>
+</section>

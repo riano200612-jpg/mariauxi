@@ -1,0 +1,12 @@
+<section id="coleccion" class="signature-collection" aria-labelledby="collection-title">
+  <div class="signature-section-head"><p class="signature-kicker" data-i18n="signature_selection">{{ cms.es.signature_selection | htmlText | safe }}</p><h2 id="collection-title" data-i18n="signature_collection_title">{{ cms.es.signature_collection_title | htmlText | safe }}</h2><p data-i18n="signature_collection_lead">{{ cms.es.signature_collection_lead | htmlText | safe }}</p></div>
+  <div class="private-discovery"><label for="private-search" data-i18n="pc_search_label">{{ cms.es.pc_search_label | htmlText | safe }}</label><input id="private-search" type="search" placeholder="{{ cms.es.pc_search_placeholder | escape }}" data-i18n-placeholder="pc_search_placeholder" autocomplete="off"></div>
+  <div class="signature-filters" role="group" aria-label="Filtrar proyectos por sector" hidden>
+    <button type="button" data-sector="all" aria-pressed="true" data-i18n="signature_all">{{ cms.es.signature_all | htmlText | safe }}</button>{% for zone in cms.zones %}
+    <button type="button" data-sector="{{ zone.id | escape }}" aria-pressed="false">{{ zone.name | escape }}</button>{% endfor %}
+  </div>
+  <div class="signature-collection-meta"><p id="signature-filter-count" aria-live="polite"></p><button id="signature-saved-filter" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.8 8.6c0 4.2-8.8 9.2-8.8 9.2S3.2 12.8 3.2 8.6a4.6 4.6 0 0 1 8.8-1.8 4.6 4.6 0 0 1 8.8 1.8Z"/></svg><span data-i18n="signature_saved">{{ cms.es.signature_saved | htmlText | safe }}</span> <span id="signature-saved-count">0</span></button></div><p id="signature-empty" role="status" hidden data-i18n="signature_empty">{{ cms.es.signature_empty | htmlText | safe }}</p>
+  {% include "carrusel-inmobiliario.njk" %}
+{% if cms.shown.comparador %}  <a href="#proyectos" class="signature-secondary signature-details" data-i18n="signature_details">{{ cms.es.signature_details | htmlText | arrow | safe }}</a>
+{% endif %}</section>
+<script src="/js/carrusel.js?v=313e0e2"></script>

@@ -5,7 +5,7 @@
 <div class="lux-projects-section"><div class="lux-projects-grid">
 {% for p in cms.projects %}    <article id="{{ p.slug }}" data-sector="{{ p.zone | escape }}" class="lux-project-card" data-title="{{ p.title | escape }}">
       <div class="signature-property-media">
-        <a class="signature-property-photo" href="/{{ p.slug }}/" aria-label="Galería de {{ p.title | escape }}"><img src="{{ p.cover | escape }}" alt="{{ p.title | escape }} — {{ p.sector | escape }}" loading="lazy" decoding="async"></a>
+        <a class="signature-property-photo" href="/{{ p.slug }}/" aria-label="{{ p.labels.galeria | escape }}"><img src="{{ p.cover | escape }}" alt="{{ p.title | escape }} — {{ p.sector | escape }}" loading="lazy" decoding="async"></a>
         <button type="button" class="signature-save" data-save="{{ p.slug }}" aria-label="Guardar {{ p.title | escape }}" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.8 8.6c0 4.2-8.8 9.2-8.8 9.2S3.2 12.8 3.2 8.6a4.6 4.6 0 0 1 8.8-1.8 4.6 4.6 0 0 1 8.8 1.8Z"/></svg></button>
       </div>
       <div class="signature-property-content">
@@ -18,7 +18,7 @@
           <a class="signature-property-link vita-film-link" href="/{{ p.slug }}/#recorrido-360"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span data-i18n="oporto_tour_label">{{ cms.es.oporto_tour_label | htmlText | safe }}</span></a>{% endif %}{% if p.film %}
           <a class="signature-property-link vita-film-link" href="/{{ p.slug }}/#{{ p.film.id }}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></svg><span data-i18n="vita_video_label">{{ cms.es.vita_video_label | htmlText | safe }}</span></a>{% endif %}{% if p.pdf %}
           <a class="signature-property-link" href="{{ p.pdf | escape }}" target="_blank" rel="noopener noreferrer"><span data-i18n="signature_book">{{ cms.es.signature_book | htmlText | safe }}</span></a>{% endif %}
-          <a class="signature-property-link" href="#contacto" data-inquire="{{ p.inquiry }}"><span data-i18n="signature_inquire">{{ cms.es.signature_inquire | htmlText | safe }}</span></a>
+          <a class="signature-property-link" href="{{ cms.contactLink | escape }}" data-inquire="{{ p.inquiry }}"><span data-i18n="signature_inquire">{{ cms.es.signature_inquire | htmlText | safe }}</span></a>
         </div>
       </div>
     </article>{% if not loop.last %}

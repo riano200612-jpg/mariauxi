@@ -1,5 +1,22 @@
 # Panel editorial de María Auxi
 
+## Probar una copia privada
+
+El archivo **Mariauxi-CMS-local.html** funciona de manera independiente. Descárgalo y ábrelo en un navegador actualizado. No hace falta una cuenta. Para generar otra copia desde este código, usa Node 22 o superior, instala las dependencias con `npm ci` y ejecuta `npm run demo:local -- ../Mariauxi-CMS-local.html`. Guarda el archivo fuera del repositorio para que quede fuera de la web.
+
+1. Elige **Personalizar** o entra en **Páginas** y **Proyectos** para editar un contenido.
+2. Selecciona **Vista local**. Puedes revisar la portada en español e inglés, elegir una ficha y probar el ancho de móvil. La copia incluye las fotos y muestra portadas en lugar de reproducir los videos originales. Los PDF originales figuran como referencias. Los mapas, recorridos externos y envíos están desactivados. La tipografía depende de las fuentes instaladas.
+3. En **Revisar cambios**, corrige los avisos y pulsa **Descargar borrador**. Se genera otro HTML editable con los cambios y los archivos que hayas añadido. Consérvalo en privado. La copia descargada toma esos cambios como punto de partida.
+
+La copia local no se sincroniza con GitHub ni con mariauxi.com. El archivo se puede probar con `python3 tests/offline.py --file ../Mariauxi-CMS-local.html`. La prueba carga sus bytes en un navegador sin red y comprueba también la reapertura de un borrador.
+
+## Personalizar
+
+- **Diseño** permite elegir una paleta o cuatro colores, tipografías, tamaño, separación, altura y encuadre de la portada, número de columnas y acabado de las tarjetas. Cada color de texto debe alcanzar una relación de contraste de al menos 4,5 a 1 con el fondo. Las columnas se aplican en escritorio.
+- **Estructura** permite mover y ocultar los once bloques de inicio y los cuatro de las fichas. Se pueden añadir hasta ocho secciones con título y cuerpo en ambos idiomas e imagen opcional. Las flechas mueven las secciones. Desmarcar una casilla conserva su contenido. Ocultar la colección también oculta el comparador. Ocultar Contacto dirige las consultas a WhatsApp. El título y la descripción de cada ficha se conservan.
+- **Textos de las fichas** permite editar etiquetas, botones, descripciones accesibles, textos de los recorridos y videos. En **Proyectos**, los campos de **Textos propios de esta ficha** tienen prioridad. Vaciar uno restablece la versión común. Las variables `{proyecto}`, `{ciudad}`, `{sector}` y `{foto}` se sustituyen al generar cada ficha. La última corresponde al pie de la imagen.
+- **Envío de consultas** configura el identificador público de Formspree, el asunto, la protección antispam, la consulta rápida de WhatsApp, el orden de los seis campos y la aceptación obligatoria en ambos idiomas. Para recibir consultas debe exigirse al menos el correo o el teléfono. El correo receptor se configura y verifica en Formspree. Usa únicamente el identificador público del formulario. El correo visible de la página se edita por separado en **Páginas** → **Contacto**.
+
 ## Publicar desde el navegador
 
 1. Abre [el panel de Mariauxi](https://mariauxi.com/admin/) y entra con una cuenta de GitHub que tenga permiso de escritura en `riano200612-jpg/mariauxi`. Permite la ventana emergente de GitHub.
@@ -15,8 +32,8 @@ El repositorio es público. Los archivos publicados, incluso los de fichas ocult
 
 - El editor de `admin/` se incluye en la compilación de `main`. La sesión se inicia solo en la ventana principal de `https://mariauxi.com`. Las ramas de prueba generan una página de administración inactiva.
 - La autorización utiliza el Worker existente `mariauxi-oauth`, su origen de retorno configurado y el permiso de GitHub `public_repo`. El panel verifica la cuenta y su permiso de escritura. La credencial se conserva en memoria hasta cerrar o recargar la pestaña.
-- `editorial/` contiene las nueve secciones de la web y las fichas en Markdown con cabecera YAML. Es la fuente de las páginas generadas. `contenido/`, el índice antiguo y los datos históricos se conservan para mantener las rutas públicas existentes. La documentación original de Decap que figura en la web describe la versión anterior.
-- `admin/schema.mjs` define los campos y `admin/content.mjs` comparte las validaciones del navegador y de Eleventy. `lib/site.mjs` prepara las fichas y las traducciones. `lib/editorial.cjs` genera los recursos del panel, los enlaces del mapa del sitio y los datos de contacto y recorridos de los scripts públicos.
+- `editorial/` contiene las nueve secciones de contenido, los cuatro documentos de personalización y las fichas en Markdown con cabecera YAML. `contenido/` y los datos históricos se conservan para mantener las rutas existentes. La documentación original de Decap que figura en la web describe la versión anterior.
+- `admin/schema.mjs` y `admin/options.mjs` definen los campos. El navegador y Eleventy comparten la validación de `admin/content.mjs`. `lib/site.mjs` lee los archivos y `lib/model.mjs` prepara datos, rutas y traducciones. Las plantillas de `_includes/inicio/` y `_includes/ficha/` se reutilizan en la copia local. La integración de publicación permanece en el cliente de GitHub y se excluye de la copia privada.
 - El panel guarda solo las fichas modificadas y sus archivos nuevos en `img/uploads/`. Crea una versión basada en la revisión leída y pide un avance de `main` sin forzar. Si otra persona publicó primero, vuelve a entrar y compara tu borrador con la versión nueva antes de continuar.
 - `/admin/version.json` identifica el despliegue activo por la variable reservada `CF_PAGES_COMMIT_SHA` de Pages. Las cabeceras adicionales de `lib/admin-headers` se limitan a `/admin/*`.
 

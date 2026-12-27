@@ -1,5 +1,4 @@
 ---
-visible: true
 video: /videos/video3-1.mp4
 poster: /img/poster-oporto.webp
 en:

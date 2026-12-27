@@ -1,0 +1,10 @@
+html * { scroll-behavior:auto!important; }
+.reveal, .reveal.visible { opacity:1!important; visibility:visible!important; transform:none!important; }
+[data-route] { cursor:pointer; }
+a[aria-disabled=true] { cursor:default; }
+.video-sound-btn, .signature-media-controls, .menu-toggle, .nav-links .lang-btn, .lang-switcher, .hamburger { display:none!important; }
+.offline-map { display:grid; place-content:center; min-height:220px; background:var(--cream2); border:1px solid var(--border); border-radius:8px; color:var(--text); padding:2rem; }
+#lead-form :disabled { opacity:.9; }
+#lead-form button, .private-concierge select { cursor:default; pointer-events:none; }
+.gallery-track { scroll-snap-type:x mandatory; }
+@media(prefers-reduced-motion:reduce) { * { animation:none!important; } }

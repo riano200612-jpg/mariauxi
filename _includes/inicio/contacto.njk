@@ -1,0 +1,47 @@
+<section id="contacto">
+  <span class="tag reveal" style="text-align:center;" data-i18n="contact_tag">{{ cms.es.contact_tag | htmlText | safe }}</span>
+  <h2 class="sec-title reveal" style="text-align:center; margin-bottom:3rem; color:#D7BE82;" data-i18n="contact_title">{{ cms.es.contact_title | htmlText | safe }}</h2>
+
+  <div class="urgencia reveal">
+    <strong data-i18n="contact_urgency_title">{{ cms.es.contact_urgency_title | htmlText | safe }}</strong>
+    <span data-i18n="contact_urgency_desc">{{ cms.es.contact_urgency_desc | htmlText | safe }}</span>
+  </div>
+
+{% if cms.envios.whatsapp %}  <div class="private-concierge"><label for="private-purpose" data-i18n="pc_purpose">{{ cms.es.pc_purpose | htmlText | safe }}</label><select id="private-purpose"><option value="comprar" data-i18n="form_interest_buy">{{ cms.es.form_interest_buy | htmlText | safe }}</option><option value="invertir" data-i18n="form_interest_invest">{{ cms.es.form_interest_invest | htmlText | safe }}</option><option value="informacion" data-i18n="form_interest_info">{{ cms.es.form_interest_info | htmlText | safe }}</option></select><a id="private-whatsapp" class="signature-secondary" href="https://wa.me/{{ cms.contacto.whatsapp }}" target="_blank" rel="noopener noreferrer" data-i18n="pc_whatsapp">{{ cms.es.pc_whatsapp | htmlText | safe }}</a></div>
+{% endif %}{% if cms.envios.activo %}  <form id="lead-form" action="{% if signaturePreview %}/#contacto{% else %}https://formspree.io/f/{{ cms.envios.formspree | escape }}{% endif %}" method="POST" class="reveal">
+    <div style="display:flex; flex-direction:column; gap:1.2rem;">
+{% if cms.envios.asunto %}      <input type="hidden" name="_subject" value="{{ cms.envios.asunto | escape }}">
+{% endif %}{% if cms.envios.antispam %}      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+{% endif %}{% for campo in cms.envios.campos %}{% if campo.modo != "oculto" %}{% if campo.id == "nombre" %}      <label for="nombre" class="sr-only" data-i18n="form_name_label">{{ cms.es.form_name_label | htmlText | safe }}</label>
+      <input type="text" id="nombre" name="nombre" placeholder="{{ cms.es.form_name_ph | escape }}" data-i18n-placeholder="form_name_ph"{% if campo.modo == "obligatorio" %} required{% endif %} autocomplete="name">
+
+{% endif %}{% if campo.id == "email" %}      <label for="email" class="sr-only" data-i18n="form_email_label">{{ cms.es.form_email_label | htmlText | safe }}</label>
+      <input type="email" id="email" name="email" placeholder="{{ cms.es.form_email_ph | escape }}" data-i18n-placeholder="form_email_ph"{% if campo.modo == "obligatorio" %} required{% endif %} autocomplete="email">
+
+{% endif %}{% if campo.id == "telefono" %}      <label for="telefono" class="sr-only" data-i18n="form_phone_label">{{ cms.es.form_phone_label | htmlText | safe }}</label>
+      <input type="tel" id="telefono" name="telefono" placeholder="{{ cms.es.form_phone_ph | escape }}" data-i18n-placeholder="form_phone_ph"{% if campo.modo == "obligatorio" %} required{% endif %} autocomplete="tel">
+
+{% endif %}{% if campo.id == "interes" %}      <label for="interes" class="sr-only" data-i18n="form_interest_label">{{ cms.es.form_interest_label | htmlText | safe }}</label>
+      <select id="interes" name="interes"{% if campo.modo == "obligatorio" %} required{% endif %} aria-label="{{ cms.es.form_interest_label | escape }}">
+        <option value="" data-i18n="form_interest_default">{{ cms.es.form_interest_default | htmlText | safe }}</option>
+        <option value="comprar" data-i18n="form_interest_buy">{{ cms.es.form_interest_buy | htmlText | safe }}</option>
+        <option value="invertir" data-i18n="form_interest_invest">{{ cms.es.form_interest_invest | htmlText | safe }}</option>
+        <option value="informacion" data-i18n="form_interest_info">{{ cms.es.form_interest_info | htmlText | safe }}</option>
+      </select>
+
+{% endif %}{% if campo.id == "proyecto" %}      <label for="proyecto" class="sr-only" data-i18n="form_project_label">{{ cms.es.form_project_label | htmlText | safe }}</label>
+      <select id="proyecto" name="proyecto"{% if campo.modo == "obligatorio" %} required{% endif %} aria-label="{{ cms.es.form_project_label | escape }}">
+        <option value="" data-i18n="form_project_default">{{ cms.es.form_project_default | htmlText | safe }}</option>{% for p in cms.projects %}
+        <option value="{{ p.inquiry }}">{{ p.optionTitle | escape }}</option>{% endfor %}
+      </select>
+
+{% endif %}{% if campo.id == "mensaje" %}      <label for="mensaje" class="sr-only" data-i18n="form_message_label">{{ cms.es.form_message_label | htmlText | safe }}</label>
+      <textarea id="mensaje" name="mensaje"{% if campo.modo == "obligatorio" %} required{% endif %} placeholder="{{ cms.es.form_message_ph | escape }}" data-i18n-placeholder="form_message_ph" rows="3"></textarea>
+
+{% endif %}{% endif %}{% endfor %}{% if cms.envios.consentimiento %}      <label class="cms-consent"><input type="checkbox" name="consentimiento" value="aceptado" required><span data-i18n="form_agree">{{ cms.envios.aviso | htmlText | safe }}</span></label>
+{% endif %}      <button type="submit" class="btn-p" style="margin-top: 0.5rem; padding: 1.1rem;" data-i18n="form_submit">{{ cms.es.form_submit | htmlText | safe }}</button>
+    </div>
+  </form>
+  <p id="signature-preview-message" role="status" hidden>Vista de prueba: no se envió ninguna solicitud comercial.</p>
+
+{% endif %}  </section>

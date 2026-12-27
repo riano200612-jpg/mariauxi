@@ -1,0 +1,1 @@
+    <div class="private-gallery-facts">{% for fact in project.facts %}<span>{{ fact | escape }}</span>{% endfor %}<span>{{ photos | length }} {{ t.imagenes | escape }}</span><a href="{% if cms.shown.contacto %}/?proyecto={{ projectSlug | escape }}#contacto{% else %}{{ cms.wa | escape }}{% endif %}">{{ t.asesoria | escape }} ↗</a></div>

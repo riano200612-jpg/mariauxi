@@ -1,0 +1,24 @@
+    <section class="gallery" aria-label="{{ t.galeria | escape }}">
+      <div class="gallery-track">
+        {% for photo in photos %}
+        <figure class="slide" id="foto-{{ loop.index }}" data-caption="{{ captions[loop.index0] | escape }}">
+          <img src="{{ photo | escape }}" alt="{{ project.alternative[loop.index0] | escape }}" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+        </figure>
+        {% endfor %}
+      </div>
+      <div class="gallery-bar">
+        <p class="caption" aria-live="polite">{{ captions[0] | escape }}</p>
+        <div class="gallery-controls" hidden>
+          <button type="button" data-step="-1"><span aria-hidden="true">←</span> {{ t.anterior | escape }}</button>
+          <span class="counter" aria-live="polite">01 / {{ photos | length }}</span>
+          <button type="button" data-step="1">{{ t.siguiente | escape }} <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <nav class="thumbs" aria-label="{{ t.elegir | escape }}">
+        {% for photo in photos %}
+        <a href="#foto-{{ loop.index }}" aria-label="{{ t.foto | escape }} {{ loop.index }}: {{ captions[loop.index0] | escape }}"{% if loop.first %} aria-current="true"{% endif %}>
+          <img src="{{ photo | escape }}" alt="" decoding="async">
+        </a>
+        {% endfor %}
+      </nav>
+    </section>
