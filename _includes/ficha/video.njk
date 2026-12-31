@@ -13,7 +13,7 @@
           <source src="{{ film.src | escape }}" type="{{ film.src | mediaMime }}">
           {{ t.alternativa | escape }} <a href="{{ film.src | escape }}">{{ t.enlace_video | escape }}</a>.
         </video>
-        <figcaption>{{ t.pie_video | escape }}{% if film.seconds %} · {{ film.seconds }} {{ t.segundos | escape }}{% endif %}</figcaption>
+        <figcaption>{% if film.src == '/videos/vita-tower-presentacion.mp4' %}{% if project.ciudad == 'Cartagena' and t.segundos == 'seconds' %}AI visualization. Layout and finishes may vary.{% else %}Recreación con IA. La distribución y los acabados pueden variar.{% endif %} · {% endif %}{{ t.pie_video | escape }}{% if film.seconds %} · {{ film.seconds }} {{ t.segundos | escape }}{% endif %}</figcaption>
       </figure>
     </section>
     {% endif %}
