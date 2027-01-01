@@ -10,14 +10,22 @@
   <meta name="description" content="{{ (project.seo.description or project.descripcion) | escape }}">
   <meta name="robots" content="{% if signaturePreview %}noindex, nofollow{% else %}index, follow{% endif %}">
   <link rel="canonical" href="https://mariauxi.com/{{ projectSlug | escape }}/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="{{ (project.seo.title or project.title) | escape }}">
+  <meta property="og:description" content="{{ (project.seo.description or project.descripcion) | escape }}">
+  <meta property="og:url" content="https://mariauxi.com/{{ projectSlug | escape }}/">
+  {% if photos[0] %}<meta property="og:image" content="{% if photos[0][0] == "/" %}https://mariauxi.com{% endif %}{{ photos[0] | escape }}">{% endif %}
+  <meta name="twitter:card" content="summary_large_image">
+  {% if cms.sitio.redes.instagram %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":{{ cms.sitio.nombre_marca | jsonScript | safe }},"url":"https://mariauxi.com/","sameAs":[{{ cms.sitio.redes.instagram | jsonScript | safe }}]}</script>{% endif %}
   <link rel="icon" href="{{ cms.sitio.favicon | escape }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/vita-tower.css?v=signature3-20261211">
-  <link rel="stylesheet" href="/css/private-gallery.css?v={% if project.visit %}collection-visits-nuo-video{% else %}vita-film-20261211{% endif %}">
+  <link rel="stylesheet" href="/css/private-gallery.css?v=mx002-20270101">
 {% if cms.detailShown.galeria %}  <script src="/js/vita-tower.js" defer></script>
-{% endif %}  {% if project.visit %}<script src="/js/oporto-tour.js?v=collection-autoplay-20261213" defer></script>{% endif %}
+{% endif %}  {% if project.visit %}<script src="/js/oporto-tour.js?v=mx002-20270101" defer></script>{% endif %}
 {% if cms.style %}<style>{{ cms.style | safe }}</style>
 {% endif %}</head>
 <body>
@@ -46,6 +54,7 @@
 {% for parte in cms.partesFicha %}{% include parte %}{% endfor %}  </main>
 {% if cms.estructura.pie %}  <footer class="shell footer">
     <span>{{ cms.sitio.nombre_marca | escape }}</span>
+    {% if cms.sitio.redes.instagram %}<a href="{{ cms.sitio.redes.instagram | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram ↗</a>{% endif %}
     <a href="{% if cms.shown.contacto %}/?proyecto={{ projectSlug | escape }}#contacto{% else %}{{ cms.wa | escape }}{% endif %}">{{ t.pie | escape }} <span aria-hidden="true">→</span></a>
   </footer>{% endif %}
 </body>

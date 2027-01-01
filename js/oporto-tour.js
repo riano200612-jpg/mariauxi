@@ -18,6 +18,7 @@
     frame.title = 'Recorrido virtual oficial de ' + document.querySelector('h1').textContent.trim();
     frame.src = source;
     frame.setAttribute('allow', 'fullscreen');
+    frame.loading = 'lazy';
     frame.setAttribute('allowfullscreen', '');
     frame.setAttribute('referrerpolicy', 'no-referrer');
     viewer.replaceChildren(frame);
@@ -25,7 +26,7 @@
     start.hidden = true;
     start.setAttribute('aria-expanded', 'true');
     close.hidden = false;
-    status.textContent = 'Si el recorrido tarda, puedes abrirlo en otra pestaña.';
+    status.textContent = 'Si el recorrido tarda o no se visualiza, puedes abrirlo en otra pestaña o consultar las alternativas disponibles.';
     if (manual || document.activeElement === start) close.focus();
   }
   start.addEventListener('click', () => openTour(true));

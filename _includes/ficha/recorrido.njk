@@ -15,6 +15,7 @@
         </div>
         <div class="oporto-tour-tools"><button type="button" id="oporto-tour-close" hidden>{{ t.cerrar | escape }}</button><a href="{{ visit.source | escape }}" target="_blank" rel="noopener noreferrer">{{ t.abrir | escape }} ↗</a></div>
         <p class="oporto-tour-note" id="oporto-tour-status" role="status"></p>
+        {% if cms.detailShown.galeria or project.pdf %}<p class="oporto-tour-note tour-alternative">Si el recorrido no se visualiza, consulta {% if cms.detailShown.galeria %}<a href="#galeria">la galería</a>{% endif %}{% if cms.detailShown.galeria and project.pdf %} o {% endif %}{% if project.pdf %}<a href="{{ project.pdf | escape }}" target="_blank" rel="noopener noreferrer">el catálogo (PDF)</a>{% endif %}.</p>{% endif %}
         <p class="oporto-tour-note">{{ t.servicio | htmlText | safe }}</p>
         <p class="oporto-tour-note">{{ t.aviso | htmlText | safe }}{% if project.pdf %} <a href="{{ project.pdf | escape }}" target="_blank" rel="noopener noreferrer">{{ t.consultar | escape }} ↗</a>{% endif %}</p>
       </div>

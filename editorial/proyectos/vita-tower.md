@@ -42,8 +42,8 @@ estado: ''
 mostrar_comercial: false
 mostrar_detalle: false
 seo:
-  title: Vita Tower | María Auxi
-  description: Apartamentos de 62,15 m² con balcón, en el tradicional sector de Torices, Cartagena.
+  title: "Vita Tower Torices, Cartagena | María Auxi"
+  description: "Descubre Vita Tower en Torices, Cartagena: apartamento tipo de 62,15 m² construidos, dos alcobas, dos baños, balcón, catálogo y recorrido 360°."
   keywords: ''
 ---
 

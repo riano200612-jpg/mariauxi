@@ -39,8 +39,8 @@ estado: Disponible
 mostrar_comercial: false
 mostrar_detalle: false
 seo:
-  title: Oporto Tower | María Auxi
-  description: Un proyecto residencial con conexión al Portal de Transcaribe, en La Providencia.
+  title: "Oporto Tower La Providencia, Cartagena | María Auxi"
+  description: "Conoce Oporto Tower en La Providencia, Cartagena. Apartamentos tipo de 62,5 m² construidos, dos alcobas y estar. Explora el catálogo."
   keywords: ''
 ---
 

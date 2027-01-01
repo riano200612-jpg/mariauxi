@@ -30,8 +30,8 @@ estado: Disponible
 mostrar_comercial: false
 mostrar_detalle: false
 seo:
-  title: Marduk Tower | María Auxi
-  description: Apartamentos de diseño contemporáneo y espacios versátiles en Manga.
+  title: "Marduk Tower Manga, Cartagena | María Auxi"
+  description: "Descubre Marduk Tower en Manga, Cartagena. Catálogo con apartamentos de una y dos alcobas y áreas de 61,5 a 102,5 m² construidos."
   keywords: ''
 ---
 

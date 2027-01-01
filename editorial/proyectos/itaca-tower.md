@@ -32,8 +32,8 @@ estado: Disponible
 mostrar_comercial: false
 mostrar_detalle: false
 seo:
-  title: Ítaca Tower | María Auxi
-  description: Interiores contemporáneos y piscina panorámica, en el sector de Manga.
+  title: "Ítaca Tower Manga, Cartagena | María Auxi"
+  description: "Conoce Ítaca Tower en Manga, Cartagena, con opciones de dos y tres alcobas según su catálogo. Explora sus imágenes y visita virtual."
   keywords: ''
 ---
 
