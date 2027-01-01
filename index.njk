@@ -34,8 +34,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
-<meta property="og:title" content="{{ cms.sitio.nombre_marca | escape }} ">
-<meta property="og:description" content="Espacios que transforman · Descubre portafolio exclusivo en Manga, Serena del Mar y Zona Norte. Más de 25 años liderando proyectos inmobiliarios.">
+<meta property="og:title" content="{{ cms.sitio.seo.title | escape }}">
+<meta property="og:description" content="{{ cms.sitio.seo.description | escape }}">
 <meta property="og:image" content="https://mariauxi.com{{ cms.sitio.seo.image | escape }}">
 <meta property="og:image:secure_url" content="https://mariauxi.com{{ cms.sitio.seo.image | escape }}">
 {% if cms.sitio.seo.image == "/img/cover.jpg" %}<meta property="og:image:type" content="image/jpeg">
@@ -46,14 +46,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:site_name" content="{{ cms.sitio.nombre_marca | escape }}">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ cms.sitio.nombre_marca | escape }} · Proyectos Residenciales de Lujo en Cartagena">
-<meta name="twitter:description" content="Espacios que transforman · Descubre portafolio exclusivo en Cartagena. Más de 25 años de experiencia.">
+<meta name="twitter:title" content="{{ cms.sitio.seo.title | escape }}">
+<meta name="twitter:description" content="{{ cms.sitio.seo.description | escape }}">
 <meta name="twitter:image" content="https://mariauxi.com{{ cms.sitio.seo.image | escape }}">
 <meta name="twitter:image:alt" content="{{ cms.sitio.nombre_marca | escape }} - Proyectos Residenciales de Lujo en Cartagena">
 <meta name="twitter:site" content="@mariauxi">
 <meta name="twitter:creator" content="@mariauxi">
 
 <link rel="canonical" href="https://mariauxi.com/">
+{% if cms.shown.hero and cms.hero.poster %}<link rel="preload" as="image" href="{{ cms.hero.poster | escape }}" fetchpriority="high">{% endif %}
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,8 +95,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   "alternateName": "María Auxi Proyectos Inmobiliarios",
   "url": "https://mariauxi.com/",
   "logo": {{ ("https://mariauxi.com" + cms.sitio.logo) | jsonScript | safe }},
-  "description": "Empresa líder en desarrollo y comercialización de proyectos residenciales de lujo en Cartagena de Indias con más de 25 años de experiencia.",
-  "foundingDate": "2000",
+  "description": {{ cms.sitio.seo.description | jsonScript | safe }},
   "foundingLocation": "Cartagena, Colombia",
   "contactPoint": {
     "@type": "ContactPoint",
@@ -141,7 +141,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   "name": {{ cms.sitio.nombre_marca | jsonScript | safe }},
   "alternateName": "María Auxi Líder de Proyectos",
   "image": {{ ("https://mariauxi.com" + cms.sitio.seo.image) | jsonScript | safe }},
-  "description": "Líder de Proyectos Residenciales en Cartagena con más de 25 años de experiencia en desarrollos inmobiliarios de lujo.",
+  "description": {{ cms.sitio.seo.description | jsonScript | safe }},
   "telephone": {{ ("+" + cms.contacto.telefono) | jsonScript | safe }},
   "email": {{ cms.contacto.email | jsonScript | safe }},
   "url": "https://mariauxi.com/",
@@ -175,19 +175,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       {"@type": "Offer", "itemOffered": {"@type": "Residence", "name": {{ p.menuTitle | jsonScript | safe }}}}{% if not loop.last %},{% endif %}{% endfor %}
     ]
   }
-}
-</script>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type": "Question", "name": "¿Quién es María Auxi?", "acceptedAnswer": {"@type": "Answer", "text": "María Auxi es una Líder de Proyectos con más de 25 años de experiencia en desarrollos inmobiliarios de lujo en Cartagena de Indias."}},
-    {"@type": "Question", "name": "¿Qué proyectos inmobiliarios lidera María Auxi?", "acceptedAnswer": {"@type": "Answer", "text": {{ ("María Auxi lidera proyectos como " + cms.catalogNames + ".") | jsonScript | safe }}}},
-    {"@type": "Question", "name": "¿Dónde están ubicados los proyectos?", "acceptedAnswer": {"@type": "Answer", "text": "Los proyectos están ubicados en las zonas más exclusivas de Cartagena: Manga, Serena del Mar, Torices y La Providencia."}},
-    {"@type": "Question", "name": "¿Cómo puedo invertir en los proyectos?", "acceptedAnswer": {"@type": "Answer", "text": "Contacta a María Auxi por WhatsApp al {{ cms.waPhone }} o completa el formulario de contacto. Respuesta en menos de 15 minutos."}}
-  ]
 }
 </script>
 

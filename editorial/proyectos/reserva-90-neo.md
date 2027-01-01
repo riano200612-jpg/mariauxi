@@ -32,8 +32,8 @@ estado: Disponible
 mostrar_comercial: false
 mostrar_detalle: false
 seo:
-  title: Reserva 90 NUO | María Auxi
-  description: Un entorno residencial que integra espacios verdes y tranquilidad en la Vía 90A de Cartagena.
+  title: "Reserva 90 NUO Vía 90A, Cartagena | María Auxi"
+  description: "Explora Reserva 90 NUO en la Vía 90A de Cartagena. Consulta el catálogo, la distribución y el recorrido 360° del proyecto con asesoría personalizada."
   keywords: ''
 ---
 

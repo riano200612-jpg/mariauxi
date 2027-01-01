@@ -10,3 +10,6 @@
 
 .film-portrait{width:min(100%,42vh,420px);justify-self:center}
 .film-portrait video{aspect-ratio:478/850}
+
+/* MX002: enlaces de alternativa accesibles y pie adaptable. */
+.tour-alternative a{color:#866529;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}.gallery#galeria{scroll-margin-top:76px}.footer{flex-wrap:wrap}.footer a{min-height:44px;display:inline-flex;align-items:center;gap:.35rem}@media(max-width:600px){.footer{gap:.25rem 1rem;justify-content:flex-start}.footer>span{flex-basis:100%}.oporto-tour-tools{gap:4px 12px}.tour-alternative a{min-height:44px}}
