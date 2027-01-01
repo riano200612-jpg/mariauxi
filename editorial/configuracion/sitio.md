@@ -4,7 +4,7 @@ logo: /img/logo.png
 favicon: /favicon.ico
 redes:
   linkedin: https://www.linkedin.com/in/mariauxi
-  instagram: https://www.instagram.com/mariauxi
+  instagram: https://www.instagram.com/mariauxi.proyectos/
   youtube: https://www.youtube.com/@mariauxi
   facebook: ''
 seo:
