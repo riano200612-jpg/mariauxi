@@ -1,0 +1,11 @@
+.mx-consent{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));z-index:10020;font:normal 13px/1.45 system-ui,sans-serif;color:#28313b;max-width:min(365px,calc(100vw - 90px));}
+.mx-consent button{font:inherit;cursor:pointer;border:1px solid #7d715f;border-radius:8px;background:#fffdf8;color:#29241c;padding:8px 11px;}
+.mx-consent button:focus-visible{outline:3px solid #846c42;outline-offset:3px;}
+#mx-consent-settings{background:#fffdf8;box-shadow:0 4px 16px #0002;font-size:12px;}
+#mx-consent-panel{background:#fffdf8;border:1px solid #d1c4b0;box-shadow:0 8px 26px #0002;border-radius:12px;padding:14px;margin-top:7px;}
+#mx-consent-panel[hidden]{display:none!important;}
+#mx-consent-panel h2{font:bold 15px/1.3 system-ui,sans-serif;margin:0 0 7px;color:#30281b;}
+#mx-consent-panel p{font:normal 13px/1.5 system-ui,sans-serif;margin:0 0 10px;color:#3b3834;}
+.mx-consent-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.mx-consent-actions button{min-height:44px;white-space:normal;background:#fffdf8;color:#29241c;}
+@media(max-width:400px){.mx-consent{max-width:calc(100vw - 85px)}.mx-consent-actions{grid-template-columns:1fr;}}

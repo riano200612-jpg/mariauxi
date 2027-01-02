@@ -1,27 +1,6 @@
 <!DOCTYPE html>
 <html lang="es-CO" class="signature private-collection">
 <head>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('consent', 'default', {
-  'ad_storage': 'denied',
-  'ad_user_data': 'denied',
-  'ad_personalization': 'denied',
-  'analytics_storage': 'denied',
-  'functionality_storage': 'denied',
-  'personalization_storage': 'denied',
-  'security_storage': 'granted',
-  'wait_for_update': 500
-});
-</script>
-
-<script>(function(w,d,s,l,i){if(!['mariauxi.com','www.mariauxi.com'].includes(w.location.hostname))return;w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-T9XLKSQB');</script>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{{ cms.sitio.seo.title | escape }}</title>
@@ -58,14 +37,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://www.googletagmanager.com">
-<link rel="preconnect" href="https://www.google-analytics.com">
 <link rel="dns-prefetch" href="//fonts.googleapis.com">
 <link rel="dns-prefetch" href="//fonts.gstatic.com">
-<link rel="dns-prefetch" href="//www.googletagmanager.com">
-<link rel="dns-prefetch" href="//www.google-analytics.com">
-<link rel="dns-prefetch" href="//connect.facebook.net">
-
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
 
 {% if cms.sitio.favicon == "/favicon.ico" %}<link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -75,7 +48,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 {% endif %}<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://www.google.com https://www.googletagmanager.com; form-action https://formspree.io;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; media-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.google.com; frame-src https://www.google.com https://www.googletagmanager.com; form-action https://formspree.io;">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), interest-cohort=()">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
@@ -1135,9 +1108,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="stylesheet" href="/css/signature.css?v=signature3-20261211">
   <link rel="stylesheet" href="/css/private-collection.css?v=vita-film-20261211">
 {% if cms.style %}<style>{{ cms.style | safe }}</style>
-{% endif %}</head>
+{% endif %}  <link rel="stylesheet" href="/css/mx-analytics-consent.css?v=mx-ga4-rev3">
+  <script src="/js/mx-analytics-consent.js?v=mx-ga4-rev3" defer></script>
+</head>
 <body>
-{% if not signaturePreview %}<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T9XLKSQB" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>{% endif %}
+
 {% if cms.estructura.progreso %}<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
 {% endif %}
 <nav class="signature-nav" aria-label="Principal">
@@ -1737,59 +1712,23 @@ document.addEventListener('visibilitychange', () => {
 });
 
 function trackEvent(eventName, params = {}) {
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({
-    'event': eventName,
-    ...params
-  });
+  return window.MXAnalytics?.track(eventName, params) || false;
 }
-
-document.querySelectorAll('[data-track]').forEach(el => {
-  el.addEventListener('click', function() {
-    trackEvent(this.getAttribute('data-track'), {
-      project: this.getAttribute('data-project') || '',
-      element_text: this.textContent.trim().substring(0, 50)
-    });
-  });
-});
-
-document.querySelectorAll('a[href*="wa.me"]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    trackEvent('whatsapp_click', {
-      project: btn.getAttribute('data-project') || 'general'
-    });
-  });
-});
-
-document.querySelectorAll('a[href^="tel:"]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    trackEvent('phone_click', {
-      phone_number: btn.href.replace('tel:', '')
-    });
-  });
-});
-
-document.querySelectorAll('a[href^="mailto:"]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    trackEvent('email_click', {
-      email_address: btn.href.replace('mailto:', '')
-    });
-  });
-});
-
 const leadForm = document.getElementById('lead-form');
 if (leadForm) {
   leadForm.addEventListener('submit', function(event) {
-    if (!['mariauxi.com','www.mariauxi.com'].includes(location.hostname)) {
+    const live=location.protocol==='https:' && ['mariauxi.com','www.mariauxi.com'].includes(location.hostname);
+    if (!live) {
       event.preventDefault();
       const message = document.getElementById('signature-preview-message');
       if (message) message.hidden = false;
-      return;
     }
-    trackEvent('generate_lead', {
-      form_type: 'contacto',
-      project: {% if cms.modes.proyecto == "oculto" %}''{% else %}this.proyecto.value{% endif %},
-      interes: {% if cms.modes.interes == "oculto" %}''{% else %}this.interes.value{% endif %}
+    if (!this.checkValidity() || this.elements.namedItem('_gotcha')?.value) return;
+    // An attempt is not proof of receipt or a lead.
+    trackEvent('lead_submit_attempt', {
+      placement:'contact_form',
+      project:this.elements.namedItem('proyecto')?.value || '',
+      interes:this.elements.namedItem('interes')?.value || ''
     });
   });
 }
