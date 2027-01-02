@@ -150,7 +150,7 @@ test('la verificación de medios rechaza una portada ausente, vacía o sustituid
   }
 });
 
-test('compilación principal publica el panel autocontenido y restringe las cabeceras al administrador', async () => {
+test('compilación principal preserva el panel y aplica cabeceras públicas sin bloquear las fichas', async () => {
   const output = fs.mkdtempSync(path.join(os.tmpdir(), 'mariauxi-production-'));
   try {
     process.env.CF_PAGES_BRANCH = 'main';
@@ -178,8 +178,30 @@ test('compilación principal publica el panel autocontenido y restringe las cabe
     assert.match(read('admin/studio.mjs'), /yaml\.mjs/);
     assert.ok(read('admin/yaml.mjs').length > 1000);
     assert.equal(JSON.parse(read('admin/version.json')).commit, process.env.CF_PAGES_COMMIT_SHA);
-    assert.deepEqual(read('_headers').split('\n').filter(l => /^\S/.test(l)), ['/admin/*']);
-    assert.match(read('_headers'), /frame-ancestors 'none'/);
+    const headers = read('_headers');
+    assert.equal(headers, fs.readFileSync('lib/admin-headers', 'utf8'));
+    const routes = ['/', '/vita-tower/', '/oporto-tower/', '/reserva-90-neo/', '/itaca-tower/', '/marduk-tower/'];
+    const editorial = ['/README', '/README/*', '/contenido', '/contenido/*'];
+    const blocks = new Map(headers.trimEnd().split(/\n\s*\n/).map(block => {
+      const [route, ...lines] = block.split('\n');
+      return [route, lines.map(line => line.trim())];
+    }));
+    assert.deepEqual([...blocks.keys()], ['/admin/*', ...routes, ...editorial]);
+    const admin = blocks.get('/admin/*').join('\n');
+    assert.match(admin, /frame-ancestors 'none'/);
+    assert.match(admin, /frame-src 'none'/);
+    assert.match(admin, /X-Frame-Options: DENY/);
+    assert.match(admin, /X-Robots-Tag: noindex, nofollow/);
+    assert.match(admin, /Cache-Control: no-store/);
+    assert.match(admin, /Referrer-Policy: no-referrer/);
+    for (const route of routes) {
+      const pub = blocks.get(route).join('\n');
+      assert.doesNotMatch(pub, /X-Robots-Tag|Strict-Transport-Security|doubleclick\.net/);
+      assert.match(pub, /frame-src [^;]*https:\/\/tour\.panoee\.net [^;]*https:\/\/tour\.panoee\.com/);
+      assert.match(pub, /object-src 'none'/);
+      assert.match(pub, /Permissions-Policy: camera=\(\), geolocation=\(\), microphone=\(\)/);
+    }
+    for (const route of editorial) assert.deepEqual(blocks.get(route), ['X-Robots-Tag: noindex, nofollow']);
     assert.match(read('index.html'), /id="lead-form" action="https:\/\/formspree.io\/f\/xgoqdogn"/);
     assert.equal(fs.existsSync(path.join(output, 'editorial')), false);
     assert.equal(fs.existsSync(path.join(output, 'admin/config.yml')), false);

@@ -22,6 +22,70 @@
     // Match only explicitly approved content IDs, loaded below. Never send free text.
     if (APPROVED_CONTENT.has(c)) campaign.content=c;
   }
+  // DEV proposal: campaign attribution only within a consented, same-tab internal journey.
+  // Standard GA4 campaign_* and page_location keep meaning "current URL"; never rewrite them with inherited data.
+  const ATTR_KEY='mx.analytics.attribution.v1', ATTR_TTL=30*60*1000;
+  const HANDOFF_KEY=ATTR_KEY+'.handoff', HANDOFF_TTL=10000;
+  let attributed=null;
+  function clearAttribution(){attributed=null;try{sessionStorage.removeItem(ATTR_KEY);sessionStorage.removeItem(HANDOFF_KEY);}catch{}}
+  function grantExpiry(){
+    try{const r=JSON.parse(localStorage.getItem(KEY)||'null');return r?.choice===true&&Number.isFinite(r.expires)&&r.expires>Date.now()&&r.expires<=Date.now()+MAX_AGE?r.expires:null;}catch{return null;}
+  }
+  function validAttribution(r,grant){
+    return r&&grant!==null&&r.grant===grant&&r.campaign===COT&&APPROVED_CONTENT.has(r.content)&&Number.isFinite(r.expires)&&r.expires>Date.now()&&r.expires<=Date.now()+ATTR_TTL;
+  }
+  function beginAttribution(saved){
+    attributed=null;
+    if(state!==true)return;
+    const grant=grantExpiry();
+    if(grant===null||!saved){clearAttribution();return;}
+    if(campaign.name===COT&&APPROVED_CONTENT.has(campaign.content)){
+      attributed={campaign:COT,content:campaign.content,expires:Date.now()+ATTR_TTL,grant};
+      try{sessionStorage.setItem(ATTR_KEY,JSON.stringify(attributed));}catch{}
+      return;
+    }
+    // Discard old campaign on any new UTM-bearing entry (including invalid/unknown)
+    // or when referrer is missing/external. Do not inspect or transmit its path or query.
+    let internal=false;
+    try{const u=new URL(document.referrer);internal=u.origin===location.origin;}catch{}
+    if([...query.keys()].some(k=>k.toLowerCase().startsWith('utm_'))||!internal){clearAttribution();return;}
+    try{
+      const r=JSON.parse(sessionStorage.getItem(ATTR_KEY)||'null');
+      const handoff=JSON.parse(sessionStorage.getItem(HANDOFF_KEY)||'null');
+      sessionStorage.removeItem(HANDOFF_KEY);
+      if(sessionStorage.getItem(HANDOFF_KEY)!==null){clearAttribution();return;}
+      if(validAttribution(r,grant)&&handoff?.path===location.pathname&&handoff?.grant===grant&&Number.isFinite(handoff.expires)&&handoff.expires>Date.now()&&handoff.expires<=Date.now()+HANDOFF_TTL)attributed=r;
+      else clearAttribution();
+    }catch{clearAttribution();}
+  }
+  function currentAttribution(){
+    if(!validAttribution(attributed,grantExpiry())){clearAttribution();return {};}
+    return attributed;
+  }
+  function deniedNow(){
+    if(cookieDenied())return true;
+    try{if(sessionStorage.getItem(DENY_LATCH)==='1')return true;}catch{}
+    try{const v=JSON.parse(localStorage.getItem(KEY)||'null');return v?.choice!==true||!Number.isFinite(v.expires)||v.expires<=Date.now()||v.expires>Date.now()+MAX_AGE;}catch{return true;}
+  }
+  function enforceDenial(){
+    if(state===true&&deniedNow()){choice(false,false);return true;}
+    return state!==true;
+  }
+  function carryClick(e){
+    if(!e.isTrusted||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||enforceDenial())return;
+    const el=e.target instanceof Element?e.target.closest('a[href]'):null;
+    if(!el||el.hasAttribute('download')||!['','_self'].includes((el.getAttribute('target')||'').toLowerCase()))return;
+    let dest;
+    try{dest=new URL(el.getAttribute('href'),location.href);}catch{return;}
+    const parts=dest.pathname.split('/').filter(Boolean);
+    if(dest.origin!==location.origin||dest.pathname===location.pathname||(parts.length>0&&(parts.length!==1||!projects.has(parts[0])))||[...dest.searchParams.keys()].some(k=>k.toLowerCase().startsWith('utm_')))return;
+    const r=currentAttribution();
+    if(!validAttribution(r,grantExpiry()))return;
+    try{
+      sessionStorage.setItem(ATTR_KEY,JSON.stringify(r));
+      sessionStorage.setItem(HANDOFF_KEY,JSON.stringify({path:dest.pathname,grant:r.grant,expires:Date.now()+HANDOFF_TTL}));
+    }catch{}
+  }
   function safeLocation(){
     const u=new URL('https://mariauxi.com/'+(route==='general'?'':route+'/'));
     if(campaign.name){u.searchParams.set('utm_source',campaign.source);u.searchParams.set('utm_medium',campaign.medium);u.searchParams.set('utm_campaign',campaign.name);if(campaign.content)u.searchParams.set('utm_content',campaign.content);}
@@ -52,12 +116,17 @@
     if(!v&&!confirmed){try{localStorage.removeItem(KEY);confirmed=localStorage.getItem(KEY)===null;}catch{}}
     return confirmed||(!v&&latch);
   };
-  let denialNotSaved=false;
+  let denialNotSaved=false, denyBus=null;
+  try{denyBus=new BroadcastChannel('mx.analytics.consent.revoke.v1');denyBus.onmessage=e=>{if(e.data==='deny'&&state===true)choice(false,false);};}catch{}
+  // Fallback detects a denial cookie even if the storage event cannot fire.
+  // Browser scheduling means any already in-flight network request cannot be recalled.
+  if(typeof setInterval==='function')setInterval(()=>{if(state===true)enforceDenial();},1000);
   function push(name, p={}){
-    if(state!==true||!kinds.has(name)) return false;
+    if(enforceDenial()||!kinds.has(name)) return false;
     const project=p.project==='multiple'&&p.placement==='concierge'?'multiple':canonicalProject(p.project||contextProject);
+    const attr=currentAttribution();
     queue.push({event:'mx_analytics_event',mx_event_name:name,mx_project:project,mx_placement:placements.has(p.placement)?p.placement:'content',
-    mx_page_location:safeLocation(),mx_page_referrer:'',mx_campaign_source:campaign.source||'',mx_campaign_medium:campaign.medium||'',mx_campaign_name:campaign.name||'',mx_campaign_content:campaign.content||'',mx_interest:['comprar','invertir','informacion'].includes(p.interes)?p.interes:'general'});
+    mx_page_location:safeLocation(),mx_page_referrer:'',mx_campaign_source:campaign.source||'',mx_campaign_medium:campaign.medium||'',mx_campaign_name:campaign.name||'',mx_campaign_content:campaign.content||'',mx_attr_campaign:attr.campaign||'',mx_attr_content:attr.content||'',mx_interest:['comprar','invertir','informacion'].includes(p.interes)?p.interes:'general'});
     return true;
   }
   function start(){
@@ -69,11 +138,16 @@
   function choice(v,persist=true){
     if(typeof v!=='boolean')return;
     const previous=state;state=v;
-    const saved=persist?write(v):true;
-    denialNotSaved=persist&&!v&&!saved;
+    // A remote denial proves no durable local latch. Persist/confirm locally before any reload, without rebroadcast.
+    const saved=(persist||(!v&&previous===true))?write(v):true;
+    if(persist&&!v){try{denyBus?.postMessage('deny');}catch{}}
+    denialNotSaved=!v&&!saved;
+    // A failed grant must not even update Google consent to granted.
+    if(v&&deniedNow()){state=false;window['ga-disable-'+GA]=true;gtag('consent','update',settings(false));clearAttribution();if(panel)panel.hidden=false;paint();return;}
     window['ga-disable-'+GA]=!v;
     if(v!==previous)gtag('consent','update',settings(v));
-    if(v){start();if(!pageSent){pageSent=true;push('page_view',{project:contextProject,placement:'page'});}}
+    if(!v)clearAttribution();
+    if(v){if(previous!==true)beginAttribution(saved);start();if(!pageSent){pageSent=true;push('page_view',{project:contextProject,placement:'page'});}}
     // Revocation disables future collection. No replay of clicks made while denied.
     // Existing loaded external libraries cannot be unloaded: force fresh page only after
     // production revocation. No reload in DEV; tests exercise the gate without external traffic.
@@ -112,7 +186,10 @@
     const project=placement==='concierge'?(el.dataset.metricProject||document.getElementById('proyecto')?.value):(placement==='floating'?contextProject:(el.dataset.project||contextProject));
     push(kind,{project,placement});
   }
+  document.addEventListener('click',carryClick);
   document.addEventListener('click',classify);
+  window.addEventListener('focus',()=>{if(state===true)enforceDenial();});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state===true)enforceDenial();});
   window.addEventListener('storage',e=>{if(e.key===KEY||e.key===null){const saved=read();if(saved!==true){choice(false,false);}else choice(true,false);}});
   // No public generic event function: accept only sanitized allowed event names.
   window.MXAnalytics=Object.freeze({track(name,p){if(name==='lead_submit_attempt')return push(name,p);return false;},status(){return {consent:state,mode:PROD?'production':'dev',transport:PROD?'GTM after consent':'local only'};}});
